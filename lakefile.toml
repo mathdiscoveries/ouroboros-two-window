@@ -1,0 +1,23 @@
+name = "ouroboros_two_window"
+version = "0.1.0"
+defaultTargets = ["OuroborosTwoWindow", "OuroborosTwoWindow.Sanity", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "OuroborosTwoWindow"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

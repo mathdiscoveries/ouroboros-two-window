@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros"
+  description: >-
+    Lean 4 and Mathlib formalization of the two-window stopping-time bound for
+    the decimal Ouroboros shortcut map T(n) = n/2 (n even), ((n mod 10)n + 1)/2
+    (n odd), and its odd-offset conjugates T_c (c = 1 mod 10). Unconditionally
+    proves the 5-chart coding bijection, affine and intercept formulas,
+    Perron-Frobenius symmetry, three-point convexity bracket
+    0.0051726329501765 < sigma_10 < 0.00517263295019, chart-only Bellman
+    primal-dual threshold z_* in [1.00088819, 1.00088820), chart-only slice
+    ceiling, exact 2-adic 60-state carry-automaton coupling at z = 1.002064
+    across arbitrary binary lift trees, independent mismatch MGF bound, uniform
+    paired-product saving 0.0052334 + 10^-8, ineffective scale benchmarks, and
+    explicit cycles of T_1, T_21, and T_31. Parameterized explicitly by
+    Schlickewei's five-place Subspace Theorem at {infinity, 2, 3, 5, 7} (never
+    axiomatized), proves five-place wrap separation and
+    N_{T_c}(X) <= C X^0.9947666 for all c = 1 (mod 10). Companion paper and
+    verification archive: https://mathdiscoveries.org/results/ouroboros-two-window.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11B83", "11J87", "11B05", "68V20"]
+
+sources:
+  - title: "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/ouroboros-two-window"
+    type: paper
+    location: "https://mathdiscoveries.org/results/ouroboros-two-window"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Working paper (version 2) and Lean 4 library generated and checked by AI
+      systems. Formalizes all 17 numbered claims of version 2 across 36 compared
+      theorems in pure-kernel Lean 4 (33 unconditional theorems and 3 asymptotic
+      theorems parameterized explicitly by SchlickeweiFivePlaceSubspace, never
+      axiomatized). No human mathematician has yet refereed the proof.
+  - title: "The quantitative Subspace Theorem for number fields"
+    authors:
+      - "Hans Peter Schlickewei"
+    id: "https://www.numdam.org/item/CM_1992__82_3_245_0/"
+    type: paper
+    location: "Compositio Mathematica 82 (1992), no. 3, 245-273"
+    relationship: background
+    note: >-
+      Read primary open-access Numdam PDF pp. 245-247 directly. Provides eqs.
+      (1.3)-(1.5) and height normalizations (1.6)-(1.8) instantiated at five
+      places {infinity, 2, 3, 5, 7} via SchlickeweiFivePlaceSubspace (never
+      axiomatized in Lean).
+  - title: "A further improvement of the Quantitative Subspace Theorem"
+    authors:
+      - "Jan-Hendrik Evertse"
+      - "Roberto G. Ferretti"
+    id: "https://doi.org/10.4007/annals.2013.177.2.4"
+    type: paper
+    location: "Annals of Mathematics 177 (2013), no. 2, 513-590"
+    relationship: background
+    note: >-
+      Read primary open-access Annals PDF pp. 522-525 (Theorem 3.1, eqs.
+      (3.9)-(3.10)). Quantitative Subspace Theorem context for porting explicit
+      line-count bounds to five places.
+  - title: "The 3x + 1 problem and its generalizations"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://doi.org/10.1080/00029890.1985.11971528"
+    type: paper
+    location: "The American Mathematical Monthly 92 (1985), no. 1, 3-23"
+    relationship: background
+    note: >-
+      Read primary scanned journal pages pp. 9, 11-12 (Theorems D and F).
+      Classical one-window baseline contrasted with decimal sigma_10.
+  - title: "A strict improvement of the Terras-type bound for integers with long Collatz stopping times"
+    authors:
+      - "H. Nashida"
+    id: "https://doi.org/10.5281/zenodo.23019994"
+    type: paper
+    location: "Zenodo preprint (revision 7, 28 September 2026)"
+    relationship: background
+    note: >-
+      Read primary open-access Zenodo PDF pp. 1-4, Prop. 15.5, Rem. 16.3,
+      Secs. 17-18. Contrast between effective 2-adic linear-form bounds and
+      ineffective Subspace bounds, and 3n + d transfer parallel to T_c.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Lean 4 and Mathlib formalization (OuroborosTwoWindow, 6 library modules
+    under OuroborosTwoWindow/ — Defs plus 5 proof modules — along with root
+    OuroborosTwoWindow, Sanity, Verify, Challenge, and Solution: 11 .lean files,
+    100 #print axioms declarations in Verify.lean, zero sorry outside
+    Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms
+    only). Formalizes all 17 numbered claims of version 2 across 36 compared
+    theorems: 33 unconditional theorems covering 5-chart coding, intercept
+    floors, Perron symmetry, three-point sigma_10 bracket, chart-only Bellman
+    primal-dual threshold [1.00088819, 1.00088820), chart-only slice ceiling,
+    exact 60-state carry automaton at z = 1.002064, paired-product saving
+    0.0052334 + 10^-8, scale benchmarks, and T_c transfer and explicit cycles;
+    plus 3 asymptotic theorems (five-place wrap separation, Theorem 1, and
+    unified T_c stopping-time bound) parameterized explicitly by
+    SchlickeweiFivePlaceSubspace. Does not formalize Schlickewei's five-place
+    Subspace Theorem itself or descriptive finite-shell tables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: >-
+    Generated and checked by AI systems.
+    No human mathematician has yet refereed the proof.
+
+fidelity:
+  divergences: >-
+    None on the 36 compared theorems with respect to exact quantifiers: 33
+    theorems are proved unconditionally and 3 asymptotic theorems
+    (five_place_wrap_separation, ouroboros_two_window_main,
+    ouroboros_Tc_two_window_bound) are parameterized explicitly by
+    SchlickeweiFivePlaceSubspace (Schlickewei 1992, eqs. (1.3)-(1.5), never
+    axiomatized). In Proposition 10(a), the exact Stage-1 witness margin is
+    0.149558... in (0.1495, 0.1496), which version 2 rounded to four decimal
+    places as 0.1496; subspace_scale_benchmarks proves the exact interval
+    (1495/10000, 1496/10000).
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: >-
+    Prepared for full cloud kernel build, Palomar Comparator verification,
+    non-vacuity and definition sanity checking, and disjoint cross-family blind
+    fidelity audit. Zero sorry outside Challenge.lean, zero admit, zero
+    native_decide, standard Lean 4 axioms only. No human mathematician has yet
+    refereed the proof.
+
+alignment:
+  namespace: "OuroborosTwoWindow"
+  theorems:
+    - name: "two_pow_mul_iterate_T10"
+      informal: >-
+        Lemma 11(a): exact k-step decimal affine formula
+        2^k * T10^[k] n = decMult k n * n + decOffset k n.
+    - name: "decOffset_div_decMult_eq_sum"
+      informal: >-
+        Lemma 11(b): exact rational intercept expansion
+        B_k(n) / D_k(n) = sum_{r < k, a_r = 1} 2^r / D_{r+1}(n).
+    - name: "sibling_T10_parity_flip"
+      informal: >-
+        Lemma 12 step: shifting n by 5 * 2^j adds 5 * decMult j n to T10^[j] n
+        and flips the step-j parity bit.
+    - name: "decimal_coding_bijective"
+      informal: >-
+        Lemma 12: exact 5-chart coding bijection modulo 5 * 2^k from
+        Fin (5 * 2^k) onto Fin 5 x (Fin k -> Bool).
+    - name: "decimal_two_odd_product_nonunique"
+      informal: >-
+        Sections 1-2 contrast: from chart 0, words [false, true, true] and
+        [true, false, true] have 2 odd steps each yet distinct multiplier
+        products 15 and 45.
+    - name: "intercept_bound_of_mult_floor"
+      informal: >-
+        Lemma 13(a): prefix multiplier floor D_r(n) >= 2^((1 - eps) r) implies
+        0 <= B_j(n) / D_j(n) <= j * 2^(eps * j).
+    - name: "mult_floor_of_never_drops"
+      informal: >-
+        Lemma 13(b): n >= max(1, (2^eps - 1)^(-1)) with T10^[r] n >= n for
+        r <= j implies D_r(n) >= 2^((1 - eps) r) for all r <= j.
+    - name: "perron_prob_sum_one"
+      informal: >-
+        Section 2 eq. (4): exact normalization p_0 + p_1 = 1 of the tilted
+        Perron transition law on every chart.
+    - name: "perron_word_weight_lower"
+      informal: >-
+        Section 2 eq. (5): telescoping Perron word-weight lower bound
+        (vmin / vmax) * 2^(-H |w|) * (D(w) / 2^|w|)^t <= lawWordProb.
+    - name: "decimal_charts_strongly_connected"
+      informal: >-
+        Section 2: every chart reaches every other chart in at most 3 steps.
+    - name: "diagonal_potential_const_of_bellman"
+      informal: >-
+        Section 3.3: every superharmonic potential on the strongly connected
+        5-chart Markov chain is constant across all five charts.
+    - name: "perron_symmetry_p0_p1_eq_one"
+      informal: >-
+        Proposition 4(a): exact Perron symmetry 1 - p_0(t) = p_1(t) =
+        (2^(1 + t) rho)^(-1), p_0(t) + p_1(t) = 1, and unit Hellinger affinity
+        on {0, 1} mismatches for every real t.
+    - name: "perronRadius_le_of_vec"
+      informal: >-
+        Section 2: Collatz-Wielandt upper bound on perronRadius t from any
+        positive test vector.
+    - name: "le_perronRadius_of_vec"
+      informal: >-
+        Section 2: Collatz-Wielandt lower bound on perronRadius t from any
+        positive test vector.
+    - name: "perronRadius_convex"
+      informal: >-
+        Proposition 3 foundation: convexity of perronRadius on R.
+    - name: "one_window_pressure_00517263295017"
+      informal: >-
+        Theorem 2: one-window pressure certificate -log_2 R_* >
+        0.00517263295017 at t = 122/1129 plus 4-copy (> 0.9981) and 6-copy
+        (> 0.99993) multi-copy barriers at bias 19/100.
+    - name: "sigma10_three_point_bracket"
+      informal: >-
+        Proposition 3: three-point convexity bracket
+        0.0051726329501765 < sigma_10 < 0.00517263295019.
+    - name: "chart_only_slice_ceiling"
+      informal: >-
+        Proposition 4(b): lower pressure witnesses at t = 1/10 and 3/25,
+        chart-only slice gains at delta = 0.00025 (< 3.001e-5, < 2.932e-5, < 0),
+        and soft-lift saving > 0.00519874.
+    - name: "bellman_base_odds_bounds"
+      informal: >-
+        Section 3.3: exact 10^-12 probability enclosures on all 5 charts at
+        t = 122/1129 with uniform bias |2 p_c - 1| < 19/100.
+    - name: "bellman_primal_100088819"
+      informal: >-
+        Theorem 5: primal feasibility of the 15-state positive symmetric
+        chart-pair potential at z = 1.00088819.
+    - name: "bellman_dual_infeasible_100088820"
+      informal: >-
+        Theorem 6: unconditional dual infeasibility of all positive chart-pair
+        Bellman potentials for every z >= 1.00088820.
+    - name: "swap_carry_state_invariant"
+      informal: >-
+        Theorem 7 (swap): swapping (x, y) leaves tracked 2-adic slope
+        s = (M D) mod 4 and offset parity f = E mod 2 invariant.
+    - name: "affine_step_carry_transition"
+      informal: >-
+        Theorem 7: exact 2-adic affine-step carry transition law in Z.
+    - name: "suffix_tilt_pressure_cert"
+      informal: >-
+        Lemma 15: uniform suffix-tilt pressure bound < 2^0.994888886 on all
+        five charts at u = 3/25.
+    - name: "carry_bellman_real_row"
+      informal: >-
+        Lemma 16: real-valued 60-state carry-coupling Bellman inequalities
+        across all 200 ordered (120 unordered) rows at z = 1.002064.
+    - name: "carry_paired_tree_uniform_const"
+      informal: >-
+        Theorem 8: uniform paired-tree carry bound carryTreeSum <= V_max / V_min
+        < 103/100 for every depth L, state, and lift tree.
+    - name: "independent_mismatch_mgf_bound"
+      informal: >-
+        Lemma 17: inductive independent mismatch MGF bound <= (1 - mu + mu w)^L
+        with mu = (1 - b^2) / 2.
+    - name: "paired_product_0052334_uniform_saving"
+      informal: >-
+        Theorem 9: uniform two-window saving > 0.0052334 + 10^-8 across all
+        slices (delta, d_r) with delta >= -10^-9 and d_r >= -10^-9.
+    - name: "five_place_wrap_separation"
+      informal: >-
+        Lemma 14: conditional solely on SchlickeweiFivePlaceSubspace, uniform
+        modulo-2^r shift injectivity across all {3, 5, 7}-smooth multipliers D
+        with k^(-1) log_2 D - 1 <= eta.
+    - name: "ouroboros_two_window_main"
+      informal: >-
+        Theorem 1: conditional solely on SchlickeweiFivePlaceSubspace,
+        |S_k| <= 2^((1 - 0.0052334 - 10^-8) k) for large k and
+        N_T(X) <= C * X^0.9947666 for all X >= 1.
+    - name: "subspace_scale_benchmarks"
+      informal: >-
+        Proposition 10(a): ball-silence floor k > 8e9, Stage-1 witness margin
+        in (0.1495, 0.1496) at k = 3.6e10, delta = 0 persistence at k = 3.8e10,
+        and sufficient applicability thresholds k = 5.5e10 and k = 1.5e11.
+    - name: "two_pow_mul_iterate_Tc"
+      informal: >-
+        Proposition 10(b) affine: exact k-step affine formula
+        2^k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n for all
+        c = 1 (mod 10).
+    - name: "Tc_coding_bijective"
+      informal: >-
+        Proposition 10(b) coding: exact 5-chart coding bijection modulo 5 * 2^k
+        for every c = 1 (mod 10).
+    - name: "Tc_affine_step_carry_transition"
+      informal: >-
+        Proposition 10(b) carry: exact 2-adic carry-transition invariance for
+        every odd c.
+    - name: "Tc_explicit_cycles"
+      informal: >-
+        Proposition 10(b) cycles: explicit verification of fixed points and
+        nontrivial cycles of T_1, T_21, and T_31.
+    - name: "ouroboros_Tc_two_window_bound"
+      informal: >-
+        Proposition 10(b) asymptotic: conditional solely on
+        SchlickeweiFivePlaceSubspace, |S_{c,k}| <= 2^((1 - 0.0052334 - 10^-8) k)
+        for large k and N_{T_c}(X) <= C * X^0.9947666 for every c = 1 (mod 10).

@@ -1,0 +1,33 @@
+# `OuroborosTwoWindow` — Lean 4 Formalization
+
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of *Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros* (version 2).
+
+Companion paper and verification archive: <https://mathdiscoveries.org/results/ouroboros-two-window>.
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+
+## Scope & Structure
+
+All **17 of 17** numbered theorems, propositions, and lemmas of the companion paper are formalized across **36 compared theorems** (`Challenge.lean` ↔ `Solution.lean` via `comparator.json`, `11` `.lean` files, `10,486` lines, `100` `#print axioms` declarations in `Verify.lean`, `33` unconditional theorems + `3` asymptotic theorems parameterized explicitly by `SchlickeweiFivePlaceSubspace`), with zero `sorry` outside `Challenge.lean`, zero `admit`, zero `native_decide`, and standard Lean 4 axioms `{propext, Classical.choice, Quot.sound}` only:
+
+- `OuroborosTwoWindow/Defs.lean` — all 53 public definitions and inductives (`T10`, `Tc`, 5-chart transitions, Perron transfer law, `perronRadius`, `sigma10`, `binEntropy`, `baseVec`, `bellmanPrimalPot`, `suffixVec`, `carryPotential`, `CarryTree`, `carryTreeSum`, `pairedMismatchMGF`, `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`, `shellSurvivorsC`, `NeverDropsC`, `N_Tc`, `N_T`) in pure term mode matching `Challenge.lean` verbatim.
+- `OuroborosTwoWindow/ChartCoding.lean` — 5-chart decimal coding bijection modulo `5 · 2^k`, affine formula, multiplier non-uniqueness, Perron transition law and word-weight lower bound, strong connectivity, diagonal constancy, and independent mismatch MGF bound.
+- `OuroborosTwoWindow/CarryAutomaton.lean` — exact 2-adic affine-step and swap carry invariance in `ℤ`, suffix-tilt `u = 3/25` probability brackets, pure-kernel 200-ordered-row (120-unordered-row) carry Bellman certificate at `z = 1.002064`, and uniform depth-independent paired-tree bound `< 103 / 100`.
+- `OuroborosTwoWindow/Certificates.lean` — pure-kernel `atanh` logarithm bounds, suffix-tilt pressure `< 2^0.994888886`, refined one-window pressure `> 0.00517263295017` and multi-copy barriers, base-tilt odds enclosure with bias `< 19/100`, chart-pair Bellman primal (`z = 1.00088819`) and dual (`z ≥ 1.00088820`) theorems, and uniform `0.0052334 + 10⁻⁸` paired-product saving theorem.
+- `OuroborosTwoWindow/PerronAndScales.lean` — Lemma 11(b) & Lemma 13 intercept/never-dropping floors, Proposition 4(a) exact Perron symmetry, Collatz–Wielandt characterizations and convexity of `perronRadius`, Proposition 3 three-point bracket `0.0051726329501765 < sigma10 < 0.00517263295019`, Proposition 4(b) chart-only slice ceiling and soft-lift `0.00519874`, Proposition 10(a) scale benchmarks, and conjugate `T_c` (`c ≡ 1 (mod 10)`) coding, carry, and explicit cycle theorems.
+- `OuroborosTwoWindow/TwoWindowMain.lean` — Lemma 14 (`five_place_wrap_separation`), generalized `T_c` 60-state carry-tree pairing, Theorem 1 (`ouroboros_two_window_main`), and Proposition 10(b) asymptotic bound (`ouroboros_Tc_two_window_bound`) parameterized explicitly by `SchlickeweiFivePlaceSubspace` (never axiomatized; see `BARRIERS.md`).
+- `Challenge.lean` / `Solution.lean` / `comparator.json` — standalone Mathlib-only Palomar Challenge specification and re-exporting Solution module (`36/36` compared theorems).
+- `OuroborosTwoWindow/Sanity.lean` — `135` Sanity declarations: `29` non-vacuity witnesses for all `29` binder-bearing compared theorems after stripping the cited `SchlickeweiFivePlaceSubspace` hypothesis (`7` compared theorems are zero-binder after stripping), plus `53` affirmative and `53` negative tests covering all `52` testable public definitions/inductives and `CarryTree.brecOn.go`.
+- `OuroborosTwoWindow/Verify.lean` — `#print axioms` audit across all `100` public theorems in all five proof modules.
+- `sources/claims.md` — canonical claim ledger (`C1`–`C36`) aligned 1-to-1 with `Challenge.lean`.
+
+## Building & Checking
+
+```sh
+lake build
+lake env lean OuroborosTwoWindow/Verify.lean
+```
+
+## License
+
+Apache-2.0 (see `LICENSE`).

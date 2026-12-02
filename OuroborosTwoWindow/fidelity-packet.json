@@ -1,0 +1,1267 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "OuroborosTwoWindow.CarryTree.leaf",
+          "type": "OuroborosTwoWindow.CarryTree 0"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "L",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "oHigh",
+              "type": "Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "left",
+              "type": "OuroborosTwoWindow.CarryTree L"
+            },
+            {
+              "binder": "explicit",
+              "name": "right",
+              "type": "OuroborosTwoWindow.CarryTree L"
+            }
+          ],
+          "name": "OuroborosTwoWindow.CarryTree.node",
+          "type": "{L : ℕ} → Bool → OuroborosTwoWindow.CarryTree L → OuroborosTwoWindow.CarryTree L → OuroborosTwoWindow.CarryTree (L + 1)"
+        }
+      ],
+      "kind": "inductive",
+      "name": "OuroborosTwoWindow.CarryTree",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.IsSmooth357",
+      "type": "ℕ → Prop",
+      "value": "fun (D : ℕ) => 0 < D ∧ ∀ (p : ℕ), Nat.Prime p → p ∣ D → p = 3 ∨ p = 5 ∨ p = 7"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.N_T",
+      "type": "ℕ → ℕ",
+      "value": "fun (X : ℕ) => OuroborosTwoWindow.N_Tc 1 X"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.N_Tc",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (c X : ℕ) => (Finset.filter (OuroborosTwoWindow.NeverDropsC c) (Finset.Icc 1 X)).card"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.NeverDropsC",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (c n : ℕ) => ∀ (j : ℕ), n ≤ (OuroborosTwoWindow.Tc c)^[j] n"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ",
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
+      "type": "Prop",
+      "value": "∀ (δ : ℝ),\n  0 < δ →\n    ∃ (H₀ : ℝ) (R : ℕ) (slopes : Fin R → ℚ),\n      ∀ (x z : ℤ),\n        x.gcd z = 1 →\n          x ≠ 0 →\n            z ≠ 0 →\n              x ≠ z →\n                H₀ ≤ max |↑x| |↑z| →\n                  OuroborosTwoWindow.fivePlaceProduct x z < (↑x ^ 2 + ↑z ^ 2) ^ (-δ / 2) →\n                    ∃ (i : Fin R), ↑z / ↑x = slopes i",
+      "value_typed": "∀ (δ : ℝ),\n  0 < δ →\n    ∃ (H₀ : ℝ) (R : ℕ) (slopes : Fin R → ℚ),\n      ∀ (x z : ℤ),\n        x.gcd z = 1 →\n          x ≠ 0 →\n            z ≠ 0 →\n              x ≠ z →\n                H₀ ≤ max |(↑x : ℝ)| |(↑z : ℝ)| →\n                  OuroborosTwoWindow.fivePlaceProduct x z < ((↑x : ℝ) ^ 2 + (↑z : ℝ) ^ 2) ^ (-δ / 2) →\n                    ∃ (i : Fin R), (↑z : ℚ) / (↑x : ℚ) = slopes i"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.T10",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else (n % 10 * n + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.Tc",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (c n : ℕ) => if n % 2 = 0 then n / 2 else (n % 10 * n + c) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseBranchHi12",
+      "type": "Fin 5 → Bool → ℕ",
+      "value": "fun (c : Fin 5) (b : Bool) =>\n  if b = true then OuroborosTwoWindow.baseOddLower12 c + 1 else 10 ^ 12 - OuroborosTwoWindow.baseOddLower12 c"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseBranchLo12",
+      "type": "Fin 5 → Bool → ℕ",
+      "value": "fun (c : Fin 5) (b : Bool) =>\n  if b = true then OuroborosTwoWindow.baseOddLower12 c else 10 ^ 12 - OuroborosTwoWindow.baseOddLower12 c - 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseOddLower12",
+      "type": "Fin 5 → ℕ",
+      "value": "fun (c : Fin 5) =>\n  match ↑c with\n  | 0 => 534416317135\n  | 1 => 465583682864\n  | 2 => 594883698172\n  | 3 => 543506178170\n  | x => 524558954880",
+      "value_typed": "fun (c : Fin 5) =>\n  match (↑c : ℕ) with\n  | 0 => 534416317135\n  | 1 => 465583682864\n  | 2 => 594883698172\n  | 3 => 543506178170\n  | x => 524558954880"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.baseProb.eq_1",
+          "statement": "∀ (c : Fin 5) (b : Bool), OuroborosTwoWindow.baseProb c b = OuroborosTwoWindow.perronProb OuroborosTwoWindow.baseVecR (122 / 1129) c b"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseProb",
+      "type": "Fin 5 → Bool → ℝ",
+      "value": "fun (c : Fin 5) (b : Bool) => OuroborosTwoWindow.perronProb OuroborosTwoWindow.baseVecR (122 / 1129) c b"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseVec",
+      "type": "Fin 5 → ℕ",
+      "value": "fun (c : Fin 5) =>\n  match ↑c with\n  | 0 => 1000000000000000000\n  | 1 => 840367291052076529\n  | 2 => 965799935875253463\n  | 3 => 964608531727969389\n  | x => 945775918322128461",
+      "value_typed": "fun (c : Fin 5) =>\n  match (↑c : ℕ) with\n  | 0 => 1000000000000000000\n  | 1 => 840367291052076529\n  | 2 => 965799935875253463\n  | 3 => 964608531727969389\n  | x => 945775918322128461"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.baseVecR",
+      "type": "Fin 5 → ℝ",
+      "value": "fun (c : Fin 5) => ↑(OuroborosTwoWindow.baseVec c)",
+      "value_typed": "fun (c : Fin 5) => (↑(OuroborosTwoWindow.baseVec c) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.bellmanPrimalPot",
+      "type": "Fin 15 → ℕ",
+      "value": "fun (p : Fin 15) =>\n  match ↑p with\n  | 0 => 1000000000000\n  | 1 => 1001663271580\n  | 2 => 998948077656\n  | 3 => 1000153952344\n  | 4 => 1000244124387\n  | 5 => 1000000000000\n  | 6 => 999112334730\n  | 7 => 1001487903933\n  | 8 => 1001209880598\n  | 9 => 1000000000000\n  | 10 => 999173724040\n  | 11 => 998027648275\n  | 12 => 1000000000000\n  | 13 => 999788890711\n  | x => 1000000000000",
+      "value_typed": "fun (p : Fin 15) =>\n  match (↑p : ℕ) with\n  | 0 => 1000000000000\n  | 1 => 1001663271580\n  | 2 => 998948077656\n  | 3 => 1000153952344\n  | 4 => 1000244124387\n  | 5 => 1000000000000\n  | 6 => 999112334730\n  | 7 => 1001487903933\n  | 8 => 1001209880598\n  | 9 => 1000000000000\n  | 10 => 999173724040\n  | 11 => 998027648275\n  | 12 => 1000000000000\n  | 13 => 999788890711\n  | x => 1000000000000"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.binEntropy",
+      "type": "ℝ → ℝ",
+      "value": "fun (p : ℝ) => p * -Real.logb 2 p + (1 - p) * -Real.logb 2 (1 - p)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.branchMult",
+      "type": "Fin 5 → Bool → ℕ",
+      "value": "fun (c : Fin 5) (b : Bool) => if b = true then OuroborosTwoWindow.oddDigit c else 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryNextF",
+      "type": "Fin 5 → Fin 5 → Bool → Bool → Bool → Bool → Bool",
+      "value": "fun (i j : Fin 5) (sIsThree flip oHigh a : Bool) =>\n  have b := a ^^ flip;\n  have s := if sIsThree = true then 3 else 1;\n  have o := (if flip = true then 1 else 0) + if oHigh = true then 2 else 0;\n  have A := ↑(OuroborosTwoWindow.branchMult i a);\n  have B := ↑(OuroborosTwoWindow.branchMult j b);\n  have s' := s * B * A % 4;\n  have aZ := if a = true then 1 else 0;\n  have bZ := if b = true then 1 else 0;\n  (B * o + bZ - s' * aZ) / 2 % 2 == 1",
+      "value_typed": "fun (i j : Fin 5) (sIsThree flip oHigh a : Bool) =>\n  have b := a ^^ flip;\n  have s := if sIsThree = true then 3 else 1;\n  have o := (if flip = true then 1 else 0) + if oHigh = true then 2 else 0;\n  have A := (↑(OuroborosTwoWindow.branchMult i a) : ℤ);\n  have B := (↑(OuroborosTwoWindow.branchMult j b) : ℤ);\n  have s' := s * B * A % 4;\n  have aZ := if a = true then 1 else 0;\n  have bZ := if b = true then 1 else 0;\n  (B * o + bZ - s' * aZ) / 2 % 2 == 1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryNextS",
+      "type": "Fin 5 → Fin 5 → Bool → Bool → Bool → Bool",
+      "value": "fun (i j : Fin 5) (sIsThree flip a : Bool) =>\n  have b := a ^^ flip;\n  have s := if sIsThree = true then 3 else 1;\n  have A := OuroborosTwoWindow.branchMult i a;\n  have B := OuroborosTwoWindow.branchMult j b;\n  s * B * A % 4 == 3"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryPotential",
+      "type": "Fin 15 → Bool → Bool → ℕ",
+      "value": "fun (p : Fin 15) (sIsThree flip : Bool) =>\n  have col := (if sIsThree = true then 2 else 0) + if flip = true then 1 else 0;\n  match ↑p, col with\n  | 0, 0 => 1000000000000\n  | 0, 1 => 1000030915383\n  | 0, 2 => 1002194033518\n  | 0, x => 1001411933237\n  | 1, 0 => 998420767121\n  | 1, 1 => 1003841948762\n  | 1, 2 => 1001233912786\n  | 1, x => 1004180194814\n  | 2, 0 => 1000667020395\n  | 2, 1 => 993684235756\n  | 2, 2 => 999488762241\n  | 2, x => 994472673301\n  | 3, 0 => 1001842864825\n  | 3, 1 => 999971938877\n  | 3, 2 => 1002289630605\n  | 3, x => 999719947341\n  | 4, 0 => 999666639044\n  | 4, 1 => 1001418535839\n  | 4, 2 => 1002927950011\n  | 4, x => 1001772256188\n  | 5, 0 => 1000000000000\n  | 5, 1 => 999951730499\n  | 5, 2 => 1003937998970\n  | 5, x => 1005188984454\n  | 6, 0 => 991543401876\n  | 6, 1 => 1001088407850\n  | 6, 2 => 994455017926\n  | 6, x => 1003053305853\n  | 7, 0 => 998911457148\n  | 7, 1 => 1002744837926\n  | 7, 2 => 999593603917\n  | 7, x => 1006069993603\n  | 8, 0 => 997461007541\n  | 8, 1 => 1001927320177\n  | 8, 2 => 1001659508863\n  | 8, x => 1006667557482\n  | 9, 0 => 1000000000000\n  | 9, 1 => 982341012346\n  | 9, 2 => 1003377182078\n  | 9, x => 983452855986\n  | 10, 0 => 999171744211\n  | 10, 1 => 993675552855\n  | 10, 2 => 1002419928845\n  | 10, x => 992726981027\n  | 11, 0 => 998046760909\n  | 11, 1 => 992980717557\n  | 11, 2 => 1000368638613\n  | 11, x => 995984230325\n  | 12, 0 => 1000000000000\n  | 12, 1 => 999751443052\n  | 12, 2 => 1002864249962\n  | 12, x => 998822291274\n  | 13, 0 => 1001114872082\n  | 13, 1 => 997740643477\n  | 13, 2 => 999979409791\n  | 13, x => 1002843095801\n  | x, 0 => 1000000000000\n  | x, 1 => 996934925530\n  | x, 2 => 1004332039795\n  | x, x_1 => 1003676510119",
+      "value_typed": "fun (p : Fin 15) (sIsThree flip : Bool) =>\n  have col := (if sIsThree = true then 2 else 0) + if flip = true then 1 else 0;\n  match (↑p : ℕ), col with\n  | 0, 0 => 1000000000000\n  | 0, 1 => 1000030915383\n  | 0, 2 => 1002194033518\n  | 0, x => 1001411933237\n  | 1, 0 => 998420767121\n  | 1, 1 => 1003841948762\n  | 1, 2 => 1001233912786\n  | 1, x => 1004180194814\n  | 2, 0 => 1000667020395\n  | 2, 1 => 993684235756\n  | 2, 2 => 999488762241\n  | 2, x => 994472673301\n  | 3, 0 => 1001842864825\n  | 3, 1 => 999971938877\n  | 3, 2 => 1002289630605\n  | 3, x => 999719947341\n  | 4, 0 => 999666639044\n  | 4, 1 => 1001418535839\n  | 4, 2 => 1002927950011\n  | 4, x => 1001772256188\n  | 5, 0 => 1000000000000\n  | 5, 1 => 999951730499\n  | 5, 2 => 1003937998970\n  | 5, x => 1005188984454\n  | 6, 0 => 991543401876\n  | 6, 1 => 1001088407850\n  | 6, 2 => 994455017926\n  | 6, x => 1003053305853\n  | 7, 0 => 998911457148\n  | 7, 1 => 1002744837926\n  | 7, 2 => 999593603917\n  | 7, x => 1006069993603\n  | 8, 0 => 997461007541\n  | 8, 1 => 1001927320177\n  | 8, 2 => 1001659508863\n  | 8, x => 1006667557482\n  | 9, 0 => 1000000000000\n  | 9, 1 => 982341012346\n  | 9, 2 => 1003377182078\n  | 9, x => 983452855986\n  | 10, 0 => 999171744211\n  | 10, 1 => 993675552855\n  | 10, 2 => 1002419928845\n  | 10, x => 992726981027\n  | 11, 0 => 998046760909\n  | 11, 1 => 992980717557\n  | 11, 2 => 1000368638613\n  | 11, x => 995984230325\n  | 12, 0 => 1000000000000\n  | 12, 1 => 999751443052\n  | 12, 2 => 1002864249962\n  | 12, x => 998822291274\n  | 13, 0 => 1001114872082\n  | 13, 1 => 997740643477\n  | 13, 2 => 999979409791\n  | 13, x => 1002843095801\n  | x, 0 => 1000000000000\n  | x, 1 => 996934925530\n  | x, 2 => 1004332039795\n  | x, x_1 => 1003676510119"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.carryTreeSum.eq_1",
+          "statement": "∀ (x x_1 : Fin 5) (x_2 x_3 : Bool), OuroborosTwoWindow.carryTreeSum x x_1 x_2 x_3 OuroborosTwoWindow.CarryTree.leaf = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.carryTreeSum.eq_2",
+          "statement": "∀ (x x_1 : Fin 5) (x_2 x_3 : Bool) (n : ℕ) (oH : Bool) (l r : OuroborosTwoWindow.CarryTree n), OuroborosTwoWindow.carryTreeSum x x_1 x_2 x_3 (OuroborosTwoWindow.CarryTree.node oH l r) = (if x_3 = true then 1002064 / 10 ^ 6 else 1) * (√(OuroborosTwoWindow.suffixProb x false * OuroborosTwoWindow.suffixProb x_1 (false ^^ x_3)) * OuroborosTwoWindow.carryTreeSum (OuroborosTwoWindow.stepChart x false) (OuroborosTwoWindow.stepChart x_1 (false ^^ x_3)) (OuroborosTwoWindow.carryNextS x x_1 x_2 x_3 false) (OuroborosTwoWindow.carryNextF x x_1 x_2 x_3 oH false) l + √(OuroborosTwoWindow.suffixProb x true * OuroborosTwoWindow.suffixProb x_1 (true ^^ x_3)) * OuroborosTwoWindow.carryTreeSum (OuroborosTwoWindow.stepChart x true) (OuroborosTwoWindow.stepChart x_1 (true ^^ x_3)) (OuroborosTwoWindow.carryNextS x x_1 x_2 x_3 true) (OuroborosTwoWindow.carryNextF x x_1 x_2 x_3 oH true) r)"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryTreeSum",
+      "type": "{L : ℕ} → Fin 5 → Fin 5 → Bool → Bool → OuroborosTwoWindow.CarryTree L → ℝ",
+      "value": "fun (x : ℕ) (x_1 x_2 : Fin 5) (x_3 x_4 : Bool) (x_5 : OuroborosTwoWindow.CarryTree x) =>\n  OuroborosTwoWindow.CarryTree.brecOn (motive := fun (x : ℕ) (x_6 : OuroborosTwoWindow.CarryTree x) =>\n    Fin 5 → Fin 5 → Bool → Bool → ℝ) x_5 OuroborosTwoWindow.carryTreeSum._f x_1 x_2 x_3 x_4"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryVMax",
+      "type": "ℕ",
+      "value": "1006667557482"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.carryVMin",
+      "type": "ℕ",
+      "value": "982341012346"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.chartOf.eq_1",
+          "statement": "∀ (n : ℕ), OuroborosTwoWindow.chartOf n = ⟨n % 5, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.chartOf",
+      "type": "ℕ → Fin 5",
+      "value": "fun (n : ℕ) => ⟨n % 5, ⋯⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.decMult.eq_1",
+          "statement": "∀ (x : ℕ), OuroborosTwoWindow.decMult 0 x = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.decMult.eq_2",
+          "statement": "∀ (x k : ℕ), OuroborosTwoWindow.decMult k.succ x = OuroborosTwoWindow.decMult k x * OuroborosTwoWindow.branchMult (OuroborosTwoWindow.chartOf (OuroborosTwoWindow.T10^[k] x)) (OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[k] x))"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decMult",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x OuroborosTwoWindow.decMult._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.decMultC.eq_1",
+          "statement": "∀ (c x : ℕ), OuroborosTwoWindow.decMultC c 0 x = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.decMultC.eq_2",
+          "statement": "∀ (c x k : ℕ), OuroborosTwoWindow.decMultC c k.succ x = OuroborosTwoWindow.decMultC c k x * OuroborosTwoWindow.branchMult (OuroborosTwoWindow.chartOf ((OuroborosTwoWindow.Tc c)^[k] x)) (OuroborosTwoWindow.decStepParity ((OuroborosTwoWindow.Tc c)^[k] x))"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decMultC",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (c x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x (OuroborosTwoWindow.decMultC._f c) x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.decOffset.eq_1",
+          "statement": "∀ (x : ℕ), OuroborosTwoWindow.decOffset 0 x = 0"
+        },
+        {
+          "name": "OuroborosTwoWindow.decOffset.eq_2",
+          "statement": "∀ (x k : ℕ), OuroborosTwoWindow.decOffset k.succ x = OuroborosTwoWindow.decOffset k x * OuroborosTwoWindow.branchMult (OuroborosTwoWindow.chartOf (OuroborosTwoWindow.T10^[k] x)) (OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[k] x)) + if OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[k] x) = true then 2 ^ k else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decOffset",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x OuroborosTwoWindow.decOffset._f x_1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.decOffsetC.eq_1",
+          "statement": "∀ (c x : ℕ), OuroborosTwoWindow.decOffsetC c 0 x = 0"
+        },
+        {
+          "name": "OuroborosTwoWindow.decOffsetC.eq_2",
+          "statement": "∀ (c x k : ℕ), OuroborosTwoWindow.decOffsetC c k.succ x = OuroborosTwoWindow.decOffsetC c k x * OuroborosTwoWindow.branchMult (OuroborosTwoWindow.chartOf ((OuroborosTwoWindow.Tc c)^[k] x)) (OuroborosTwoWindow.decStepParity ((OuroborosTwoWindow.Tc c)^[k] x)) + if OuroborosTwoWindow.decStepParity ((OuroborosTwoWindow.Tc c)^[k] x) = true then 2 ^ k else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decOffsetC",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (c x x_1 : ℕ) => Nat.brecOn (motive := fun (x : ℕ) => ℕ → ℕ) x (OuroborosTwoWindow.decOffsetC._f c) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decParityWord",
+      "type": "(k : ℕ) → ℕ → Fin k → Bool",
+      "value": "fun (k n : ℕ) (j : Fin k) => OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[↑j] n)",
+      "value_typed": "fun (k n : ℕ) (j : Fin k) => OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[(↑j : ℕ)] n)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decParityWordC",
+      "type": "ℕ → (k : ℕ) → ℕ → Fin k → Bool",
+      "value": "fun (c k n : ℕ) (j : Fin k) => OuroborosTwoWindow.decStepParity ((OuroborosTwoWindow.Tc c)^[↑j] n)",
+      "value_typed": "fun (c k n : ℕ) (j : Fin k) => OuroborosTwoWindow.decStepParity ((OuroborosTwoWindow.Tc c)^[(↑j : ℕ)] n)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.decStepParity",
+      "type": "ℕ → Bool",
+      "value": "fun (n : ℕ) => n % 2 == 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.evenChart.eq_1",
+          "statement": "∀ (c : Fin 5), OuroborosTwoWindow.evenChart c = ⟨3 * (↑c : ℕ) % 5, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.evenChart",
+      "type": "Fin 5 → Fin 5",
+      "value": "fun (c : Fin 5) => ⟨3 * ↑c % 5, ⋯⟩",
+      "value_typed": "fun (c : Fin 5) => ⟨3 * (↑c : ℕ) % 5, ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.fivePlaceProduct",
+      "type": "ℤ → ℤ → ℝ",
+      "value": "fun (X Z : ℤ) =>\n  |↑X - ↑Z| * |↑Z| * OuroborosTwoWindow.padicAbs 2 (X * Z) * OuroborosTwoWindow.padicAbs 3 (X * Z) *\n      OuroborosTwoWindow.padicAbs 5 (X * Z) *\n    OuroborosTwoWindow.padicAbs 7 (X * Z)",
+      "value_typed": "fun (X Z : ℤ) =>\n  |(↑X : ℝ) - (↑Z : ℝ)| * |(↑Z : ℝ)| * OuroborosTwoWindow.padicAbs 2 (X * Z) * OuroborosTwoWindow.padicAbs 3 (X * Z) *\n      OuroborosTwoWindow.padicAbs 5 (X * Z) *\n    OuroborosTwoWindow.padicAbs 7 (X * Z)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.lawWordProb.eq_1",
+          "statement": "∀ (P : Fin 5 → Bool → ℝ) (x : Fin 5), OuroborosTwoWindow.lawWordProb P x [] = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.lawWordProb.eq_2",
+          "statement": "∀ (P : Fin 5 → Bool → ℝ) (x : Fin 5) (b : Bool) (bs : List Bool), OuroborosTwoWindow.lawWordProb P x (b :: bs) = P x b * OuroborosTwoWindow.lawWordProb P (OuroborosTwoWindow.stepChart x b) bs"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.lawWordProb",
+      "type": "(Fin 5 → Bool → ℝ) → Fin 5 → List Bool → ℝ",
+      "value": "fun (P : Fin 5 → Bool → ℝ) (x : Fin 5) (x_1 : List Bool) =>\n  List.brecOn (motive := fun (x : List Bool) => Fin 5 → ℝ) x_1 (OuroborosTwoWindow.lawWordProb._f P) x"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.oddChart.eq_1",
+          "statement": "∀ (c : Fin 5), OuroborosTwoWindow.oddChart c = ⟨3 * (OuroborosTwoWindow.oddDigit c * (↑c : ℕ) + 1) % 5, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.oddChart",
+      "type": "Fin 5 → Fin 5",
+      "value": "fun (c : Fin 5) => ⟨3 * (OuroborosTwoWindow.oddDigit c * ↑c + 1) % 5, ⋯⟩",
+      "value_typed": "fun (c : Fin 5) => ⟨3 * (OuroborosTwoWindow.oddDigit c * (↑c : ℕ) + 1) % 5, ⋯⟩"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.oddDigit",
+      "type": "Fin 5 → ℕ",
+      "value": "fun (c : Fin 5) => if ↑c % 2 = 1 then ↑c else ↑c + 5",
+      "value_typed": "fun (c : Fin 5) => if (↑c : ℕ) % 2 = 1 then (↑c : ℕ) else (↑c : ℕ) + 5"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.padicAbs",
+      "type": "ℕ → ℤ → ℝ",
+      "value": "fun (p : ℕ) (x : ℤ) => if x = 0 then 0 else (↑p ^ padicValNat p x.natAbs)⁻¹",
+      "value_typed": "fun (p : ℕ) (x : ℤ) => if x = 0 then 0 else ((↑p : ℝ) ^ padicValNat p x.natAbs)⁻¹"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.pairIdx.eq_1",
+          "statement": "∀ (i j : Fin 5),\n  OuroborosTwoWindow.pairIdx i j =\n    match min (↑i : ℕ) (↑j : ℕ), max (↑i : ℕ) (↑j : ℕ) with\n    | 0, 0 => 0\n    | 0, 1 => 1\n    | 0, 2 => 2\n    | 0, 3 => 3\n    | 0, 4 => 4\n    | 1, 1 => 5\n    | 1, 2 => 6\n    | 1, 3 => 7\n    | 1, 4 => 8\n    | 2, 2 => 9\n    | 2, 3 => 10\n    | 2, 4 => 11\n    | 3, 3 => 12\n    | 3, 4 => 13\n    | x, x_1 => 14"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.pairIdx",
+      "type": "Fin 5 → Fin 5 → Fin 15",
+      "value": "fun (i j : Fin 5) =>\n  have lo := min ↑i ↑j;\n  have hi := max ↑i ↑j;\n  match lo, hi with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 1 => 5\n  | 1, 2 => 6\n  | 1, 3 => 7\n  | 1, 4 => 8\n  | 2, 2 => 9\n  | 2, 3 => 10\n  | 2, 4 => 11\n  | 3, 3 => 12\n  | 3, 4 => 13\n  | x, x_1 => 14",
+      "value_typed": "fun (i j : Fin 5) =>\n  have lo := min (↑i : ℕ) (↑j : ℕ);\n  have hi := max (↑i : ℕ) (↑j : ℕ);\n  match lo, hi with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 1 => 5\n  | 1, 2 => 6\n  | 1, 3 => 7\n  | 1, 4 => 8\n  | 2, 2 => 9\n  | 2, 3 => 10\n  | 2, 4 => 11\n  | 3, 3 => 12\n  | 3, 4 => 13\n  | x, x_1 => 14"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.pairedMismatchMGF.eq_1",
+          "statement": "∀ (P : Fin 5 → Bool → ℝ) (w : ℝ) (x x_1 : Fin 5), OuroborosTwoWindow.pairedMismatchMGF P w 0 x x_1 = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.pairedMismatchMGF.eq_2",
+          "statement": "∀ (P : Fin 5 → Bool → ℝ) (w : ℝ) (x x_1 : Fin 5) (L : ℕ), OuroborosTwoWindow.pairedMismatchMGF P w L.succ x x_1 = P x false * P x_1 false * OuroborosTwoWindow.pairedMismatchMGF P w L (OuroborosTwoWindow.evenChart x) (OuroborosTwoWindow.evenChart x_1) + P x true * P x_1 true * OuroborosTwoWindow.pairedMismatchMGF P w L (OuroborosTwoWindow.oddChart x) (OuroborosTwoWindow.oddChart x_1) + w * (P x false * P x_1 true * OuroborosTwoWindow.pairedMismatchMGF P w L (OuroborosTwoWindow.evenChart x) (OuroborosTwoWindow.oddChart x_1) + P x true * P x_1 false * OuroborosTwoWindow.pairedMismatchMGF P w L (OuroborosTwoWindow.oddChart x) (OuroborosTwoWindow.evenChart x_1))"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.pairedMismatchMGF",
+      "type": "(Fin 5 → Bool → ℝ) → ℝ → ℕ → Fin 5 → Fin 5 → ℝ",
+      "value": "fun (P : Fin 5 → Bool → ℝ) (w : ℝ) (x : ℕ) (x_1 x_2 : Fin 5) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Fin 5 → Fin 5 → ℝ) x (OuroborosTwoWindow.pairedMismatchMGF._f P w) x_1 x_2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.perronProb",
+      "type": "(Fin 5 → ℝ) → ℝ → Fin 5 → Bool → ℝ",
+      "value": "fun (v : Fin 5 → ℝ) (t : ℝ) (c : Fin 5) (b : Bool) =>\n  (if b = true then ↑(OuroborosTwoWindow.oddDigit c) ^ t * v (OuroborosTwoWindow.oddChart c)\n    else v (OuroborosTwoWindow.evenChart c)) /\n    OuroborosTwoWindow.perronRowSum v t c",
+      "value_typed": "fun (v : Fin 5 → ℝ) (t : ℝ) (c : Fin 5) (b : Bool) =>\n  (if b = true then (↑(OuroborosTwoWindow.oddDigit c) : ℝ) ^ t * v (OuroborosTwoWindow.oddChart c)\n    else v (OuroborosTwoWindow.evenChart c)) /\n    OuroborosTwoWindow.perronRowSum v t c"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.perronRadius.eq_1",
+          "statement": "∀ (t : ℝ), OuroborosTwoWindow.perronRadius t = sInf {R : ℝ | ∃ (v : Fin 5 → ℝ), (∀ (c : Fin 5), 0 < v c) ∧ ∀ (c : Fin 5), 1 / 2 * 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c ≤ R * v c}"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.perronRadius",
+      "type": "ℝ → ℝ",
+      "value": "fun (t : ℝ) =>\n  sInf\n    {R : ℝ |\n      ∃ (v : Fin 5 → ℝ),\n        (∀ (c : Fin 5), 0 < v c) ∧ ∀ (c : Fin 5), 1 / 2 * 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c ≤ R * v c}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.perronRowSum",
+      "type": "(Fin 5 → ℝ) → ℝ → Fin 5 → ℝ",
+      "value": "fun (v : Fin 5 → ℝ) (t : ℝ) (c : Fin 5) =>\n  v (OuroborosTwoWindow.evenChart c) + ↑(OuroborosTwoWindow.oddDigit c) ^ t * v (OuroborosTwoWindow.oddChart c)",
+      "value_typed": "fun (v : Fin 5 → ℝ) (t : ℝ) (c : Fin 5) =>\n  v (OuroborosTwoWindow.evenChart c) + (↑(OuroborosTwoWindow.oddDigit c) : ℝ) ^ t * v (OuroborosTwoWindow.oddChart c)"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.refinedRowRatioDen",
+      "type": "ℕ",
+      "value": "472887959161064230500000000000000000"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.refinedRowRatioNum",
+      "type": "ℕ",
+      "value": "471195504462776601760919106403375529"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.shellSurvivors",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (k : ℕ) => OuroborosTwoWindow.shellSurvivorsC 1 k"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.shellSurvivorsC",
+      "type": "ℕ → ℕ → Finset ℕ",
+      "value": "fun (c k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ j ≤ k + k / 2, 2 ^ ((1 - 1 / 10 ^ 9) * ↑j) ≤ ↑(OuroborosTwoWindow.decMultC c j n)}",
+      "value_typed": "fun (c k : ℕ) =>\n  {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |\n    ∀ j ≤ k + k / 2, 2 ^ ((1 - 1 / 10 ^ 9) * (↑j : ℝ)) ≤ (↑(OuroborosTwoWindow.decMultC c j n) : ℝ)}"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.sigma10",
+      "type": "ℝ",
+      "value": "-Real.logb 2 (sInf {r : ℝ | ∃ (t : ℝ), 0 < t ∧ r = OuroborosTwoWindow.perronRadius t})"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.stepChart",
+      "type": "Fin 5 → Bool → Fin 5",
+      "value": "fun (c : Fin 5) (b : Bool) => if b = true then OuroborosTwoWindow.oddChart c else OuroborosTwoWindow.evenChart c"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.suffixProb.eq_1",
+          "statement": "∀ (c : Fin 5) (b : Bool), OuroborosTwoWindow.suffixProb c b = OuroborosTwoWindow.perronProb OuroborosTwoWindow.suffixVecR (3 / 25) c b"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.suffixProb",
+      "type": "Fin 5 → Bool → ℝ",
+      "value": "fun (c : Fin 5) (b : Bool) => OuroborosTwoWindow.perronProb OuroborosTwoWindow.suffixVecR (3 / 25) c b"
+    },
+    {
+      "kind": "def",
+      "name": "OuroborosTwoWindow.suffixVec",
+      "type": "Fin 5 → ℕ",
+      "value": "fun (c : Fin 5) =>\n  match ↑c with\n  | 0 => 100000000000000\n  | 1 => 82437269671469\n  | 2 => 96380703789991\n  | 3 => 96103990558152\n  | x => 94048584644733",
+      "value_typed": "fun (c : Fin 5) =>\n  match (↑c : ℕ) with\n  | 0 => 100000000000000\n  | 1 => 82437269671469\n  | 2 => 96380703789991\n  | 3 => 96103990558152\n  | x => 94048584644733"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.suffixVecR",
+      "type": "Fin 5 → ℝ",
+      "value": "fun (c : Fin 5) => ↑(OuroborosTwoWindow.suffixVec c)",
+      "value_typed": "fun (c : Fin 5) => (↑(OuroborosTwoWindow.suffixVec c) : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.wordChart.eq_1",
+          "statement": "∀ (x : Fin 5), OuroborosTwoWindow.wordChart x [] = x"
+        },
+        {
+          "name": "OuroborosTwoWindow.wordChart.eq_2",
+          "statement": "∀ (x : Fin 5) (b : Bool) (bs : List Bool), OuroborosTwoWindow.wordChart x (b :: bs) = OuroborosTwoWindow.wordChart (OuroborosTwoWindow.stepChart x b) bs"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.wordChart",
+      "type": "Fin 5 → List Bool → Fin 5",
+      "value": "fun (x : Fin 5) (x_1 : List Bool) =>\n  List.brecOn (motive := fun (x : List Bool) => Fin 5 → Fin 5) x_1 OuroborosTwoWindow.wordChart._f x"
+    },
+    {
+      "equations": [
+        {
+          "name": "OuroborosTwoWindow.wordMult.eq_1",
+          "statement": "∀ (x : Fin 5), OuroborosTwoWindow.wordMult x [] = 1"
+        },
+        {
+          "name": "OuroborosTwoWindow.wordMult.eq_2",
+          "statement": "∀ (x : Fin 5) (b : Bool) (bs : List Bool), OuroborosTwoWindow.wordMult x (b :: bs) = OuroborosTwoWindow.branchMult x b * OuroborosTwoWindow.wordMult (OuroborosTwoWindow.stepChart x b) bs"
+        }
+      ],
+      "kind": "def",
+      "name": "OuroborosTwoWindow.wordMult",
+      "type": "Fin 5 → List Bool → ℕ",
+      "value": "fun (x : Fin 5) (x_1 : List Bool) =>\n  List.brecOn (motive := fun (x : List Bool) => Fin 5 → ℕ) x_1 OuroborosTwoWindow.wordMult._f x"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.T10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.T10",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.Tc",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.Tc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.Tc_coding_bijective",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.baseBranchHi12",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.baseBranchLo12",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.baseProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.binEntropy",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carryNextF",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carryNextF",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carryNextS",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.chartOf",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.decStepParity",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.evenChart",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.le_perronRadius_of_vec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.oddChart",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.oddDigit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.padicAbs",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perronProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perronRadius",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perronRadius",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perronRadius_le_of_vec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.perron_word_weight_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.shellSurvivorsC",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.sigma10",
+      "details": [
+        "InfSet.sInf",
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.sigma10_three_point_bracket",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "details": [
+        "Real.logb"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.suffixProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.swap_carry_state_invariant",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "statement": "∀ {c D M E x y x' y' A B a b : ℤ},\n  c % 2 = 1 →\n    D % 2 = 1 →\n      M % 2 = 1 →\n        A % 2 = 1 →\n          B % 2 = 1 →\n            D * y = M * x + c * E →\n              2 * x' = A * x + c * a →\n                2 * y' = B * y + c * b →\n                  have D' := D * A;\n                  have M' := M * B;\n                  have num := A * B * E + D * A * b - M * B * a;\n                  have E' := num / 2;\n                  have s := M * D % 4;\n                  have o := E * D % 4;\n                  have s' := s * B * A % 4;\n                  b % 2 = (a + E) % 2 ∧ D' % 2 = 1 ∧ M' % 2 = 1 ∧ num % 2 = 0 ∧ D' * y' = M' * x' + c * E' ∧ M' * D' % 4 = s' ∧ (B * o + b - s' * a) % 2 = 0 ∧ E' * D' % 2 = (B * o + b - s' * a) / 2 % 2",
+      "statement_sha256": "c78e973c78beb35339968bb2e682b073ebbe5376f48a62205d78c67f6e4d7810"
+    },
+    {
+      "name": "OuroborosTwoWindow.Tc_coding_bijective",
+      "statement": "∀ {c : ℕ}, c % 10 = 1 → ∀ (k : ℕ), Function.Bijective fun (x : Fin (5 * 2 ^ k)) => (OuroborosTwoWindow.chartOf ↑x, OuroborosTwoWindow.decParityWordC c k ↑x)",
+      "statement_sha256": "384df1c00dd6d38af46e84a80d11a0c7e0d64d9fbe64f3cde882cb303107d703",
+      "statement_typed": "∀ {c : ℕ}, c % 10 = 1 → ∀ (k : ℕ), Function.Bijective fun (x : Fin (5 * 2 ^ k)) => (OuroborosTwoWindow.chartOf (↑x : ℕ), OuroborosTwoWindow.decParityWordC c k (↑x : ℕ))"
+    },
+    {
+      "name": "OuroborosTwoWindow.Tc_explicit_cycles",
+      "statement": "(OuroborosTwoWindow.Tc 1 1 = 1 ∧ OuroborosTwoWindow.Tc 1 5 = 13 ∧ OuroborosTwoWindow.Tc 1 13 = 20 ∧ OuroborosTwoWindow.Tc 1 20 = 10 ∧ OuroborosTwoWindow.Tc 1 10 = 5) ∧ (OuroborosTwoWindow.Tc 21 21 = 21 ∧ OuroborosTwoWindow.Tc 21 1 = 11 ∧ OuroborosTwoWindow.Tc 21 11 = 16 ∧ OuroborosTwoWindow.Tc 21 16 = 8 ∧ OuroborosTwoWindow.Tc 21 8 = 4 ∧ OuroborosTwoWindow.Tc 21 4 = 2 ∧ OuroborosTwoWindow.Tc 21 2 = 1 ∧ OuroborosTwoWindow.Tc 21 9 = 51 ∧ OuroborosTwoWindow.Tc 21 51 = 36 ∧ OuroborosTwoWindow.Tc 21 36 = 18 ∧ OuroborosTwoWindow.Tc 21 18 = 9) ∧ OuroborosTwoWindow.Tc 31 31 = 31 ∧ OuroborosTwoWindow.Tc 31 1 = 16 ∧ OuroborosTwoWindow.Tc 31 16 = 8 ∧ OuroborosTwoWindow.Tc 31 8 = 4 ∧ OuroborosTwoWindow.Tc 31 4 = 2 ∧ OuroborosTwoWindow.Tc 31 2 = 1 ∧ OuroborosTwoWindow.Tc 31 5 = 28 ∧ OuroborosTwoWindow.Tc 31 28 = 14 ∧ OuroborosTwoWindow.Tc 31 14 = 7 ∧ OuroborosTwoWindow.Tc 31 7 = 40 ∧ OuroborosTwoWindow.Tc 31 40 = 20 ∧ OuroborosTwoWindow.Tc 31 20 = 10 ∧ OuroborosTwoWindow.Tc 31 10 = 5",
+      "statement_sha256": "ba8fb53af3b4b7ff924dadd55aadaabee13aef383827763facc5a290374c9f1a"
+    },
+    {
+      "name": "OuroborosTwoWindow.affine_step_carry_transition",
+      "statement": "∀ {D M E x y x' y' A B a b : ℤ},\n  D % 2 = 1 →\n    M % 2 = 1 →\n      A % 2 = 1 →\n        B % 2 = 1 →\n          D * y = M * x + E →\n            2 * x' = A * x + a →\n              2 * y' = B * y + b →\n                b % 2 = (a + E) % 2 →\n                  have D' := D * A;\n                  have M' := M * B;\n                  have num := A * B * E + D * A * b - M * B * a;\n                  have E' := num / 2;\n                  have s := M * D % 4;\n                  have o := E * D % 4;\n                  have s' := s * B * A % 4;\n                  D' % 2 = 1 ∧ M' % 2 = 1 ∧ num % 2 = 0 ∧ D' * y' = M' * x' + E' ∧ M' * D' % 4 = s' ∧ (B * o + b - s' * a) % 2 = 0 ∧ E' * D' % 2 = (B * o + b - s' * a) / 2 % 2",
+      "statement_sha256": "717608e3dfdb2c1976ad922c4f88905348df0ebb7eba71728c8257a7164d3517"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.bellman_base_odds_bounds",
+      "statement": "∀ (c : Fin 5), ↑(OuroborosTwoWindow.baseOddLower12 c) / 10 ^ 12 < OuroborosTwoWindow.baseProb c true ∧ OuroborosTwoWindow.baseProb c true < ↑(OuroborosTwoWindow.baseOddLower12 c + 1) / 10 ^ 12 ∧ (∀ (b : Bool), ↑(OuroborosTwoWindow.baseBranchLo12 c b) / 10 ^ 12 < OuroborosTwoWindow.baseProb c b ∧ OuroborosTwoWindow.baseProb c b < ↑(OuroborosTwoWindow.baseBranchHi12 c b) / 10 ^ 12) ∧ |2 * OuroborosTwoWindow.baseProb c true - 1| < 19 / 100",
+      "statement_sha256": "199415bd93de31e571f5db34550c20e59a796ce240715de42e86b113cd509b16",
+      "statement_typed": "∀ (c : Fin 5), (↑(OuroborosTwoWindow.baseOddLower12 c) : ℝ) / 10 ^ 12 < OuroborosTwoWindow.baseProb c true ∧ OuroborosTwoWindow.baseProb c true < (↑(OuroborosTwoWindow.baseOddLower12 c + 1) : ℝ) / 10 ^ 12 ∧ (∀ (b : Bool), (↑(OuroborosTwoWindow.baseBranchLo12 c b) : ℝ) / 10 ^ 12 < OuroborosTwoWindow.baseProb c b ∧ OuroborosTwoWindow.baseProb c b < (↑(OuroborosTwoWindow.baseBranchHi12 c b) : ℝ) / 10 ^ 12) ∧ |2 * OuroborosTwoWindow.baseProb c true - 1| < 19 / 100"
+    },
+    {
+      "name": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "statement": "∀ {z : ℝ}, 100088820 / 10 ^ 8 ≤ z → ∀ (V : Fin 5 → Fin 5 → ℝ), (∀ (i j : Fin 5), 0 < V i j) → (∀ (i j : Fin 5) (m : Bool), (if m = true then z else 1) * (√(OuroborosTwoWindow.baseProb i false * OuroborosTwoWindow.baseProb j (false ^^ m)) * V (OuroborosTwoWindow.stepChart i false) (OuroborosTwoWindow.stepChart j (false ^^ m)) + √(OuroborosTwoWindow.baseProb i true * OuroborosTwoWindow.baseProb j (true ^^ m)) * V (OuroborosTwoWindow.stepChart i true) (OuroborosTwoWindow.stepChart j (true ^^ m))) ≤ V i j) → False",
+      "statement_sha256": "4d692621d76170e0f72a39a0ed305b1397ba9cb6c3c1c1984ea64d5e81155935"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.bellman_primal_100088819",
+      "statement": "∀ (i j : Fin 5) (m : Bool), 0 < ↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx i j)) ∧ (if m = true then 100088819 / 10 ^ 8 else 1) * (√(OuroborosTwoWindow.baseProb i false * OuroborosTwoWindow.baseProb j (false ^^ m)) * ↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i false) (OuroborosTwoWindow.stepChart j (false ^^ m)))) + √(OuroborosTwoWindow.baseProb i true * OuroborosTwoWindow.baseProb j (true ^^ m)) * ↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i true) (OuroborosTwoWindow.stepChart j (true ^^ m))))) ≤ ↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx i j))",
+      "statement_sha256": "9c6c2beb2ccc63a0d9121cf3175f6d60ed3bf065f557e32979c9d6f404d0de8d",
+      "statement_typed": "∀ (i j : Fin 5) (m : Bool), 0 < (↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx i j)) : ℝ) ∧ (if m = true then 100088819 / 10 ^ 8 else 1) * (√(OuroborosTwoWindow.baseProb i false * OuroborosTwoWindow.baseProb j (false ^^ m)) * (↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i false) (OuroborosTwoWindow.stepChart j (false ^^ m)))) : ℝ) + √(OuroborosTwoWindow.baseProb i true * OuroborosTwoWindow.baseProb j (true ^^ m)) * (↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i true) (OuroborosTwoWindow.stepChart j (true ^^ m)))) : ℝ)) ≤ (↑(OuroborosTwoWindow.bellmanPrimalPot (OuroborosTwoWindow.pairIdx i j)) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.carry_bellman_real_row",
+      "statement": "∀ (i j : Fin 5) (sIsThree flip oHigh : Bool), (if flip = true then 1002064 / 10 ^ 6 else 1) * (√(OuroborosTwoWindow.suffixProb i false * OuroborosTwoWindow.suffixProb j (false ^^ flip)) * ↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i false) (OuroborosTwoWindow.stepChart j (false ^^ flip))) (OuroborosTwoWindow.carryNextS i j sIsThree flip false) (OuroborosTwoWindow.carryNextF i j sIsThree flip oHigh false)) + √(OuroborosTwoWindow.suffixProb i true * OuroborosTwoWindow.suffixProb j (true ^^ flip)) * ↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i true) (OuroborosTwoWindow.stepChart j (true ^^ flip))) (OuroborosTwoWindow.carryNextS i j sIsThree flip true) (OuroborosTwoWindow.carryNextF i j sIsThree flip oHigh true))) ≤ ↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx i j) sIsThree flip)",
+      "statement_sha256": "e30f777b837079e9fc90e6e5dc65e3eae3a1136ceb6c5ae64d12a11bcb7f9253",
+      "statement_typed": "∀ (i j : Fin 5) (sIsThree flip oHigh : Bool), (if flip = true then 1002064 / 10 ^ 6 else 1) * (√(OuroborosTwoWindow.suffixProb i false * OuroborosTwoWindow.suffixProb j (false ^^ flip)) * (↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i false) (OuroborosTwoWindow.stepChart j (false ^^ flip))) (OuroborosTwoWindow.carryNextS i j sIsThree flip false) (OuroborosTwoWindow.carryNextF i j sIsThree flip oHigh false)) : ℝ) + √(OuroborosTwoWindow.suffixProb i true * OuroborosTwoWindow.suffixProb j (true ^^ flip)) * (↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx (OuroborosTwoWindow.stepChart i true) (OuroborosTwoWindow.stepChart j (true ^^ flip))) (OuroborosTwoWindow.carryNextS i j sIsThree flip true) (OuroborosTwoWindow.carryNextF i j sIsThree flip oHigh true)) : ℝ)) ≤ (↑(OuroborosTwoWindow.carryPotential (OuroborosTwoWindow.pairIdx i j) sIsThree flip) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
+      "statement": "∀ {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : OuroborosTwoWindow.CarryTree L), OuroborosTwoWindow.carryTreeSum i j s f tree ≤ ↑OuroborosTwoWindow.carryVMax / ↑OuroborosTwoWindow.carryVMin ∧ ↑OuroborosTwoWindow.carryVMax / ↑OuroborosTwoWindow.carryVMin < 103 / 100",
+      "statement_sha256": "80fd89e0af9497a23fa46f7e6135e0ce576b10061eb0fb17cc90173fea5bccaa",
+      "statement_typed": "∀ {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : OuroborosTwoWindow.CarryTree L), OuroborosTwoWindow.carryTreeSum i j s f tree ≤ (↑OuroborosTwoWindow.carryVMax : ℝ) / (↑OuroborosTwoWindow.carryVMin : ℝ) ∧ (↑OuroborosTwoWindow.carryVMax : ℝ) / (↑OuroborosTwoWindow.carryVMin : ℝ) < 103 / 100"
+    },
+    {
+      "name": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "statement": "have θ := 517263295017 / 10 ^ 14;\nhave H_base := 1 - θ;\nhave H_min := 1 - 517263295019 / 10 ^ 14;\nhave t_base := 122 / 1129;\nhave t_lo := 1 / 10;\nhave t_hi := 3 / 25;\nhave z := 100088819 / 10 ^ 8;\nhave δ := 25 / 10 ^ 5;\nhave τ_lo := 47 / 100;\nhave τ_hi := 495 / 1000;\nhave cut := 45 / 100;\nH_base + 5 / 10000 * |t_lo - t_base| < 1 + Real.logb 2 (OuroborosTwoWindow.perronRadius t_lo) ∧\n  H_base + 5 / 10000 * |t_hi - t_base| < 1 + Real.logb 2 (OuroborosTwoWindow.perronRadius t_hi) ∧\n    H_base - H_min + t_hi * δ < 3001 / 10 ^ 8 ∧\n      (H_base - H_min + (1 - τ_lo - δ) * cut * Real.logb 2 z - (H_base + t_lo - t_base) * δ) / 2 < 2932 / 10 ^ 8 ∧\n        (2 * (H_base - H_min) + H_base * τ_hi + (t_hi - t_lo) * δ - (1 - τ_hi - δ) * OuroborosTwoWindow.binEntropy cut) / 2 < 0 ∧\n          have ε := 1 / 10 ^ 9;\n          have mm := 4572 / 10000;\n          have ct := 24167 / 10 ^ 8;\n          519874 / 10 ^ 8 < θ + t_base * ct ∧\n            ∀ dl ∈ [-ε, 0, ct],\n              have rh := 1 / 2 + max 0 dl + 2 * ε;\n              have ls := 1 - rh;\n              have dr := t_base * ε * (3 / 2);\n              519874 / 10 ^ 8 < θ + (ls * (mm * Real.logb 2 z) - H_base * (rh - 1 / 2) - t_base * ε - dr) / 2 ∧ 519874 / 10 ^ 8 < θ + (H_base * (1 / 2) - ls * OuroborosTwoWindow.binEntropy mm - (rh - 1 / 2 - ε) - ε * rh - dr) / 2",
+      "statement_sha256": "4ff67692b8f72c49a91e5bc506bd66289f1be9892add35fe6e2c5bf57acff082"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
+      "statement": "∀ (k n : ℕ), ↑(OuroborosTwoWindow.decOffset k n) / ↑(OuroborosTwoWindow.decMult k n) = ∑ r ∈ Finset.range k, if OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[r] n) = true then 2 ^ r / ↑(OuroborosTwoWindow.decMult (r + 1) n) else 0",
+      "statement_sha256": "7143c5fe0fbc370bf099a1b3677bb6461d242fa6b86935c1cd7cef6260ffb931",
+      "statement_typed": "∀ (k n : ℕ), (↑(OuroborosTwoWindow.decOffset k n) : ℝ) / (↑(OuroborosTwoWindow.decMult k n) : ℝ) = ∑ r ∈ Finset.range k, if OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[r] n) = true then 2 ^ r / (↑(OuroborosTwoWindow.decMult (r + 1) n) : ℝ) else 0"
+    },
+    {
+      "name": "OuroborosTwoWindow.decimal_charts_strongly_connected",
+      "statement": "∀ (c₁ c₂ : Fin 5), ∃ (w : List Bool), w.length ≤ 3 ∧ OuroborosTwoWindow.wordChart c₁ w = c₂",
+      "statement_sha256": "18ee9ee593205e9ed6c2fc6c73f75eefad7e28825fa153b2e4b9aad32ef7a23f"
+    },
+    {
+      "name": "OuroborosTwoWindow.decimal_coding_bijective",
+      "statement": "∀ (k : ℕ), Function.Bijective fun (x : Fin (5 * 2 ^ k)) => (OuroborosTwoWindow.chartOf ↑x, OuroborosTwoWindow.decParityWord k ↑x)",
+      "statement_sha256": "84972e2cf87c66f7055c56fbae43f6b5c1fa667f60353499840445f74040204d",
+      "statement_typed": "∀ (k : ℕ), Function.Bijective fun (x : Fin (5 * 2 ^ k)) => (OuroborosTwoWindow.chartOf (↑x : ℕ), OuroborosTwoWindow.decParityWord k (↑x : ℕ))"
+    },
+    {
+      "name": "OuroborosTwoWindow.decimal_two_odd_product_nonunique",
+      "statement": "OuroborosTwoWindow.wordMult 0 [false, true, true] = 15 ∧ OuroborosTwoWindow.wordMult 0 [true, false, true] = 45",
+      "statement_sha256": "acfca20f5621602e56c0839db44f8c004407d9b6fddc7c692d8d4fdce37b79ca"
+    },
+    {
+      "name": "OuroborosTwoWindow.diagonal_potential_const_of_bellman",
+      "statement": "∀ {P : Fin 5 → Bool → ℝ} {V : Fin 5 → ℝ}, (∀ (c : Fin 5) (b : Bool), 0 < P c b) → (∀ (c : Fin 5), P c false + P c true = 1) → (∀ (c : Fin 5), P c false * V (OuroborosTwoWindow.evenChart c) + P c true * V (OuroborosTwoWindow.oddChart c) ≤ V c) → ∀ (c₁ c₂ : Fin 5), V c₁ = V c₂",
+      "statement_sha256": "66d8c359b9a471222c5ccbf2c3fb98cab5588076d9d7fbbaa37a267b50e46f54"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.five_place_wrap_separation",
+      "statement": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace →\n  ∀ {τ ε η σ C : ℝ},\n    0 < τ →\n      τ < 1 →\n        0 < ε →\n          0 < η →\n            0 < σ →\n              τ + η + ε + σ < 1 →\n                1 ≤ C →\n                  ∃ (k₀ : ℕ),\n                    ∀ (k : ℕ),\n                      k₀ ≤ k →\n                        ∀ (D : ℕ),\n                          OuroborosTwoWindow.IsSmooth357 D →\n                            Real.logb 2 ↑D / ↑k - 1 ≤ η →\n                              have m := ⌊(1 - τ) * ↑k⌋₊;\n                              have ω := Real.logb 2 ↑D / ↑k - 1;\n                              have r₀ := ⌈(τ + max 0 ω + ε + σ) * ↑k⌉₊;\n                              ∀ (r : ℕ), r₀ ≤ r → ∀ (R : ℝ), 0 ≤ R → R ≤ ↑k ^ C * 2 ^ (ε * ↑k) → ∀ (d₁ d₂ t₁ t₂ : ℤ), |↑d₁ - ↑t₁ * 2 ^ (k + m) / ↑D| ≤ R → |↑d₂ - ↑t₂ * 2 ^ (k + m) / ↑D| ≤ R → |↑t₁| ≤ C * ↑D * 2 ^ (-↑m) → |↑t₂| ≤ C * ↑D * 2 ^ (-↑m) → 2 ^ r ∣ d₁ - d₂ → d₁ = d₂",
+      "statement_sha256": "8694903c47407731a500497de046404413117aa6e1ecd73d9b9a4ebcecdc5b5b",
+      "statement_typed": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace →\n  ∀ {τ ε η σ C : ℝ},\n    0 < τ →\n      τ < 1 →\n        0 < ε →\n          0 < η →\n            0 < σ →\n              τ + η + ε + σ < 1 →\n                1 ≤ C →\n                  ∃ (k₀ : ℕ),\n                    ∀ (k : ℕ),\n                      k₀ ≤ k →\n                        ∀ (D : ℕ),\n                          OuroborosTwoWindow.IsSmooth357 D →\n                            Real.logb 2 (↑D : ℝ) / (↑k : ℝ) - 1 ≤ η →\n                              have m := ⌊(1 - τ) * (↑k : ℝ)⌋₊;\n                              have ω := Real.logb 2 (↑D : ℝ) / (↑k : ℝ) - 1;\n                              have r₀ := ⌈(τ + max 0 ω + ε + σ) * (↑k : ℝ)⌉₊;\n                              ∀ (r : ℕ), r₀ ≤ r → ∀ (R : ℝ), 0 ≤ R → R ≤ (↑k : ℝ) ^ C * 2 ^ (ε * (↑k : ℝ)) → ∀ (d₁ d₂ t₁ t₂ : ℤ), |(↑d₁ : ℝ) - (↑t₁ : ℝ) * 2 ^ (k + m) / (↑D : ℝ)| ≤ R → |(↑d₂ : ℝ) - (↑t₂ : ℝ) * 2 ^ (k + m) / (↑D : ℝ)| ≤ R → |(↑t₁ : ℝ)| ≤ C * (↑D : ℝ) * 2 ^ (-(↑m : ℝ)) → |(↑t₂ : ℝ)| ≤ C * (↑D : ℝ) * 2 ^ (-(↑m : ℝ)) → 2 ^ r ∣ d₁ - d₂ → d₁ = d₂"
+    },
+    {
+      "name": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
+      "statement": "∀ {P : Fin 5 → Bool → ℝ} {b w : ℝ}, (∀ (c : Fin 5) (a : Bool), 0 ≤ P c a) → (∀ (c : Fin 5), P c false + P c true = 1) → 0 ≤ b → (∀ (c : Fin 5), |2 * P c true - 1| ≤ b) → 0 ≤ w → w ≤ 1 → ∀ (L : ℕ) (c₁ c₂ : Fin 5), OuroborosTwoWindow.pairedMismatchMGF P w L c₁ c₂ ≤ (1 - (1 - b ^ 2) / 2 + (1 - b ^ 2) / 2 * w) ^ L",
+      "statement_sha256": "62961d8ef3052388e6ec25922b3588d96c1958681095b1bb0245f8bd9c51243e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
+      "statement": "∀ {n j : ℕ} {ε : ℝ}, 0 < ε → (∀ r ≤ j, 2 ^ ((1 - ε) * ↑r) ≤ ↑(OuroborosTwoWindow.decMult r n)) → 0 ≤ ↑(OuroborosTwoWindow.decOffset j n) / ↑(OuroborosTwoWindow.decMult j n) ∧ ↑(OuroborosTwoWindow.decOffset j n) / ↑(OuroborosTwoWindow.decMult j n) ≤ ↑j * 2 ^ (ε * ↑j)",
+      "statement_sha256": "052ccab36919f629fe73d8fe0b805f5c5fddf2cf0fc2f2c2cc4eb9ac5506bc7b",
+      "statement_typed": "∀ {n j : ℕ} {ε : ℝ}, 0 < ε → (∀ r ≤ j, 2 ^ ((1 - ε) * (↑r : ℝ)) ≤ (↑(OuroborosTwoWindow.decMult r n) : ℝ)) → 0 ≤ (↑(OuroborosTwoWindow.decOffset j n) : ℝ) / (↑(OuroborosTwoWindow.decMult j n) : ℝ) ∧ (↑(OuroborosTwoWindow.decOffset j n) : ℝ) / (↑(OuroborosTwoWindow.decMult j n) : ℝ) ≤ (↑j : ℝ) * 2 ^ (ε * (↑j : ℝ))"
+    },
+    {
+      "name": "OuroborosTwoWindow.le_perronRadius_of_vec",
+      "statement": "∀ {t L : ℝ} {v : Fin 5 → ℝ}, (∀ (c : Fin 5), 0 < v c) → (∀ (c : Fin 5), L * v c ≤ 1 / 2 * 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c) → L ≤ OuroborosTwoWindow.perronRadius t",
+      "statement_sha256": "7e5aa0eef573b4f70fe7c62800c683545d116d7996c3fa16d5d56853814f319c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.mult_floor_of_never_drops",
+      "statement": "∀ {n j : ℕ} {ε : ℝ}, 1 ≤ n → 0 < ε → (2 ^ ε - 1)⁻¹ ≤ ↑n → (∀ r ≤ j, n ≤ OuroborosTwoWindow.T10^[r] n) → ∀ r ≤ j, 2 ^ ((1 - ε) * ↑r) ≤ ↑(OuroborosTwoWindow.decMult r n)",
+      "statement_sha256": "cb4251446792166d99495cf8af39a7825c601b61fcd8d4cefe5a70247c9df5d1",
+      "statement_typed": "∀ {n j : ℕ} {ε : ℝ}, 1 ≤ n → 0 < ε → (2 ^ ε - 1)⁻¹ ≤ (↑n : ℝ) → (∀ r ≤ j, n ≤ OuroborosTwoWindow.T10^[r] n) → ∀ r ≤ j, 2 ^ ((1 - ε) * (↑r : ℝ)) ≤ (↑(OuroborosTwoWindow.decMult r n) : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "statement": "(∀ (c : Fin 5), 2 ^ (-(122 / 1129)) * OuroborosTwoWindow.perronRowSum OuroborosTwoWindow.baseVecR (122 / 1129) c / (2 * OuroborosTwoWindow.baseVecR c) ≤ ↑OuroborosTwoWindow.refinedRowRatioNum / ↑OuroborosTwoWindow.refinedRowRatioDen) ∧ 517263295017 / 10 ^ 14 < -Real.logb 2 (↑OuroborosTwoWindow.refinedRowRatioNum / ↑OuroborosTwoWindow.refinedRowRatioDen) ∧ 9981 / 10000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 4) ∧ 99993 / 100000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 6)",
+      "statement_sha256": "422f34b71212c657c5eb93e6496ea102cf3aaf2368eba4f87b40340325d5fec7",
+      "statement_typed": "(∀ (c : Fin 5), 2 ^ (-(122 / 1129)) * OuroborosTwoWindow.perronRowSum OuroborosTwoWindow.baseVecR (122 / 1129) c / (2 * OuroborosTwoWindow.baseVecR c) ≤ (↑OuroborosTwoWindow.refinedRowRatioNum : ℝ) / (↑OuroborosTwoWindow.refinedRowRatioDen : ℝ)) ∧ 517263295017 / 10 ^ 14 < -Real.logb 2 ((↑OuroborosTwoWindow.refinedRowRatioNum : ℝ) / (↑OuroborosTwoWindow.refinedRowRatioDen : ℝ)) ∧ 9981 / 10000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 4) ∧ 99993 / 100000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 6)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "statement": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace → ∀ (c : ℕ), c % 10 = 1 → (∃ (k₀ : ℕ), ∀ (k : ℕ), k₀ ≤ k → ↑(OuroborosTwoWindow.shellSurvivorsC c k).card ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * ↑k)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → ↑(OuroborosTwoWindow.N_Tc c X) ≤ C * ↑X ^ (9947666 / 10 ^ 7)",
+      "statement_sha256": "08fb42062595a248e8a5fb412dde926889f7d26c0da95ca04e0909003be75051",
+      "statement_typed": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace → ∀ (c : ℕ), c % 10 = 1 → (∃ (k₀ : ℕ), ∀ (k : ℕ), k₀ ≤ k → (↑(OuroborosTwoWindow.shellSurvivorsC c k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * (↑k : ℝ))) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → (↑(OuroborosTwoWindow.N_Tc c X) : ℝ) ≤ C * (↑X : ℝ) ^ (9947666 / 10 ^ 7)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.ouroboros_two_window_main",
+      "statement": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace → (∃ (k₀ : ℕ), ∀ (k : ℕ), k₀ ≤ k → ↑(OuroborosTwoWindow.shellSurvivors k).card ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * ↑k)) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → ↑(OuroborosTwoWindow.N_T X) ≤ C * ↑X ^ (9947666 / 10 ^ 7)",
+      "statement_sha256": "e2e4c45a9eaf3ec5e849f3c4c588c617649dd0ff2aadbb9bf1ec376a9efbeee7",
+      "statement_typed": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace → (∃ (k₀ : ℕ), ∀ (k : ℕ), k₀ ≤ k → (↑(OuroborosTwoWindow.shellSurvivors k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * (↑k : ℝ))) ∧ ∃ (C : ℝ), 0 < C ∧ ∀ (X : ℕ), 1 ≤ X → (↑(OuroborosTwoWindow.N_T X) : ℝ) ≤ C * (↑X : ℝ) ^ (9947666 / 10 ^ 7)"
+    },
+    {
+      "name": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "statement": "∀ (δ d_r : ℝ),\n  -(1 / 10 ^ 9) ≤ δ →\n    -(1 / 10 ^ 9) ≤ d_r →\n      have θ := 517263295017 / 10 ^ 14;\n      have H := 1 - θ;\n      have t := 122 / 1129;\n      have u := 3 / 25;\n      have Hu := 994888886 / 10 ^ 9;\n      have β := 1 / 2;\n      have ε := 1 / 10 ^ 9;\n      have η := 5627 / 10 ^ 7;\n      have g := 608 / 10 ^ 7;\n      have qε := t * ε * (1 + β);\n      have logZ := Real.logb 2 (1002064 / 10 ^ 6);\n      have a := -Real.logb 2 (973 / 1000);\n      have A := -Real.logb 2 (1 - (1 - (19 / 100) ^ 2) / 2 * (1 - 973 / 1000));\n      θ + g > 52334 / 10 ^ 7 + 1 / 10 ^ 8 ∧\n        (η ≤ δ ∧ g < t * δ ∨\n          δ < η ∧\n            have ρ := 1 - β + max 0 δ + 2 * ε;\n            have len := 1 - ρ;\n            ∃ (b : ℝ), 0 ≤ b ∧ g ≤ (len * (H - Hu) - H * (ρ - 1 + β) + (u - t) * δ + (2 * t - u) * d_r + b * logZ - qε) / 2 ∧ (b = 0 ∨ g < (H * (ρ - β) + t * (δ - d_r) - max 0 (ρ + d_r - β) + len * A - a * b - ε * ρ - qε) / 2))",
+      "statement_sha256": "d83e68640489e7c6e1f5caf749c3384950d58c1866f5071995d7bf3782ad5769"
+    },
+    {
+      "name": "OuroborosTwoWindow.perronRadius_convex",
+      "statement": "∀ {t₁ t₂ w : ℝ}, 0 ≤ w → w ≤ 1 → OuroborosTwoWindow.perronRadius ((1 - w) * t₁ + w * t₂) ≤ (1 - w) * OuroborosTwoWindow.perronRadius t₁ + w * OuroborosTwoWindow.perronRadius t₂",
+      "statement_sha256": "ad01edbd35a8c6f23bb514aae8dd8af55443211fb6440caffad251a530c503b3"
+    },
+    {
+      "name": "OuroborosTwoWindow.perronRadius_le_of_vec",
+      "statement": "∀ {t R : ℝ} {v : Fin 5 → ℝ}, (∀ (c : Fin 5), 0 < v c) → (∀ (c : Fin 5), 1 / 2 * 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c ≤ R * v c) → OuroborosTwoWindow.perronRadius t ≤ R",
+      "statement_sha256": "8536911aaee137ee0c30e4f8df9ab11d45d060c484e7e25ce0b5081b19f027f5"
+    },
+    {
+      "name": "OuroborosTwoWindow.perron_prob_sum_one",
+      "statement": "∀ {v : Fin 5 → ℝ}, (∀ (c : Fin 5), 0 < v c) → ∀ (t : ℝ) (c : Fin 5), OuroborosTwoWindow.perronProb v t c false + OuroborosTwoWindow.perronProb v t c true = 1",
+      "statement_sha256": "27edbda563ece6d2e6fe840a6d397b1dc74ab1c9bb9d79bd506b4c56d4b9743f"
+    },
+    {
+      "name": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "statement": "∀ {v : Fin 5 → ℝ} {t ρ : ℝ}, (∀ (c : Fin 5), 0 < v c) → 0 < ρ → (∀ (c : Fin 5), 1 / 2 * 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c = ρ * v c) → 1 - OuroborosTwoWindow.perronProb v t 0 true = OuroborosTwoWindow.perronProb v t 1 true ∧ OuroborosTwoWindow.perronProb v t 1 true = (2 ^ (1 + t) * ρ)⁻¹ ∧ OuroborosTwoWindow.perronProb v t 0 true + OuroborosTwoWindow.perronProb v t 1 true = 1 ∧ √(OuroborosTwoWindow.perronProb v t 0 true * (1 - OuroborosTwoWindow.perronProb v t 1 true)) + √((1 - OuroborosTwoWindow.perronProb v t 0 true) * OuroborosTwoWindow.perronProb v t 1 true) = 1",
+      "statement_sha256": "327d62abc16cfcda2b9768a448bd20b5bb6ded8b2df5502f81116595845ad828"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OuroborosTwoWindow.perron_word_weight_lower",
+      "statement": "∀ {v : Fin 5 → ℝ} {t H vmin vmax : ℝ}, (∀ (c : Fin 5), 0 < v c) → 0 < vmin → (∀ (c : Fin 5), vmin ≤ v c ∧ v c ≤ vmax) → (∀ (c : Fin 5), 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c / v c ≤ 2 ^ H) → ∀ (c : Fin 5) (w : List Bool), vmin / vmax * 2 ^ (-H * ↑w.length) * (↑(OuroborosTwoWindow.wordMult c w) / 2 ^ w.length) ^ t ≤ OuroborosTwoWindow.lawWordProb (OuroborosTwoWindow.perronProb v t) c w",
+      "statement_sha256": "07615c249ae7746a5a182bd76bb14707aba11ee1a4552cbdbf327257f7c29a8e",
+      "statement_typed": "∀ {v : Fin 5 → ℝ} {t H vmin vmax : ℝ}, (∀ (c : Fin 5), 0 < v c) → 0 < vmin → (∀ (c : Fin 5), vmin ≤ v c ∧ v c ≤ vmax) → (∀ (c : Fin 5), 2 ^ (-t) * OuroborosTwoWindow.perronRowSum v t c / v c ≤ 2 ^ H) → ∀ (c : Fin 5) (w : List Bool), vmin / vmax * 2 ^ (-H * (↑w.length : ℝ)) * ((↑(OuroborosTwoWindow.wordMult c w) : ℝ) / 2 ^ w.length) ^ t ≤ OuroborosTwoWindow.lawWordProb (OuroborosTwoWindow.perronProb v t) c w"
+    },
+    {
+      "name": "OuroborosTwoWindow.sibling_T10_parity_flip",
+      "statement": "∀ (j n : ℕ), OuroborosTwoWindow.T10^[j] (n + 5 * 2 ^ j) = OuroborosTwoWindow.T10^[j] n + 5 * OuroborosTwoWindow.decMult j n ∧ OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[j] (n + 5 * 2 ^ j)) = !OuroborosTwoWindow.decStepParity (OuroborosTwoWindow.T10^[j] n)",
+      "statement_sha256": "92ab8ff82f81814d4abd506499b9d47c260c6061add2d8737a0a1d67e2c7262c"
+    },
+    {
+      "name": "OuroborosTwoWindow.sigma10_three_point_bracket",
+      "statement": "51726329501765 / 10 ^ 16 < OuroborosTwoWindow.sigma10 ∧ OuroborosTwoWindow.sigma10 < 517263295019 / 10 ^ 14",
+      "statement_sha256": "e6a6e6e4fb8d550f9b3aac6d25d37a7bae7b695ea33ec082b2e3174813332ab7"
+    },
+    {
+      "name": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "statement": "(∀ (δ_S N k : ℝ), 0 < δ_S → 0 < N → δ_S * Real.logb 2 N < 1 / 10 ^ 9 * k → 8 / δ_S ≤ Real.logb 2 N → 8 * 10 ^ 9 < k) ∧\n  (have k_w := 36000000000;\n    have s_w := 22713482485;\n    have η₁ := 1 / (2 * 10 ^ 6);\n    have ε := 1 / 10 ^ 9;\n    s_w * Real.logb 2 3 < (1 + η₁) * k_w ∧ (1 + η₁) * k_w < (s_w + 1) * Real.logb 2 3 ∧ 1495 / 10000 < Real.logb 2 ((199 / 100) ^ 2 * (3 * k_w / 4)) + s_w * Real.logb 2 3 + ε * k_w - (k_w + 18072) ∧ Real.logb 2 ((199 / 100) ^ 2 * (3 * k_w / 4)) + s_w * Real.logb 2 3 + ε * k_w - (k_w + 18072) < 1496 / 10000) ∧\n    2 ^ (1 / 10 ^ 9 * 38000000000) < 12 * 38000000000 ∧\n      have ε := 1 / 10 ^ 9;\n      have η := 5627 / 10 ^ 7;\n      have k₅₅ := 55000000000;\n      have ds₅₅ := 148 / 10 ^ 12;\n      have k₁₅₀ := 150000000000;\n      have ds₁₅₀ := 54 / 10 ^ 12;\n      Real.logb 2 (96 * k₅₅) < (ε - (3 / 2 + η) * ds₅₅) * k₅₅ ∧ 8 / ds₅₅ < (1 - ε) * k₅₅ ∧ Real.logb 2 (96 * k₁₅₀) < (ε - (2 + η) * ds₁₅₀) * k₁₅₀ ∧ 8 / ds₁₅₀ < (1 - ε) * k₁₅₀",
+      "statement_sha256": "f90381a16267dacf5e6b2bc24403d110a2a8066e9f7f10fbf2764fbcce305ca0"
+    },
+    {
+      "name": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
+      "statement": "∀ (c : Fin 5), 2 ^ (-(3 / 25)) * (OuroborosTwoWindow.perronRowSum OuroborosTwoWindow.suffixVecR (3 / 25) c / OuroborosTwoWindow.suffixVecR c) < 2 ^ (994888886 / 10 ^ 9)",
+      "statement_sha256": "886cb2f0717c7648ef8c6100ea2a7889084573ac4d20e34e31381b6556a50886"
+    },
+    {
+      "name": "OuroborosTwoWindow.swap_carry_state_invariant",
+      "statement": "∀ (D M E x y : ℤ), D * y = M * x + E → M * x = D * y + -E ∧ D * M % 4 = M * D % 4 ∧ -E % 2 = E % 2",
+      "statement_sha256": "2d7b06dc8f7a4c8977d362acdec1d8f0807820566c7be30fa1b2c7ba24718508"
+    },
+    {
+      "name": "OuroborosTwoWindow.two_pow_mul_iterate_T10",
+      "statement": "∀ (k n : ℕ), 2 ^ k * OuroborosTwoWindow.T10^[k] n = OuroborosTwoWindow.decMult k n * n + OuroborosTwoWindow.decOffset k n",
+      "statement_sha256": "ee8c606a0b15d7efae5bb96f13d15561948e0d5929d02ee3cf22765336635745"
+    },
+    {
+      "name": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
+      "statement": "∀ {c : ℕ}, c % 10 = 1 → ∀ (k n : ℕ), 2 ^ k * (OuroborosTwoWindow.Tc c)^[k] n = OuroborosTwoWindow.decMultC c k n * n + c * OuroborosTwoWindow.decOffsetC c k n",
+      "statement_sha256": "3f8bb466a514dce47a16a9ab5232fb9cae420bfb5a1740df98a3e916d02082d2"
+    }
+  ]
+}
