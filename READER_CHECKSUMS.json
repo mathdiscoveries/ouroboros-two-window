@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "OuroborosTwoWindow/fidelity-packet.json",
+      "source_sha256": "4029f1f011cb933fba476ddcf9049267d46e0f9e1d8b904bd4c8f65dfff4258b",
+      "source_lines": 1267,
+      "reader_sha256": "e620900212a72e0b58e29648f2f10939d7d13d274215edfb1fd8c51718069525",
+      "reader_lines": 1267,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "OuroborosTwoWindow/fidelity.json",
+      "source_sha256": "92d0a535cd5b4891a901fe05d7e9e9412b7a68e18dcb42acade4086abbdf54ae",
+      "source_lines": 858,
+      "reader_sha256": "d98ea563aff2d36902b97f29025d2abb5f9946c412d207169ad2720ee6749d4a",
+      "reader_lines": 805,
+      "summary": "13 internal workflow fields removed; 1 text field normalized"
+    },
+    {
+      "path": "OuroborosTwoWindow/receipt.json",
+      "source_sha256": "6838406dbda2463d69c1117c21ef5ffb4deba2ce7cab758f5f366fd7c8cefdcb",
+      "source_lines": 5163,
+      "reader_sha256": "ae53cca80e7c65d7a28283482742185476b884348f2c063e2116c082357be8f9",
+      "reader_lines": 5154,
+      "summary": "9 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "22749078cbed87871e4ff02a48d9fb58230c755abac2aab55e542d430b649796",
+      "source_lines": 33,
+      "reader_sha256": "f95e9b5df6deca28b89dcc57613d01e355c69dd341bc6f0a23e85de2901b0238",
+      "reader_lines": 35,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

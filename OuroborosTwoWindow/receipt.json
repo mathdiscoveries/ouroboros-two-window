@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
   "pure_init_fast_path": false,
   "verify_file": "OuroborosTwoWindow/Verify.lean",
   "declarations_verified": 100,
@@ -1102,11 +1101,9 @@
       "different": 0,
       "unformalized": 0
     },
-    "g11_summary": "36 of 36 claims exact in Lean",
     "auditors_count": 1,
     "errors": []
   },
-  "fidelity_evidence_sha256": "3a32f079e51ce2ffa9f4bb34b4a20682b8fbace3bf66115af87d5d131d7f900f",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1325,8 +1322,7 @@
     ],
     "custom_definition_count": 110,
     "spec_comparator_checked": 123,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -4033,7 +4029,6 @@
       }
     ],
     "bridges": [],
-    "packet_sha256": "66f0865fcd8e7fd7214d42753ff4252de76cb107bbb8623707a40898e2cf048e",
     "cited_hypotheses": [
       "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace"
     ],
@@ -4051,9 +4046,7 @@
   },
   "target": "OuroborosTwoWindow",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": "OuroborosTwoWindow/Sanity.lean",
-  "source_doc": "/work/build/ouroboros-two-window/lean/sources/claims.md",
   "source_files": 9,
   "sources_sha256": "17d969b61a080ce6f4b583e8ef1a36b62da25c3dfd781ce7169aeb001857d3ac",
   "per_file_sha256": {
@@ -5010,8 +5003,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
@@ -5158,6 +5150,5 @@
     "positive_tests": 53,
     "negative_tests": 53,
     "errors": []
-  },
-  "blind_spec": null
+  }
 }

@@ -1,858 +1,805 @@
 {
- "schema_version": 2,
- "target": "OuroborosTwoWindow",
- "spec_module": "Challenge",
- "source_doc": "sources/claims.md",
- "sources_sha256": "17d969b61a080ce6f4b583e8ef1a36b62da25c3dfd781ce7169aeb001857d3ac",
- "packet_sha256": "66f0865fcd8e7fd7214d42753ff4252de76cb107bbb8623707a40898e2cf048e",
- "first_reading_sha256": "13535178ded4d2584186cbcb3c322e55b67d467ec1ba80df2e9957057523c7c9",
- "backtranslation_sha256": "6d5e85861248f4260af88f3e295d49b0adae06a18ac077c2766b516bf4dcf0be",
- "spec_author": {
-  "model": "gemini-4-neon-xhigh",
-  "family": "google"
- },
- "auditors": [
-  {
-   "seat": "lean-auditor-blind",
-   "model": "claude-opus-5-5",
-   "family": "anthropic",
-   "harness": "claude",
-   "verdict": "PASS",
-   "blocking_reds": 0,
-   "first_reading_sha256": "13535178ded4d2584186cbcb3c322e55b67d467ec1ba80df2e9957057523c7c9",
-   "backtranslation_sha256": "6d5e85861248f4260af88f3e295d49b0adae06a18ac077c2766b516bf4dcf0be"
-  }
- ],
- "scope": "36 compared pure-kernel theorems in OuroborosTwoWindow (C1-C36): 12 main theorems covering all 10 numbered main results of Paper 2 version 2 (Theorems 1, 2, 5-9; Propositions 3, 4(a)/(b), 10(a)/(b)) and 24 supporting theorems covering Lemmas 11-17 and foundational results; 33 unconditional and 3 (C29, C30, C36) explicitly parameterized by the cited hypothesis SchlickeweiFivePlaceSubspace (a Prop definition, never an axiom). Reported build surface: 100 #print axioms declarations in Verify.lean across 11 .lean files; 53 public definitions/inductives; 135 Sanity.lean declarations (29 non-vacuity witnesses after cited-hypothesis stripping, 7 zero-binder theorems, 53 affirmative and 53 negative definition tests). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
- "external_hypotheses": [
-  {
-   "name": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
-   "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
-   "class": "external_literature_not_in_mathlib",
-   "atomic": true,
-   "citation": "H. P. Schlickewei, The quantitative Subspace Theorem for number fields, Compositio Math. 82 (1992), no. 3, 245-273, eqs. (1.3)-(1.5), instantiated at S = {infinity, 2, 3, 5, 7} in two variables.",
-   "barrier": "Formalizing Schlickewei's five-place Subspace Theorem in Lean 4 + Mathlib v4.35.0 requires adelic geometry of numbers, Schmidt-Schlickewei successive minima, Roth's lemma, and Vojta/Dyson auxiliary polynomials, none of which exist in Mathlib v4.35.0 (see BARRIERS.md).",
-   "used_by": [
-    "OuroborosTwoWindow.five_place_wrap_separation",
-    "OuroborosTwoWindow.ouroboros_two_window_main",
-    "OuroborosTwoWindow.ouroboros_Tc_two_window_bound"
-   ]
-  }
- ],
- "claims": [
-  {
-   "claim_id": "C1",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every natural numbers k and n, 2 ^ k * T10^[k] n = decMult k n * n + decOffset k n.",
-   "lean_theorem": "OuroborosTwoWindow.two_pow_mul_iterate_T10",
-   "lean_statement_sha256": "ee8c606a0b15d7efae5bb96f13d15561948e0d5929d02ee3cf22765336635745",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_T10_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Blind rendering, Lean and ledger agree: Nat identity 2^k * T10^[k] n = decMult k n * n + decOffset k n for all k, n. Seat recomputed for k < 16, n < 600."
-  },
-  {
-   "claim_id": "C2",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every natural numbers k and n, in ℝ we have (decOffset k n : ℝ) / (decMult k n : ℝ) = ∑_{r ∈ range k} (if decStepParity (T10^[r] n) then 2 ^ r / (decMult (r + 1) n : ℝ) else 0).",
-   "lean_theorem": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
-   "lean_statement_sha256": "7143c5fe0fbc370bf099a1b3677bb6461d242fa6b86935c1cd7cef6260ffb931",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decOffset_div_decMult_eq_sum_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Real identity off/mult = sum over r < k of [T10^[r] n odd] 2^r / decMult (r+1) n; decMult >= 1 so no zero denominator. Blind reading and ledger match the binder structure; seat checked exactly in rationals for k < 12, n < 300."
-  },
-  {
-   "claim_id": "C3",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every natural numbers j and n, T10^[j] (n + 5 * 2 ^ j) = T10^[j] n + 5 * decMult j n and decStepParity (T10^[j] (n + 5 * 2 ^ j)) = !(decStepParity (T10^[j] n)).",
-   "lean_theorem": "OuroborosTwoWindow.sibling_T10_parity_flip",
-   "lean_statement_sha256": "92ab8ff82f81814d4abd506499b9d47c260c6061add2d8737a0a1d67e2c7262c",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.sibling_T10_parity_flip_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Both conjuncts (iterate shift by 5 * decMult j n and parity flip at step j) match the ledger and blind rendering verbatim. Seat checked j < 12, n < 400."
-  },
-  {
-   "claim_id": "C4",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every natural number k, the map sending x : Fin (5 * 2 ^ k) to (chartOf x.val, decParityWord k x.val) : Fin 5 × (Fin k → Bool) is bijective.",
-   "lean_theorem": "OuroborosTwoWindow.decimal_coding_bijective",
-   "lean_statement_sha256": "84972e2cf87c66f7055c56fbae43f6b5c1fa667f60353499840445f74040204d",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decimal_coding_bijective_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Bijectivity of x -> (chartOf x, decParityWord k x) on Fin (5 * 2^k) for every k; blind reading adds only the correct remark that 0 is in the domain. Seat checked k = 0..6."
-  },
-  {
-   "claim_id": "C5",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "Starting from chart 0 : Fin 5, the two 3-bit words [false, true, true] and [true, false, true] satisfy wordMult 0 [false, true, true] = 15 and wordMult 0 [true, false, true] = 45.",
-   "lean_theorem": "OuroborosTwoWindow.decimal_two_odd_product_nonunique",
-   "lean_statement_sha256": "acfca20f5621602e56c0839db44f8c004407d9b6fddc7c692d8d4fdce37b79ca",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Closed evaluation wordMult 0 [false,true,true] = 15 and wordMult 0 [true,false,true] = 45 (1*5*3 and 5*1*9). Ledger, blind reading and seat recomputation agree."
-  },
-  {
-   "claim_id": "C6",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any natural numbers n and j and real ε > 0, if (2 : ℝ) ^ ((1 - ε) * r) ≤ (decMult r n : ℝ) for all r ≤ j, then 0 ≤ (decOffset j n : ℝ) / (decMult j n : ℝ) and (decOffset j n : ℝ) / (decMult j n : ℝ) ≤ (j : ℝ) * (2 : ℝ) ^ (ε * j).",
-   "lean_theorem": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
-   "lean_statement_sha256": "052ccab36919f629fe73d8fe0b805f5c5fddf2cf0fc2f2c2cc4eb9ac5506bc7b",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.intercept_bound_of_mult_floor_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Hypotheses eps > 0 and the prefix floor for all r <= j; conclusion 0 <= off/mult <= j * 2^(eps j). Same quantifiers in ledger and blind rendering; seat sampled 204,682 (eps, n, j) cases with no counterexample."
-  },
-  {
-   "claim_id": "C7",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any natural numbers n ≥ 1 and j and real ε > 0, if ((2 : ℝ) ^ ε - 1)⁻¹ ≤ (n : ℝ) and n ≤ T10^[r] n for all r ≤ j, then (2 : ℝ) ^ ((1 - ε) * r) ≤ (decMult r n : ℝ) for all r ≤ j.",
-   "lean_theorem": "OuroborosTwoWindow.mult_floor_of_never_drops",
-   "lean_statement_sha256": "cb4251446792166d99495cf8af39a7825c601b61fcd8d4cefe5a70247c9df5d1",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.mult_floor_of_never_drops_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Hypotheses n >= 1, eps > 0, (2^eps - 1)^-1 <= n and n <= T10^[r] n for r <= j; conclusion floor for all r <= j. Inverse is of a positive real since eps > 0. Stated for T10 only, as the ledger says. Seat sampled 67,789 cases."
-  },
-  {
-   "claim_id": "C8",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any positive vector v : Fin 5 → ℝ (∀ c, 0 < v c), any real t, and any chart c : Fin 5, perronProb v t c false + perronProb v t c true = 1.",
-   "lean_theorem": "OuroborosTwoWindow.perron_prob_sum_one",
-   "lean_statement_sha256": "27edbda563ece6d2e6fe840a6d397b1dc74ab1c9bb9d79bd506b4c56d4b9743f",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_prob_sum_one_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "p0 + p1 = 1 for positive v, every real t and every chart. Exact match."
-  },
-  {
-   "claim_id": "C9",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any positive vector v : Fin 5 → ℝ and real t, H, vmin, vmax with 0 < vmin, vmin ≤ v c ≤ vmax for all c : Fin 5, and 2 ^ (-t) * perronRowSum v t c / v c ≤ 2 ^ H for all c : Fin 5, every chart c : Fin 5 and word w : List Bool satisfy (vmin / vmax) * 2 ^ (-H * w.length) * ((wordMult c w : ℝ) / 2 ^ w.length) ^ t ≤ lawWordProb (perronProb v t) c w.",
-   "lean_theorem": "OuroborosTwoWindow.perron_word_weight_lower",
-   "lean_statement_sha256": "07615c249ae7746a5a182bd76bb14707aba11ee1a4552cbdbf327257f7c29a8e",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_word_weight_lower_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "All seven hypotheses (v > 0, vmin > 0, vmin <= v <= vmax, uniform row bound 2^(-t) rowSum / v <= 2^H) and the word-weight conclusion match the ledger symbol for symbol; blind rendering identical."
-  },
-  {
-   "claim_id": "C10",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every pair of charts c₁, c₂ : Fin 5, there exists a word w : List Bool with w.length ≤ 3 and wordChart c₁ w = c₂.",
-   "lean_theorem": "OuroborosTwoWindow.decimal_charts_strongly_connected",
-   "lean_statement_sha256": "18ee9ee593205e9ed6c2fc6c73f75eefad7e28825fa153b2e4b9aad32ef7a23f",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decimal_charts_strongly_connected_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Existence of a word of length <= 3 between any two charts. Seat computed the chart-graph diameter as exactly 3."
-  },
-  {
-   "claim_id": "C11",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any P : Fin 5 → Bool → ℝ and V : Fin 5 → ℝ satisfying 0 < P c b for all c, b, P c false + P c true = 1 for all c, and P c false * V (evenChart c) + P c true * V (oddChart c) ≤ V c for all c, the potential V is constant: V c₁ = V c₂ for all c₁, c₂ : Fin 5.",
-   "lean_theorem": "OuroborosTwoWindow.diagonal_potential_const_of_bellman",
-   "lean_statement_sha256": "66d8c359b9a471222c5ccbf2c3fb98cab5588076d9d7fbbaa37a267b50e46f54",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.diagonal_potential_const_of_bellman_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Superharmonic V for a positive stochastic chart law is constant; no sign condition on V. Ledger and blind rendering agree; mathematically correct for the irreducible chain of C10 (stationary-measure argument)."
-  },
-  {
-   "claim_id": "C12",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For any positive vector v : Fin 5 → ℝ and reals t and ρ > 0 satisfying (1 / 2) * 2 ^ (-t) * perronRowSum v t c = ρ * v c for all c : Fin 5, we have 1 - perronProb v t 0 true = perronProb v t 1 true, perronProb v t 1 true = (2 ^ (1 + t) * ρ)⁻¹, perronProb v t 0 true + perronProb v t 1 true = 1, and √(perronProb v t 0 true * (1 - perronProb v t 1 true)) + √((1 - perronProb v t 0 true) * perronProb v t 1 true) = 1.",
-   "lean_theorem": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
-   "lean_statement_sha256": "327d62abc16cfcda2b9768a448bd20b5bb6ded8b2df5502f81116595845ad828",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_symmetry_p0_p1_eq_one_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Prop. 4(a)). Lean quantifies over every real t (not only t > 0) given a positive exact eigenpair (v, rho > 0); ledger says the same. Blind reader independently derived it from evenChart 0 = 0, oddChart 1 = 1, oddDigit 1 = 1, so P(0,false) = P(1,true) = (2^(1+t) rho)^-1 and the sqrt radicands are squares. Seat re-derived all four conjuncts. Strictly stronger in t than the single-chart normalization C8. Existence of the eigenpair is not part of the statement (it holds by Perron-Frobenius); the ledger does not claim otherwise."
-  },
-  {
-   "claim_id": "C13",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any reals t and R and any positive vector v : Fin 5 → ℝ satisfying (1 / 2) * 2 ^ (-t) * perronRowSum v t c ≤ R * v c for all c : Fin 5, we have perronRadius t ≤ R.",
-   "lean_theorem": "OuroborosTwoWindow.perronRadius_le_of_vec",
-   "lean_statement_sha256": "8536911aaee137ee0c30e4f8df9ab11d45d060c484e7e25ce0b5081b19f027f5",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perronRadius_le_of_vec_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Upper Collatz-Wielandt bound from the sInf definition; set is nonempty and bounded below by 0. Exact match."
-  },
-  {
-   "claim_id": "C14",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any reals t and L and any positive vector v : Fin 5 → ℝ satisfying L * v c ≤ (1 / 2) * 2 ^ (-t) * perronRowSum v t c for all c : Fin 5, we have L ≤ perronRadius t.",
-   "lean_theorem": "OuroborosTwoWindow.le_perronRadius_of_vec",
-   "lean_statement_sha256": "7e5aa0eef573b4f70fe7c62800c683545d116d7996c3fa16d5d56853814f319c",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.le_perronRadius_of_vec_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Lower Collatz-Wielandt bound L <= perronRadius t from a positive subinvariant vector. Exact match; this is what rules out the sInf = 0 junk case used in C17/C18."
-  },
-  {
-   "claim_id": "C15",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any reals t₁, t₂, and w with 0 ≤ w ≤ 1, perronRadius ((1 - w) * t₁ + w * t₂) ≤ (1 - w) * perronRadius t₁ + w * perronRadius t₂.",
-   "lean_theorem": "OuroborosTwoWindow.perronRadius_convex",
-   "lean_statement_sha256": "ad01edbd35a8c6f23bb514aae8dd8af55443211fb6440caffad251a530c503b3",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perronRadius_convex_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Convexity of perronRadius on all of R for w in [0,1]. Exact match."
-  },
-  {
-   "claim_id": "C16",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "At base tilt t = 122 / 1129 with baseVecR, every chart c : Fin 5 satisfies 2 ^ (-(122 / 1129)) * perronRowSum baseVecR (122 / 1129) c / (2 * baseVecR c) ≤ refinedRowRatioNum / refinedRowRatioDen; moreover 517263295017 / 10 ^ 14 < -Real.logb 2 (refinedRowRatioNum / refinedRowRatioDen), 9981 / 10000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 4), and 99993 / 100000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 6).",
-   "lean_theorem": "OuroborosTwoWindow.one_window_pressure_00517263295017",
-   "lean_statement_sha256": "422f34b71212c657c5eb93e6496ea102cf3aaf2368eba4f87b40340325d5fec7",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 2). Four conjuncts match. Seat: all five row ratios <= Num/Den (min slack 7.0e-19); -log2(Num/Den) = 0.0051726329501752 > 0.00517263295017; 4-copy 0.998121 > 0.9981; 6-copy 0.999932 > 0.99993."
-  },
-  {
-   "claim_id": "C17",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "The optimized one-window Perron–Frobenius pressure ceiling satisfies 51726329501765 / 10 ^ 16 < sigma10 and sigma10 < 517263295019 / 10 ^ 14.",
-   "lean_theorem": "OuroborosTwoWindow.sigma10_three_point_bracket",
-   "lean_statement_sha256": "e6a6e6e4fb8d550f9b3aac6d25d37a7bae7b695ea33ec082b2e3174813332ab7",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Prop. 3). sigma10 = -logb 2 (sInf {perronRadius t : t > 0}); seat minimised the 5x5 Perron root at 50 digits: sigma10 = 0.00517263295017756 at t = 0.10806016, inside (0.0051726329501765, 0.00517263295019). The lower bracket also excludes the logb/sInf junk value 0."
-  },
-  {
-   "claim_id": "C18",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "With θ = 517263295017 / 10 ^ 14, H_base = 1 - θ, H_min = 1 - 517263295019 / 10 ^ 14, t_base = 122 / 1129, t_lo = 1 / 10, t_hi = 3 / 25, z = 100088819 / 10 ^ 8, δ = 25 / 10 ^ 5, τ_lo = 47 / 100, τ_hi = 495 / 1000, and cut = 45 / 100: (1) H_base + (5 / 10000) * |t - t_base| < 1 + Real.logb 2 (perronRadius t) at both t = t_lo and t = t_hi; (2) the chart-only slice gains satisfy H_base - H_min + t_hi * δ < 3001 / 10 ^ 8, (H_base - H_min + (1 - τ_lo - δ) * cut * Real.logb 2 z - (H_base + t_lo - t_base) * δ) / 2 < 2932 / 10 ^ 8, and (2 * (H_base - H_min) + H_base * τ_hi + (t_hi - t_lo) * δ - (1 - τ_hi - δ) * binEntropy cut) / 2 < 0; and (3) with ε = 1 / 10 ^ 9, mm = 4572 / 10000, and ct = 24167 / 10 ^ 8, we have 519874 / 10 ^ 8 < θ + t_base * ct and for every dl ∈ [-ε, 0, ct], setting rh = 1 / 2 + max 0 dl + 2 * ε, ls = 1 - rh, and dr = t_base * ε * (3 / 2), both θ + (ls * (mm * Real.logb 2 z) - H_base * (rh - 1 / 2) - t_base * ε - dr) / 2 and θ + (H_base * (1 / 2) - ls * binEntropy mm - (rh - 1 / 2 - ε) - ε * rh - dr) / 2 exceed 519874 / 10 ^ 8.",
-   "lean_theorem": "OuroborosTwoWindow.chart_only_slice_ceiling",
-   "lean_statement_sha256": "4ff67692b8f72c49a91e5bc506bd66289f1be9892add35fe6e2c5bf57acff082",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Prop. 4(b)). All let-bindings and the twelve numeric conjuncts match the ledger; the dl quantifier ranges over the three-element list [-eps, 0, ct], exactly as the ledger says. Seat evaluated every conjunct at 60 digits using the true Perron root (all hold; (1) 0.994831 < 0.994856)."
-  },
-  {
-   "claim_id": "C19",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every chart c : Fin 5, (baseOddLower12 c : ℝ) / 10 ^ 12 < baseProb c true < ((baseOddLower12 c + 1 : ℕ) : ℝ) / 10 ^ 12, every branch b : Bool satisfies (baseBranchLo12 c b : ℝ) / 10 ^ 12 < baseProb c b < (baseBranchHi12 c b : ℝ) / 10 ^ 12, and |2 * baseProb c true - 1| < 19 / 100.",
-   "lean_theorem": "OuroborosTwoWindow.bellman_base_odds_bounds",
-   "lean_statement_sha256": "199415bd93de31e571f5db34550c20e59a796ce240715de42e86b113cd509b16",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_base_odds_bounds_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Enclosures of both branch probabilities to 1e-12 and |2p - 1| < 0.19 on every chart. Seat: max |2p - 1| = 0.1897674 at chart 2; all ten open intervals contain the true values. Nat subtraction in Lo/Hi tables never truncates (max table entry 594883698172 < 10^12 - 1)."
-  },
-  {
-   "claim_id": "C20",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For every i, j : Fin 5 and m : Bool, (bellmanPrimalPot (pairIdx i j) : ℝ) > 0 and (if m then 100088819 / 10 ^ 8 else 1) * (√(baseProb i false * baseProb j (xor false m)) * (bellmanPrimalPot (pairIdx (stepChart i false) (stepChart j (xor false m))) : ℝ) + √(baseProb i true * baseProb j (xor true m)) * (bellmanPrimalPot (pairIdx (stepChart i true) (stepChart j (xor true m))) : ℝ)) ≤ (bellmanPrimalPot (pairIdx i j) : ℝ).",
-   "lean_theorem": "OuroborosTwoWindow.bellman_primal_100088819",
-   "lean_statement_sha256": "9c6c2beb2ccc63a0d9121cf3175f6d60ed3bf065f557e32979c9d6f404d0de8d",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_primal_100088819_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 5). Positivity plus the Bellman inequality at z = 1.00088819 for all 50 (i, j, m). Seat: all 50 rows hold, 5 diagonal agreement rows are exact equalities, the other 45 have relative slack >= 1.66e-9."
-  },
-  {
-   "claim_id": "C21",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For any real z ≥ 100088820 / 10 ^ 8 and any positive potential V : Fin 5 → Fin 5 → ℝ (∀ i j, 0 < V i j), it is impossible that (if m then z else 1) * (√(baseProb i false * baseProb j (xor false m)) * V (stepChart i false) (stepChart j (xor false m)) + √(baseProb i true * baseProb j (xor true m)) * V (stepChart i true) (stepChart j (xor true m))) ≤ V i j holds for all i, j : Fin 5 and m : Bool.",
-   "lean_theorem": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
-   "lean_statement_sha256": "4d692621d76170e0f72a39a0ed305b1397ba9cb6c3c1c1984ea64d5e81155935",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_dual_infeasible_100088820_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 6). For every z >= 1.0008882 and every positive V : Fin 5 -> Fin 5 -> R (not required symmetric) the 50 inequalities are jointly infeasible. Ledger and blind rendering both note the full asymmetric V. Seat consistency: the primal table violates 9 rows at 1.0008882 and a nonlinear power iteration places the threshold near 1.000888194."
-  },
-  {
-   "claim_id": "C22",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any integers D, M, E, x, y satisfying D * y = M * x + E, we have M * x = D * y + (-E), (D * M) % 4 = (M * D) % 4, and (-E) % 2 = E % 2.",
-   "lean_theorem": "OuroborosTwoWindow.swap_carry_state_invariant",
-   "lean_statement_sha256": "2d7b06dc8f7a4c8977d362acdec1d8f0807820566c7be30fa1b2c7ba24718508",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.swap_carry_state_invariant_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Elementary Int identities; (-E) % 2 = E % 2 relies on Euclidean emod, which is Lean core semantics. Exact match; seat random-tested."
-  },
-  {
-   "claim_id": "C23",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For any integers D, M, E, x, y, x', y', A, B, a, b with D % 2 = 1, M % 2 = 1, A % 2 = 1, B % 2 = 1, D * y = M * x + E, 2 * x' = A * x + a, 2 * y' = B * y + b, and b % 2 = (a + E) % 2, setting D' = D * A, M' = M * B, num = A * B * E + D * A * b - M * B * a, E' = num / 2, s = (M * D) % 4, o = (E * D) % 4, and s' = (s * B * A) % 4 gives D' % 2 = 1, M' % 2 = 1, num % 2 = 0, D' * y' = M' * x' + E', (M' * D') % 4 = s', (B * o + b - s' * a) % 2 = 0, and (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2.",
-   "lean_theorem": "OuroborosTwoWindow.affine_step_carry_transition",
-   "lean_statement_sha256": "717608e3dfdb2c1976ad922c4f88905348df0ebb7eba71728c8257a7164d3517",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.affine_step_carry_transition_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 7). Hypotheses (D, M, A, B odd; relation; two half-steps; b = a + E mod 2) and all seven conjuncts match. num / 2 and (B o + b - s a) / 2 are exact because evenness is a proved conjunct. Seat random-tested 50,239 integer instances with Python floor-division and mod (identical to Lean ediv/emod for positive divisors)."
-  },
-  {
-   "claim_id": "C24",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every chart c : Fin 5, 2 ^ (-(3 / 25)) * (perronRowSum suffixVecR (3 / 25) c / suffixVecR c) < 2 ^ (994888886 / 10 ^ 9).",
-   "lean_theorem": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
-   "lean_statement_sha256": "886cb2f0717c7648ef8c6100ea2a7889084573ac4d20e34e31381b6556a50886",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.suffix_tilt_pressure_cert_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Suffix-tilt row ratio at u = 3/25 < 2^0.994888886 on every chart (no 1/2 factor, so this is an entropy-scale bound). Seat: max log2 row ratio 0.994888885697."
-  },
-  {
-   "claim_id": "C25",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For every i, j : Fin 5 and sIsThree, flip, oHigh : Bool, (if flip then 1002064 / 10 ^ 6 else 1) * (√(suffixProb i false * suffixProb j (xor false flip)) * (carryPotential (pairIdx (stepChart i false) (stepChart j (xor false flip))) (carryNextS i j sIsThree flip false) (carryNextF i j sIsThree flip oHigh false) : ℝ) + √(suffixProb i true * suffixProb j (xor true flip)) * (carryPotential (pairIdx (stepChart i true) (stepChart j (xor true flip))) (carryNextS i j sIsThree flip true) (carryNextF i j sIsThree flip oHigh true) : ℝ)) ≤ (carryPotential (pairIdx i j) sIsThree flip : ℝ).",
-   "lean_theorem": "OuroborosTwoWindow.carry_bellman_real_row",
-   "lean_statement_sha256": "e30f777b837079e9fc90e6e5dc65e3eae3a1136ceb6c5ae64d12a11bcb7f9253",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.carry_bellman_real_row_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "For every (i, j, sIsThree, flip, oHigh) the carry Bellman row at z = 1.002064 holds; oHigh is universally quantified. Seat evaluated all 200 ordered rows (120 unordered states): 5 exact diagonal equalities (i = j, s = 1, flip = false, oHigh = false), all others strict."
-  },
-  {
-   "claim_id": "C26",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For every depth L : ℕ, charts i, j : Fin 5, bits s, f : Bool, and shared-carry lift tree tree : CarryTree L, we have carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) and (carryVMax : ℝ) / (carryVMin : ℝ) < 103 / 100.",
-   "lean_theorem": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
-   "lean_statement_sha256": "80fd89e0af9497a23fa46f7e6135e0ce576b10061eb0fb17cc90173fea5bccaa",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.carry_paired_tree_uniform_const_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 8). Bound uniform in depth L, state and every shared-carry lift tree; CarryTree carries one oHigh per internal node shared by both children (matches the parent-lift semantics of C23). Seat: Vmax/Vmin = 1.0247638 < 1.03, table min/max equal carryVMin/carryVMax, and brute force over all trees of depth <= 6 gives max sum 1.00453."
-  },
-  {
-   "claim_id": "C27",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any P : Fin 5 → Bool → ℝ and reals b, w satisfying 0 ≤ P c a for all c, a, P c false + P c true = 1 for all c, 0 ≤ b, |2 * P c true - 1| ≤ b for all c, and 0 ≤ w ≤ 1, every length L : ℕ and charts c₁, c₂ : Fin 5 satisfy pairedMismatchMGF P w L c₁ c₂ ≤ (1 - (1 - b ^ 2) / 2 + ((1 - b ^ 2) / 2) * w) ^ L.",
-   "lean_theorem": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
-   "lean_statement_sha256": "62961d8ef3052388e6ec25922b3588d96c1958681095b1bb0245f8bd9c51243e",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.independent_mismatch_mgf_bound_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "All six hypotheses and the (1 - mu + mu w)^L bound with mu = (1 - b^2)/2 match. Seat random-tested 60 laws, L <= 5."
-  },
-  {
-   "claim_id": "C28",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "For all reals δ ≥ -(1 / 10 ^ 9) and d_r ≥ -(1 / 10 ^ 9), with θ = 517263295017 / 10 ^ 14, H = 1 - θ, t = 122 / 1129, u = 3 / 25, Hu = 994888886 / 10 ^ 9, β = 1 / 2, ε = 1 / 10 ^ 9, η = 5627 / 10 ^ 7, g = 608 / 10 ^ 7, qε = t * ε * (1 + β), logZ = Real.logb 2 (1002064 / 10 ^ 6), a = -Real.logb 2 (973 / 1000), and A = -Real.logb 2 (1 - ((1 - (19 / 100) ^ 2) / 2) * (1 - 973 / 1000)): we have θ + g > 52334 / 10 ^ 7 + 1 / 10 ^ 8, and either (η ≤ δ and g < t * δ), or (δ < η and, setting ρ = 1 - β + max 0 δ + 2 * ε and len = 1 - ρ, there exists b ≥ 0 with g ≤ (len * (H - Hu) - H * (ρ - 1 + β) + (u - t) * δ + (2 * t - u) * d_r + b * logZ - qε) / 2 and either b = 0 or g < (H * (ρ - β) + t * (δ - d_r) - max 0 (ρ + d_r - β) + len * A - a * b - ε * ρ - qε) / 2).",
-   "lean_theorem": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
-   "lean_statement_sha256": "d83e68640489e7c6e1f5caf749c3384950d58c1866f5071995d7bf3782ad5769",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.paired_product_0052334_uniform_saving_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 9). Universal over all delta, d_r >= -1e-9; disjunctive structure (direct branch for delta >= eta, otherwise exists b >= 0 with first inequality and b = 0 or second) matches the ledger exactly. Seat: theta + g = 0.00523343295017; on a 203,812-point (delta, d_r) grid with the least feasible b the statement held everywhere."
-  },
-  {
-   "claim_id": "C29",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, for any reals τ, ε, η, σ, C with 0 < τ < 1, 0 < ε, 0 < η, 0 < σ, τ + η + ε + σ < 1, and 1 ≤ C, there exists k₀ : ℕ such that for every k ≥ k₀, every {3, 5, 7}-smooth D : ℕ (IsSmooth357 D) with Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η, setting m = Nat.floor ((1 - τ) * k), ω = Real.logb 2 (D : ℝ) / (k : ℝ) - 1, and r₀ = Nat.ceil ((τ + max 0 ω + ε + σ) * k), for every r ≥ r₀, every real R with 0 ≤ R ≤ (k : ℝ) ^ C * 2 ^ (ε * k), and all integers d₁, d₂, t₁, t₂ satisfying |d₁ - t₁ * 2 ^ (k + m) / D| ≤ R, |d₂ - t₂ * 2 ^ (k + m) / D| ≤ R, |t₁| ≤ C * D * 2 ^ (-m), |t₂| ≤ C * D * 2 ^ (-m), and (2 : ℤ) ^ r ∣ (d₁ - d₂), we have d₁ = d₂.",
-   "lean_theorem": "OuroborosTwoWindow.five_place_wrap_separation",
-   "lean_statement_sha256": "8694903c47407731a500497de046404413117aa6e1ecd73d9b9a4ebcecdc5b5b",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.five_place_wrap_separation_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Conditional on the cited SchlickeweiFivePlaceSubspace (13 raw binders, 12 after stripping). Every quantifier, the Nat.floor/Nat.ceil definitions of m and r0, the bound R <= k^C 2^(eps k), and the divisibility conclusion match the ledger. k0 is existential, so the k = 0 division junk is avoidable (the statement is false at k = 0 and is not claimed there). Not vacuous: triangle inequality alone gives only |d1 - d2| <= 2C 2^k + 2R."
-  },
-  {
-   "claim_id": "C30",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, (1) there exists k₀ : ℕ such that for every k ≥ k₀, ((shellSurvivors k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * k), and (2) there exists C > 0 such that for every natural number X ≥ 1, (N_T X : ℝ) ≤ C * (X : ℝ) ^ (9947666 / 10 ^ 7).",
-   "lean_theorem": "OuroborosTwoWindow.ouroboros_two_window_main",
-   "lean_statement_sha256": "e2e4c45a9eaf3ec5e849f3c4c588c617649dd0ff2aadbb9bf1ec376a9efbeee7",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Thm 1), conditional on the cited SchlickeweiFivePlaceSubspace (1 raw binder, 0 after stripping). shellSurvivors k uses j <= k + k / 2 (Nat floor, intended) and N_T X counts never-dropping n in Finset.Icc 1 X; exponents 1 - 0.0052334 - 1e-8 and 0.9947666 are Real (kernel shows HDiv at Real only). Ledger, blind rendering and kernel statement agree."
-  },
-  {
-   "claim_id": "C31",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "All four ineffective Subspace scale benchmarks hold simultaneously: (1) for all reals δ_S > 0, N > 0, and k with δ_S * Real.logb 2 N < (1 / 10 ^ 9) * k and 8 / δ_S ≤ Real.logb 2 N, we have 8 * 10 ^ 9 < k; (2) for k_w = 36000000000, s_w = 22713482485, η₁ = 1 / (2 * 10 ^ 6), and ε = 1 / 10 ^ 9, we have s_w * Real.logb 2 3 < (1 + η₁) * k_w < (s_w + 1) * Real.logb 2 3 and 1495 / 10000 < Real.logb 2 ((199 / 100) ^ 2 * (3 * k_w / 4)) + s_w * Real.logb 2 3 + ε * k_w - (k_w + 18072) < 1496 / 10000; (3) 2 ^ ((1 / 10 ^ 9) * 38000000000) < 12 * 38000000000; and (4) with ε = 1 / 10 ^ 9, η = 5627 / 10 ^ 7, k₅₅ = 55000000000, ds₅₅ = 148 / 10 ^ 12, k₁₅₀ = 150000000000, and ds₁₅₀ = 54 / 10 ^ 12, we have Real.logb 2 (96 * k₅₅) < (ε - (3 / 2 + η) * ds₅₅) * k₅₅, 8 / ds₅₅ < (1 - ε) * k₅₅, Real.logb 2 (96 * k₁₅₀) < (ε - (2 + η) * ds₁₅₀) * k₁₅₀, and 8 / ds₁₅₀ < (1 - ε) * k₁₅₀.",
-   "lean_theorem": "OuroborosTwoWindow.subspace_scale_benchmarks",
-   "lean_statement_sha256": "f90381a16267dacf5e6b2bc24403d110a2a8066e9f7f10fbf2764fbcce305ca0",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Prop. 10(a)). All four parts match. Seat: part (ii) middle quantity 0.149558014 in (0.1495, 0.1496) (the paper rounds it to 0.1496, disclosed in BARRIERS.md); ds55 = 148/10^12 = 1.48e-10 and ds150 = 54/10^12 = 5.4e-11; part (iv) margins 42.26 < 42.79 and 43.71 < 133.80; part (iii) 2^38 < 4.56e11; part (i) is elementary."
-  },
-  {
-   "claim_id": "C32",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any natural number c with c % 10 = 1 and any natural numbers k and n, 2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n.",
-   "lean_theorem": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
-   "lean_statement_sha256": "3f8bb466a514dce47a16a9ab5232fb9cae420bfb5a1740df98a3e916d02082d2",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_Tc_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Affine identity for Tc c with c % 10 = 1; the factor c multiplies decOffsetC. Seat checked c in {1, 11, 21, 31, 101}."
-  },
-  {
-   "claim_id": "C33",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any natural number c with c % 10 = 1 and any natural number k, the map sending x : Fin (5 * 2 ^ k) to (chartOf x.val, decParityWordC c k x.val) : Fin 5 × (Fin k → Bool) is bijective.",
-   "lean_theorem": "OuroborosTwoWindow.Tc_coding_bijective",
-   "lean_statement_sha256": "384df1c00dd6d38af46e84a80d11a0c7e0d64d9fbe64f3cde882cb303107d703",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.Tc_coding_bijective_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Coding bijection for Tc c, c % 10 = 1. Seat checked c in {11, 21, 31}, k = 0..6. Blind reader notes the hypothesis is stronger than bijectivity needs (harmless: the claim is only made under it)."
-  },
-  {
-   "claim_id": "C34",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "For any integers c, D, M, E, x, y, x', y', A, B, a, b with c % 2 = 1, D % 2 = 1, M % 2 = 1, A % 2 = 1, B % 2 = 1, D * y = M * x + c * E, 2 * x' = A * x + c * a, and 2 * y' = B * y + c * b, setting D' = D * A, M' = M * B, num = A * B * E + D * A * b - M * B * a, E' = num / 2, s = (M * D) % 4, o = (E * D) % 4, and s' = (s * B * A) % 4 gives b % 2 = (a + E) % 2, D' % 2 = 1, M' % 2 = 1, num % 2 = 0, D' * y' = M' * x' + c * E', (M' * D') % 4 = s', (B * o + b - s' * a) % 2 = 0, and (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2.",
-   "lean_theorem": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
-   "lean_statement_sha256": "c78e973c78beb35339968bb2e682b073ebbe5376f48a62205d78c67f6e4d7810",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.Tc_affine_step_carry_transition_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Odd-c carry transition; b = a + E mod 2 is a derived conjunct here, a hypothesis in C23. Matches ledger. Seat random-tested 3,233 instances."
-  },
-  {
-   "claim_id": "C35",
-   "is_main": false,
-   "role": "supporting",
-   "informal_statement": "The maps Tc 1, Tc 21, and Tc 31 exhibit the exact finite cycles: Tc 1 fixes 1 and cycles (5, 13, 20, 10); Tc 21 fixes 21 and cycles (1, 11, 16, 8, 4, 2) and (9, 51, 36, 18); and Tc 31 fixes 31 and cycles (1, 16, 8, 4, 2) and (5, 28, 14, 7, 40, 20, 10).",
-   "lean_theorem": "OuroborosTwoWindow.Tc_explicit_cycles",
-   "lean_statement_sha256": "ba8fb53af3b4b7ff924dadd55aadaabee13aef383827763facc5a290374c9f1a",
-   "nonvacuous_witness": "",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Concrete cycles of Tc 1, Tc 21 and Tc 31; seat recomputed every listed evaluation."
-  },
-  {
-   "claim_id": "C36",
-   "is_main": true,
-   "role": "main",
-   "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, for every natural number c with c % 10 = 1, (1) there exists k₀ : ℕ such that for every k ≥ k₀, ((shellSurvivorsC c k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * k), and (2) there exists C > 0 such that for every natural number X ≥ 1, (N_Tc c X : ℝ) ≤ C * (X : ℝ) ^ (9947666 / 10 ^ 7).",
-   "lean_theorem": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
-   "lean_statement_sha256": "08fb42062595a248e8a5fb412dde926889f7d26c0da95ca04e0909003be75051",
-   "nonvacuous_witness": "OuroborosTwoWindow.Sanity.ouroboros_Tc_two_window_bound_nonvacuous",
-   "fidelity": "exact",
-   "counts_as_lean": true,
-   "notes": "Main (Prop. 10(b) asymptotic), conditional on the cited SchlickeweiFivePlaceSubspace (3 raw binders, 2 after stripping). For every c with c % 10 = 1 (which forces c >= 1), k0 and C may depend on c; ledger and blind rendering agree."
-  }
- ],
- "footgun_signoffs": [
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
-   "justification": "Rat division (z : Q) / (x : Q) is guarded by the hypothesis x != 0; Real division -delta / 2 has the literal denominator 2."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.T10",
-   "justification": "Nat n / 2 on the even branch is exact; on the odd branch (n % 10) * n + 1 is even because n % 10 is odd and n is odd, so the halving is exact."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.T10",
-   "justification": "Nat n % 2 (parity) and n % 10 (last digit) with constant positive moduli."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.Tc",
-   "justification": "Nat halving: exact on the even branch; on the odd branch (n % 10) * n + c is even for odd c, which every theorem using Tc guarantees via c % 10 = 1. Floor truncation for even c is never used."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.Tc",
-   "justification": "Nat n % 2 and n % 10 with constant positive moduli."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
-   "justification": "Int num / 2 is exact because num % 2 = 0 is a proved conjunct; (B o + b - s a) / 2 is exact because its evenness is a proved conjunct."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
-   "justification": "Int % 2 and % 4 with positive constant moduli; Euclidean emod gives residues in {0,1} and {0,..,3}, so c % 2 = 1 correctly includes negative odd c."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.Tc_coding_bijective",
-   "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10) selecting the conjugates whose odd step keeps the +1 chart bookkeeping of oddChart."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
-   "justification": "Int num / 2 and (B o + b - s a) / 2 are exact: num % 2 = 0 and (B o + b - s a) % 2 = 0 are proved conjuncts of the same statement."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
-   "justification": "Int % 2 and % 4 (constant positive moduli, Euclidean residues), as the carry automaton requires."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.baseBranchHi12",
-   "justification": "Kernel Nat subtraction 10^12 - baseOddLower12 c: max table value 594883698172 < 10^12, so never truncates (seat-checked all five entries)."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.baseBranchLo12",
-   "justification": "Kernel Nat subtraction 10^12 - baseOddLower12 c - 1: max table value 594883698172 < 10^12 - 1, so never truncates."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.baseProb",
-   "justification": "Delegates to perronProb with baseVecR > 0 entries, so the row-sum denominator is positive; t = 122 / 1129 has a literal denominator."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
-   "justification": "Real divisions by the literal 10^12 only."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
-   "justification": "Static-only false positive: |2 * baseProb c true - 1| is Real subtraction; the Nat subtractions live in baseBranchLo12/Hi12 and are guarded."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
-   "justification": "Real divisions by literals 10^8 (z threshold) and inside baseProb (positive row sums)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
-   "justification": "Real.sqrt of baseProb i a * baseProb j b, a product of positive probabilities (positive baseVecR), never negative."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
-   "justification": "Real divisions by literal 10^8 and inside baseProb (positive row sums of baseVecR)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
-   "justification": "Real.sqrt of products of positive baseProb values (seat: all in (0.40, 0.60))."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.binEntropy",
-   "justification": "Real.logb 2 p and logb 2 (1 - p) are junk outside (0,1); binEntropy is only evaluated at 45/100 and 4572/10000 (in C18), both in (0,1)."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.carryNextF",
-   "justification": "Int (B o + bZ - s aZ) / 2: B odd, o = flip mod 2, b = a xor flip and s odd make the numerator always even (seat asserted this on all 400 inputs), so the halving is exact even for negative numerators."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.carryNextF",
-   "justification": "Int (s B A) % 4 and (.../2) % 2 with Euclidean emod; residues are nonnegative so the == 1 test reads the true parity bit even for negative quotients."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.carryNextF",
-   "justification": "Static-only false positive: B o + bZ - s aZ is Int subtraction (no truncation)."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.carryNextS",
-   "justification": "Nat (s * B * A) % 4 with s, A, B odd; the result is 1 or 3."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.carryTreeSum",
-   "justification": "Static-only: Real 1002064 / 10^6 has a literal nonzero denominator (and suffixProb divides by positive suffixVecR row sums)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.carryTreeSum",
-   "justification": "Static-only: Real.sqrt of suffixProb products, which are positive (suffixVecR > 0)."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
-   "justification": "Real 1002064 / 10^6 literal denominator; suffixProb denominators are positive row sums of suffixVecR."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
-   "justification": "Real.sqrt of products of positive suffixProb values."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
-   "justification": "Real division by (carryVMin : R) = 982341012346 > 0 and the literal 100."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.chartOf",
-   "justification": "Nat n % 5 with constant modulus; the Fin bound proof is Nat.mod_lt."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
-   "justification": "Real divisions by positive literals only (10^14, 1129, 10, 25, 10^8, 10^5, 100, 1000, 10000, 10^9, 2)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
-   "justification": "Real.logb 2 of perronRadius t at t = 1/10, 3/25 (> 0 by le_perronRadius_of_vec with v = 1; seat values 0.99642), of z = 1.00088819 > 0, and binEntropy at 0.45, 0.4572. Not satisfied via the logb 0 = 0 junk: seat evaluated both pressure sides with the true Perron root."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
-   "justification": "Real division by decMult k n and decMult (r+1) n, both products of odd branch multipliers, hence >= 1."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.decStepParity",
-   "justification": "Nat n % 2 == 1 parity test with the constant modulus 2; no junk case."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.evenChart",
-   "justification": "Nat (3c) % 5, the multiplication by 2^-1 = 3 mod 5."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
-   "justification": "Real divisions: logb 2 D / k is junk 0 only at k = 0, which the existential k0 avoids (the statement is not claimed at k = 0); t * 2^(k+m) / D has D >= 1 from IsSmooth357 D."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
-   "justification": "Real.logb 2 D with D >= 1 from IsSmooth357 D (logb 2 1 = 0 is the true value, not junk); rpow k^C with C >= 1."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
-   "justification": "Static-only false positive: logb 2 D / k - 1, d - t 2^(k+m) / D, d1 - d2 and 1 - tau are Real/Int subtractions."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
-   "justification": "Real (1 - b^2) / 2 has the literal denominator 2."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
-   "justification": "Static-only false positive: 1 - b^2, 1 - mu and 2 P - 1 are Real."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
-   "justification": "Real division by decMult j n >= 1 (product of odd multipliers)."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
-   "justification": "Static-only false positive: 1 - eps is Real."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.le_perronRadius_of_vec",
-   "justification": "Only the literal 1 / 2 in the lower Collatz-Wielandt hypothesis L v c <= (1/2) 2^(-t) rowSum; no variable denominator."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
-   "justification": "Inv.inv of 2^eps - 1, which is > 0 because eps > 0 is a hypothesis; never the Real inv-of-zero junk."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
-   "justification": "Static-only false positive: 2^eps - 1 and 1 - eps are Real."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.oddChart",
-   "justification": "Nat 3(a_c c + 1) % 5 with constant modulus."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.oddDigit",
-   "justification": "Nat c % 2 selects c or c + 5; constant modulus."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
-   "justification": "Real divisions by 1129, 2 * baseVecR c > 0, refinedRowRatioDen > 0, 10^14, 10000, 100, 100000."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
-   "justification": "Real.logb 2 of refinedRowRatioNum / refinedRowRatioDen in (0,1) and of 1 + 0.19^4, 1 + 0.19^6 > 1."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
-   "justification": "Static-only false positive: -(122/1129), 1 - logb are Real."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
-   "justification": "Real exponents 52334 / 10^7, 1 / 10^8, 9947666 / 10^7: literal denominators; kernel shows HDiv only at Real (no Nat zero-truncation)."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
-   "justification": "Nat guard c % 10 = 1 (constant modulus; forces c >= 1 and c odd)."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
-   "justification": "Static-only false positive: 1 - 52334 / 10^7 - 1 / 10^8 is elaborated in Real (kernel shows Real division only)."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
-   "justification": "Real exponents 52334 / 10^7, 1 / 10^8, 9947666 / 10^7 with literal denominators; kernel confirms HDiv at Real only."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
-   "justification": "Static-only false positive: the exponent 1 - 52334 / 10^7 - 1 / 10^8 is Real (type ascription), not Nat."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.padicAbs",
-   "justification": "Inv.inv of (p : R)^v_p(|x|) on the x != 0 branch; p^v >= 1 for p in {2, 3, 5, 7}, the only primes used by fivePlaceProduct."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
-   "justification": "Real divisions by positive literals (10^14, 1129, 25, 10^9, 10^7, 10^6, 1000, 100, 2)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
-   "justification": "Real.logb 2 of 1002064/10^6 > 1, of 973/1000 in (0,1), and of 1 - mu (1 - 973/1000) with mu = (1 - 0.19^2)/2, which is about 0.9865 > 0."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.perronProb",
-   "justification": "Division by perronRowSum v t c, which is > 0 whenever v > 0 (sum of a positive entry and a positive rpow times a positive entry); every theorem using it assumes or instantiates v > 0."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.perronRadius",
-   "justification": "Only the literal 1 / 2 inside the Collatz-Wielandt set defining the sInf; no variable denominator."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.perronRadius",
-   "justification": "InfSet.sInf of the Collatz-Wielandt set: nonempty (v = 1 with large R) and bounded below by 0 (every member R satisfies R v c >= positive row term); strictly positive by le_perronRadius_of_vec."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.perronRadius_le_of_vec",
-   "justification": "Only the literal 1 / 2 in the upper Collatz-Wielandt hypothesis (1/2) 2^(-t) rowSum <= R v c; no variable denominator."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
-   "justification": "perronProb row sums are > 0 from hv : v > 0; Inv.inv of 2^(1+t) * rho is of a positive number since rho > 0."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
-   "justification": "Real.sqrt of P0 (1 - P1) and (1 - P0) P1; under the eigen-hypothesis 1 - P1 = P0 and 1 - P0 = P1, so the radicands are squares of numbers in (0,1)."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
-   "justification": "Static-only false positive: 1 - perronProb ... is Real."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.perron_word_weight_lower",
-   "justification": "Real divisions by v c > 0, vmax >= vmin > 0, and 2^|w| > 0."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.shellSurvivorsC",
-   "justification": "Nat k / 2 is the intended floor (two-window length k + floor(k/2)); Real 1 / 10^9 is a literal (typed Real, so not the Nat value 0)."
-  },
-  {
-   "kind": "nat_truncating_sub",
-   "declaration": "OuroborosTwoWindow.shellSurvivorsC",
-   "justification": "Static-only false positive: 1 - 1 / 10^9 is Real (the Nat expressions are k + k / 2 and 2^(k+1), no subtraction)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.sigma10",
-   "justification": "InfSet.sInf over {perronRadius t : t > 0}: nonempty (t = 1), bounded below by 0; Real.logb 2 of it would be junk only at 0, which sigma10_three_point_bracket excludes (seat: inf = 0.996422 at t = 0.10806)."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.sigma10_three_point_bracket",
-   "justification": "Real divisions by the positive literals 10^16 and 10^14 in the bracket endpoints only."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
-   "justification": "Real 8 / delta_S with delta_S > 0 a hypothesis; all other denominators are positive literals (10^9, 2 * 10^6, 10000, 100, 4, 10^7, 10^12, 148 / 10^12 > 0, 54 / 10^12 > 0)."
-  },
-  {
-   "kind": "junk_value_api",
-   "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
-   "justification": "Real.logb 2 of N > 0 (hypothesis), of 3, of (1.99)^2 (3 k_w / 4) > 0, and of 96 k55, 96 k150 > 0."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.suffixProb",
-   "justification": "Delegates to perronProb with positive suffixVecR, so row sums are positive; 3 / 25 literal."
-  },
-  {
-   "kind": "division_operator",
-   "declaration": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
-   "justification": "Division by suffixVecR c > 0 and literals 25, 10^9."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.swap_carry_state_invariant",
-   "justification": "Int (D M) % 4 and E % 2 with Euclidean emod; (-E) % 2 = E % 2 is true precisely because emod is nonnegative."
-  },
-  {
-   "kind": "modulo_operator",
-   "declaration": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
-   "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10); it makes c odd so every odd Tc step is an exact halving."
-  }
- ]
+  "schema_version": 2,
+  "target": "OuroborosTwoWindow",
+  "spec_module": "Challenge",
+  "sources_sha256": "17d969b61a080ce6f4b583e8ef1a36b62da25c3dfd781ce7169aeb001857d3ac",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0
+    }
+  ],
+  "scope": "36 compared pure-kernel theorems in OuroborosTwoWindow (C1-C36): 12 main theorems covering all 10 numbered main results of Paper 2 version 2 (Theorems 1, 2, 5-9; Propositions 3, 4(a)/(b), 10(a)/(b)) and 24 supporting theorems covering Lemmas 11-17 and foundational results; 33 unconditional and 3 (C29, C30, C36) explicitly parameterized by the cited hypothesis SchlickeweiFivePlaceSubspace (a Prop definition, never an axiom). Reported build surface: 100 #print axioms declarations in Verify.lean across 11 .lean files; 53 public definitions/inductives; 135 Sanity.lean declarations (29 non-vacuity witnesses after cited-hypothesis stripping, 7 zero-binder theorems, 53 affirmative and 53 negative definition tests). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "external_hypotheses": [
+    {
+      "name": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
+      "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "H. P. Schlickewei, The quantitative Subspace Theorem for number fields, Compositio Math. 82 (1992), no. 3, 245-273, eqs. (1.3)-(1.5), instantiated at S = {infinity, 2, 3, 5, 7} in two variables.",
+      "barrier": "Formalizing Schlickewei's five-place Subspace Theorem in Lean 4 + Mathlib v4.35.0 requires adelic geometry of numbers, Schmidt-Schlickewei successive minima, Roth's lemma, and Vojta/Dyson auxiliary polynomials, none of which exist in Mathlib v4.35.0 (see BARRIERS.md).",
+      "used_by": [
+        "OuroborosTwoWindow.five_place_wrap_separation",
+        "OuroborosTwoWindow.ouroboros_two_window_main",
+        "OuroborosTwoWindow.ouroboros_Tc_two_window_bound"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural numbers k and n, 2 ^ k * T10^[k] n = decMult k n * n + decOffset k n.",
+      "lean_theorem": "OuroborosTwoWindow.two_pow_mul_iterate_T10",
+      "lean_statement_sha256": "ee8c606a0b15d7efae5bb96f13d15561948e0d5929d02ee3cf22765336635745",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_T10_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C2",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural numbers k and n, in ℝ we have (decOffset k n : ℝ) / (decMult k n : ℝ) = ∑_{r ∈ range k} (if decStepParity (T10^[r] n) then 2 ^ r / (decMult (r + 1) n : ℝ) else 0).",
+      "lean_theorem": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
+      "lean_statement_sha256": "7143c5fe0fbc370bf099a1b3677bb6461d242fa6b86935c1cd7cef6260ffb931",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decOffset_div_decMult_eq_sum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural numbers j and n, T10^[j] (n + 5 * 2 ^ j) = T10^[j] n + 5 * decMult j n and decStepParity (T10^[j] (n + 5 * 2 ^ j)) = !(decStepParity (T10^[j] n)).",
+      "lean_theorem": "OuroborosTwoWindow.sibling_T10_parity_flip",
+      "lean_statement_sha256": "92ab8ff82f81814d4abd506499b9d47c260c6061add2d8737a0a1d67e2c7262c",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.sibling_T10_parity_flip_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every natural number k, the map sending x : Fin (5 * 2 ^ k) to (chartOf x.val, decParityWord k x.val) : Fin 5 × (Fin k → Bool) is bijective.",
+      "lean_theorem": "OuroborosTwoWindow.decimal_coding_bijective",
+      "lean_statement_sha256": "84972e2cf87c66f7055c56fbae43f6b5c1fa667f60353499840445f74040204d",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decimal_coding_bijective_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Starting from chart 0 : Fin 5, the two 3-bit words [false, true, true] and [true, false, true] satisfy wordMult 0 [false, true, true] = 15 and wordMult 0 [true, false, true] = 45.",
+      "lean_theorem": "OuroborosTwoWindow.decimal_two_odd_product_nonunique",
+      "lean_statement_sha256": "acfca20f5621602e56c0839db44f8c004407d9b6fddc7c692d8d4fdce37b79ca",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural numbers n and j and real ε > 0, if (2 : ℝ) ^ ((1 - ε) * r) ≤ (decMult r n : ℝ) for all r ≤ j, then 0 ≤ (decOffset j n : ℝ) / (decMult j n : ℝ) and (decOffset j n : ℝ) / (decMult j n : ℝ) ≤ (j : ℝ) * (2 : ℝ) ^ (ε * j).",
+      "lean_theorem": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
+      "lean_statement_sha256": "052ccab36919f629fe73d8fe0b805f5c5fddf2cf0fc2f2c2cc4eb9ac5506bc7b",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.intercept_bound_of_mult_floor_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural numbers n ≥ 1 and j and real ε > 0, if ((2 : ℝ) ^ ε - 1)⁻¹ ≤ (n : ℝ) and n ≤ T10^[r] n for all r ≤ j, then (2 : ℝ) ^ ((1 - ε) * r) ≤ (decMult r n : ℝ) for all r ≤ j.",
+      "lean_theorem": "OuroborosTwoWindow.mult_floor_of_never_drops",
+      "lean_statement_sha256": "cb4251446792166d99495cf8af39a7825c601b61fcd8d4cefe5a70247c9df5d1",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.mult_floor_of_never_drops_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any positive vector v : Fin 5 → ℝ (∀ c, 0 < v c), any real t, and any chart c : Fin 5, perronProb v t c false + perronProb v t c true = 1.",
+      "lean_theorem": "OuroborosTwoWindow.perron_prob_sum_one",
+      "lean_statement_sha256": "27edbda563ece6d2e6fe840a6d397b1dc74ab1c9bb9d79bd506b4c56d4b9743f",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_prob_sum_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any positive vector v : Fin 5 → ℝ and real t, H, vmin, vmax with 0 < vmin, vmin ≤ v c ≤ vmax for all c : Fin 5, and 2 ^ (-t) * perronRowSum v t c / v c ≤ 2 ^ H for all c : Fin 5, every chart c : Fin 5 and word w : List Bool satisfy (vmin / vmax) * 2 ^ (-H * w.length) * ((wordMult c w : ℝ) / 2 ^ w.length) ^ t ≤ lawWordProb (perronProb v t) c w.",
+      "lean_theorem": "OuroborosTwoWindow.perron_word_weight_lower",
+      "lean_statement_sha256": "07615c249ae7746a5a182bd76bb14707aba11ee1a4552cbdbf327257f7c29a8e",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_word_weight_lower_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every pair of charts c₁, c₂ : Fin 5, there exists a word w : List Bool with w.length ≤ 3 and wordChart c₁ w = c₂.",
+      "lean_theorem": "OuroborosTwoWindow.decimal_charts_strongly_connected",
+      "lean_statement_sha256": "18ee9ee593205e9ed6c2fc6c73f75eefad7e28825fa153b2e4b9aad32ef7a23f",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.decimal_charts_strongly_connected_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any P : Fin 5 → Bool → ℝ and V : Fin 5 → ℝ satisfying 0 < P c b for all c, b, P c false + P c true = 1 for all c, and P c false * V (evenChart c) + P c true * V (oddChart c) ≤ V c for all c, the potential V is constant: V c₁ = V c₂ for all c₁, c₂ : Fin 5.",
+      "lean_theorem": "OuroborosTwoWindow.diagonal_potential_const_of_bellman",
+      "lean_statement_sha256": "66d8c359b9a471222c5ccbf2c3fb98cab5588076d9d7fbbaa37a267b50e46f54",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.diagonal_potential_const_of_bellman_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any positive vector v : Fin 5 → ℝ and reals t and ρ > 0 satisfying (1 / 2) * 2 ^ (-t) * perronRowSum v t c = ρ * v c for all c : Fin 5, we have 1 - perronProb v t 0 true = perronProb v t 1 true, perronProb v t 1 true = (2 ^ (1 + t) * ρ)⁻¹, perronProb v t 0 true + perronProb v t 1 true = 1, and √(perronProb v t 0 true * (1 - perronProb v t 1 true)) + √((1 - perronProb v t 0 true) * perronProb v t 1 true) = 1.",
+      "lean_theorem": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "lean_statement_sha256": "327d62abc16cfcda2b9768a448bd20b5bb6ded8b2df5502f81116595845ad828",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perron_symmetry_p0_p1_eq_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any reals t and R and any positive vector v : Fin 5 → ℝ satisfying (1 / 2) * 2 ^ (-t) * perronRowSum v t c ≤ R * v c for all c : Fin 5, we have perronRadius t ≤ R.",
+      "lean_theorem": "OuroborosTwoWindow.perronRadius_le_of_vec",
+      "lean_statement_sha256": "8536911aaee137ee0c30e4f8df9ab11d45d060c484e7e25ce0b5081b19f027f5",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perronRadius_le_of_vec_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any reals t and L and any positive vector v : Fin 5 → ℝ satisfying L * v c ≤ (1 / 2) * 2 ^ (-t) * perronRowSum v t c for all c : Fin 5, we have L ≤ perronRadius t.",
+      "lean_theorem": "OuroborosTwoWindow.le_perronRadius_of_vec",
+      "lean_statement_sha256": "7e5aa0eef573b4f70fe7c62800c683545d116d7996c3fa16d5d56853814f319c",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.le_perronRadius_of_vec_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any reals t₁, t₂, and w with 0 ≤ w ≤ 1, perronRadius ((1 - w) * t₁ + w * t₂) ≤ (1 - w) * perronRadius t₁ + w * perronRadius t₂.",
+      "lean_theorem": "OuroborosTwoWindow.perronRadius_convex",
+      "lean_statement_sha256": "ad01edbd35a8c6f23bb514aae8dd8af55443211fb6440caffad251a530c503b3",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.perronRadius_convex_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "At base tilt t = 122 / 1129 with baseVecR, every chart c : Fin 5 satisfies 2 ^ (-(122 / 1129)) * perronRowSum baseVecR (122 / 1129) c / (2 * baseVecR c) ≤ refinedRowRatioNum / refinedRowRatioDen; moreover 517263295017 / 10 ^ 14 < -Real.logb 2 (refinedRowRatioNum / refinedRowRatioDen), 9981 / 10000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 4), and 99993 / 100000 < 1 - Real.logb 2 (1 + (19 / 100) ^ 6).",
+      "lean_theorem": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "lean_statement_sha256": "422f34b71212c657c5eb93e6496ea102cf3aaf2368eba4f87b40340325d5fec7",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C17",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The optimized one-window Perron–Frobenius pressure ceiling satisfies 51726329501765 / 10 ^ 16 < sigma10 and sigma10 < 517263295019 / 10 ^ 14.",
+      "lean_theorem": "OuroborosTwoWindow.sigma10_three_point_bracket",
+      "lean_statement_sha256": "e6a6e6e4fb8d550f9b3aac6d25d37a7bae7b695ea33ec082b2e3174813332ab7",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "With θ = 517263295017 / 10 ^ 14, H_base = 1 - θ, H_min = 1 - 517263295019 / 10 ^ 14, t_base = 122 / 1129, t_lo = 1 / 10, t_hi = 3 / 25, z = 100088819 / 10 ^ 8, δ = 25 / 10 ^ 5, τ_lo = 47 / 100, τ_hi = 495 / 1000, and cut = 45 / 100: (1) H_base + (5 / 10000) * |t - t_base| < 1 + Real.logb 2 (perronRadius t) at both t = t_lo and t = t_hi; (2) the chart-only slice gains satisfy H_base - H_min + t_hi * δ < 3001 / 10 ^ 8, (H_base - H_min + (1 - τ_lo - δ) * cut * Real.logb 2 z - (H_base + t_lo - t_base) * δ) / 2 < 2932 / 10 ^ 8, and (2 * (H_base - H_min) + H_base * τ_hi + (t_hi - t_lo) * δ - (1 - τ_hi - δ) * binEntropy cut) / 2 < 0; and (3) with ε = 1 / 10 ^ 9, mm = 4572 / 10000, and ct = 24167 / 10 ^ 8, we have 519874 / 10 ^ 8 < θ + t_base * ct and for every dl ∈ [-ε, 0, ct], setting rh = 1 / 2 + max 0 dl + 2 * ε, ls = 1 - rh, and dr = t_base * ε * (3 / 2), both θ + (ls * (mm * Real.logb 2 z) - H_base * (rh - 1 / 2) - t_base * ε - dr) / 2 and θ + (H_base * (1 / 2) - ls * binEntropy mm - (rh - 1 / 2 - ε) - ε * rh - dr) / 2 exceed 519874 / 10 ^ 8.",
+      "lean_theorem": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "lean_statement_sha256": "4ff67692b8f72c49a91e5bc506bd66289f1be9892add35fe6e2c5bf57acff082",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every chart c : Fin 5, (baseOddLower12 c : ℝ) / 10 ^ 12 < baseProb c true < ((baseOddLower12 c + 1 : ℕ) : ℝ) / 10 ^ 12, every branch b : Bool satisfies (baseBranchLo12 c b : ℝ) / 10 ^ 12 < baseProb c b < (baseBranchHi12 c b : ℝ) / 10 ^ 12, and |2 * baseProb c true - 1| < 19 / 100.",
+      "lean_theorem": "OuroborosTwoWindow.bellman_base_odds_bounds",
+      "lean_statement_sha256": "199415bd93de31e571f5db34550c20e59a796ce240715de42e86b113cd509b16",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_base_odds_bounds_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C20",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every i, j : Fin 5 and m : Bool, (bellmanPrimalPot (pairIdx i j) : ℝ) > 0 and (if m then 100088819 / 10 ^ 8 else 1) * (√(baseProb i false * baseProb j (xor false m)) * (bellmanPrimalPot (pairIdx (stepChart i false) (stepChart j (xor false m))) : ℝ) + √(baseProb i true * baseProb j (xor true m)) * (bellmanPrimalPot (pairIdx (stepChart i true) (stepChart j (xor true m))) : ℝ)) ≤ (bellmanPrimalPot (pairIdx i j) : ℝ).",
+      "lean_theorem": "OuroborosTwoWindow.bellman_primal_100088819",
+      "lean_statement_sha256": "9c6c2beb2ccc63a0d9121cf3175f6d60ed3bf065f557e32979c9d6f404d0de8d",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_primal_100088819_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C21",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any real z ≥ 100088820 / 10 ^ 8 and any positive potential V : Fin 5 → Fin 5 → ℝ (∀ i j, 0 < V i j), it is impossible that (if m then z else 1) * (√(baseProb i false * baseProb j (xor false m)) * V (stepChart i false) (stepChart j (xor false m)) + √(baseProb i true * baseProb j (xor true m)) * V (stepChart i true) (stepChart j (xor true m))) ≤ V i j holds for all i, j : Fin 5 and m : Bool.",
+      "lean_theorem": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "lean_statement_sha256": "4d692621d76170e0f72a39a0ed305b1397ba9cb6c3c1c1984ea64d5e81155935",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.bellman_dual_infeasible_100088820_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any integers D, M, E, x, y satisfying D * y = M * x + E, we have M * x = D * y + (-E), (D * M) % 4 = (M * D) % 4, and (-E) % 2 = E % 2.",
+      "lean_theorem": "OuroborosTwoWindow.swap_carry_state_invariant",
+      "lean_statement_sha256": "2d7b06dc8f7a4c8977d362acdec1d8f0807820566c7be30fa1b2c7ba24718508",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.swap_carry_state_invariant_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C23",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any integers D, M, E, x, y, x', y', A, B, a, b with D % 2 = 1, M % 2 = 1, A % 2 = 1, B % 2 = 1, D * y = M * x + E, 2 * x' = A * x + a, 2 * y' = B * y + b, and b % 2 = (a + E) % 2, setting D' = D * A, M' = M * B, num = A * B * E + D * A * b - M * B * a, E' = num / 2, s = (M * D) % 4, o = (E * D) % 4, and s' = (s * B * A) % 4 gives D' % 2 = 1, M' % 2 = 1, num % 2 = 0, D' * y' = M' * x' + E', (M' * D') % 4 = s', (B * o + b - s' * a) % 2 = 0, and (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2.",
+      "lean_theorem": "OuroborosTwoWindow.affine_step_carry_transition",
+      "lean_statement_sha256": "717608e3dfdb2c1976ad922c4f88905348df0ebb7eba71728c8257a7164d3517",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.affine_step_carry_transition_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C24",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every chart c : Fin 5, 2 ^ (-(3 / 25)) * (perronRowSum suffixVecR (3 / 25) c / suffixVecR c) < 2 ^ (994888886 / 10 ^ 9).",
+      "lean_theorem": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
+      "lean_statement_sha256": "886cb2f0717c7648ef8c6100ea2a7889084573ac4d20e34e31381b6556a50886",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.suffix_tilt_pressure_cert_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C25",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every i, j : Fin 5 and sIsThree, flip, oHigh : Bool, (if flip then 1002064 / 10 ^ 6 else 1) * (√(suffixProb i false * suffixProb j (xor false flip)) * (carryPotential (pairIdx (stepChart i false) (stepChart j (xor false flip))) (carryNextS i j sIsThree flip false) (carryNextF i j sIsThree flip oHigh false) : ℝ) + √(suffixProb i true * suffixProb j (xor true flip)) * (carryPotential (pairIdx (stepChart i true) (stepChart j (xor true flip))) (carryNextS i j sIsThree flip true) (carryNextF i j sIsThree flip oHigh true) : ℝ)) ≤ (carryPotential (pairIdx i j) sIsThree flip : ℝ).",
+      "lean_theorem": "OuroborosTwoWindow.carry_bellman_real_row",
+      "lean_statement_sha256": "e30f777b837079e9fc90e6e5dc65e3eae3a1136ceb6c5ae64d12a11bcb7f9253",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.carry_bellman_real_row_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every depth L : ℕ, charts i, j : Fin 5, bits s, f : Bool, and shared-carry lift tree tree : CarryTree L, we have carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) and (carryVMax : ℝ) / (carryVMin : ℝ) < 103 / 100.",
+      "lean_theorem": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
+      "lean_statement_sha256": "80fd89e0af9497a23fa46f7e6135e0ce576b10061eb0fb17cc90173fea5bccaa",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.carry_paired_tree_uniform_const_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any P : Fin 5 → Bool → ℝ and reals b, w satisfying 0 ≤ P c a for all c, a, P c false + P c true = 1 for all c, 0 ≤ b, |2 * P c true - 1| ≤ b for all c, and 0 ≤ w ≤ 1, every length L : ℕ and charts c₁, c₂ : Fin 5 satisfy pairedMismatchMGF P w L c₁ c₂ ≤ (1 - (1 - b ^ 2) / 2 + ((1 - b ^ 2) / 2) * w) ^ L.",
+      "lean_theorem": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
+      "lean_statement_sha256": "62961d8ef3052388e6ec25922b3588d96c1958681095b1bb0245f8bd9c51243e",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.independent_mismatch_mgf_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all reals δ ≥ -(1 / 10 ^ 9) and d_r ≥ -(1 / 10 ^ 9), with θ = 517263295017 / 10 ^ 14, H = 1 - θ, t = 122 / 1129, u = 3 / 25, Hu = 994888886 / 10 ^ 9, β = 1 / 2, ε = 1 / 10 ^ 9, η = 5627 / 10 ^ 7, g = 608 / 10 ^ 7, qε = t * ε * (1 + β), logZ = Real.logb 2 (1002064 / 10 ^ 6), a = -Real.logb 2 (973 / 1000), and A = -Real.logb 2 (1 - ((1 - (19 / 100) ^ 2) / 2) * (1 - 973 / 1000)): we have θ + g > 52334 / 10 ^ 7 + 1 / 10 ^ 8, and either (η ≤ δ and g < t * δ), or (δ < η and, setting ρ = 1 - β + max 0 δ + 2 * ε and len = 1 - ρ, there exists b ≥ 0 with g ≤ (len * (H - Hu) - H * (ρ - 1 + β) + (u - t) * δ + (2 * t - u) * d_r + b * logZ - qε) / 2 and either b = 0 or g < (H * (ρ - β) + t * (δ - d_r) - max 0 (ρ + d_r - β) + len * A - a * b - ε * ρ - qε) / 2).",
+      "lean_theorem": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "lean_statement_sha256": "d83e68640489e7c6e1f5caf749c3384950d58c1866f5071995d7bf3782ad5769",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.paired_product_0052334_uniform_saving_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, for any reals τ, ε, η, σ, C with 0 < τ < 1, 0 < ε, 0 < η, 0 < σ, τ + η + ε + σ < 1, and 1 ≤ C, there exists k₀ : ℕ such that for every k ≥ k₀, every {3, 5, 7}-smooth D : ℕ (IsSmooth357 D) with Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η, setting m = Nat.floor ((1 - τ) * k), ω = Real.logb 2 (D : ℝ) / (k : ℝ) - 1, and r₀ = Nat.ceil ((τ + max 0 ω + ε + σ) * k), for every r ≥ r₀, every real R with 0 ≤ R ≤ (k : ℝ) ^ C * 2 ^ (ε * k), and all integers d₁, d₂, t₁, t₂ satisfying |d₁ - t₁ * 2 ^ (k + m) / D| ≤ R, |d₂ - t₂ * 2 ^ (k + m) / D| ≤ R, |t₁| ≤ C * D * 2 ^ (-m), |t₂| ≤ C * D * 2 ^ (-m), and (2 : ℤ) ^ r ∣ (d₁ - d₂), we have d₁ = d₂.",
+      "lean_theorem": "OuroborosTwoWindow.five_place_wrap_separation",
+      "lean_statement_sha256": "8694903c47407731a500497de046404413117aa6e1ecd73d9b9a4ebcecdc5b5b",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.five_place_wrap_separation_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, (1) there exists k₀ : ℕ such that for every k ≥ k₀, ((shellSurvivors k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * k), and (2) there exists C > 0 such that for every natural number X ≥ 1, (N_T X : ℝ) ≤ C * (X : ℝ) ^ (9947666 / 10 ^ 7).",
+      "lean_theorem": "OuroborosTwoWindow.ouroboros_two_window_main",
+      "lean_statement_sha256": "e2e4c45a9eaf3ec5e849f3c4c588c617649dd0ff2aadbb9bf1ec376a9efbeee7",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "All four ineffective Subspace scale benchmarks hold simultaneously: (1) for all reals δ_S > 0, N > 0, and k with δ_S * Real.logb 2 N < (1 / 10 ^ 9) * k and 8 / δ_S ≤ Real.logb 2 N, we have 8 * 10 ^ 9 < k; (2) for k_w = 36000000000, s_w = 22713482485, η₁ = 1 / (2 * 10 ^ 6), and ε = 1 / 10 ^ 9, we have s_w * Real.logb 2 3 < (1 + η₁) * k_w < (s_w + 1) * Real.logb 2 3 and 1495 / 10000 < Real.logb 2 ((199 / 100) ^ 2 * (3 * k_w / 4)) + s_w * Real.logb 2 3 + ε * k_w - (k_w + 18072) < 1496 / 10000; (3) 2 ^ ((1 / 10 ^ 9) * 38000000000) < 12 * 38000000000; and (4) with ε = 1 / 10 ^ 9, η = 5627 / 10 ^ 7, k₅₅ = 55000000000, ds₅₅ = 148 / 10 ^ 12, k₁₅₀ = 150000000000, and ds₁₅₀ = 54 / 10 ^ 12, we have Real.logb 2 (96 * k₅₅) < (ε - (3 / 2 + η) * ds₅₅) * k₅₅, 8 / ds₅₅ < (1 - ε) * k₅₅, Real.logb 2 (96 * k₁₅₀) < (ε - (2 + η) * ds₁₅₀) * k₁₅₀, and 8 / ds₁₅₀ < (1 - ε) * k₁₅₀.",
+      "lean_theorem": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "lean_statement_sha256": "f90381a16267dacf5e6b2bc24403d110a2a8066e9f7f10fbf2764fbcce305ca0",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C32",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural number c with c % 10 = 1 and any natural numbers k and n, 2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n.",
+      "lean_theorem": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
+      "lean_statement_sha256": "3f8bb466a514dce47a16a9ab5232fb9cae420bfb5a1740df98a3e916d02082d2",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_Tc_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C33",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any natural number c with c % 10 = 1 and any natural number k, the map sending x : Fin (5 * 2 ^ k) to (chartOf x.val, decParityWordC c k x.val) : Fin 5 × (Fin k → Bool) is bijective.",
+      "lean_theorem": "OuroborosTwoWindow.Tc_coding_bijective",
+      "lean_statement_sha256": "384df1c00dd6d38af46e84a80d11a0c7e0d64d9fbe64f3cde882cb303107d703",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.Tc_coding_bijective_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C34",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any integers c, D, M, E, x, y, x', y', A, B, a, b with c % 2 = 1, D % 2 = 1, M % 2 = 1, A % 2 = 1, B % 2 = 1, D * y = M * x + c * E, 2 * x' = A * x + c * a, and 2 * y' = B * y + c * b, setting D' = D * A, M' = M * B, num = A * B * E + D * A * b - M * B * a, E' = num / 2, s = (M * D) % 4, o = (E * D) % 4, and s' = (s * B * A) % 4 gives b % 2 = (a + E) % 2, D' % 2 = 1, M' % 2 = 1, num % 2 = 0, D' * y' = M' * x' + c * E', (M' * D') % 4 = s', (B * o + b - s' * a) % 2 = 0, and (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2.",
+      "lean_theorem": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "lean_statement_sha256": "c78e973c78beb35339968bb2e682b073ebbe5376f48a62205d78c67f6e4d7810",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.Tc_affine_step_carry_transition_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C35",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The maps Tc 1, Tc 21, and Tc 31 exhibit the exact finite cycles: Tc 1 fixes 1 and cycles (5, 13, 20, 10); Tc 21 fixes 21 and cycles (1, 11, 16, 8, 4, 2) and (9, 51, 36, 18); and Tc 31 fixes 31 and cycles (1, 16, 8, 4, 2) and (5, 28, 14, 7, 40, 20, 10).",
+      "lean_theorem": "OuroborosTwoWindow.Tc_explicit_cycles",
+      "lean_statement_sha256": "ba8fb53af3b4b7ff924dadd55aadaabee13aef383827763facc5a290374c9f1a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C36",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Assuming the cited external literature hypothesis SchlickeweiFivePlaceSubspace, for every natural number c with c % 10 = 1, (1) there exists k₀ : ℕ such that for every k ≥ k₀, ((shellSurvivorsC c k).card : ℝ) ≤ 2 ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8) * k), and (2) there exists C > 0 such that for every natural number X ≥ 1, (N_Tc c X : ℝ) ≤ C * (X : ℝ) ^ (9947666 / 10 ^ 7).",
+      "lean_theorem": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "lean_statement_sha256": "08fb42062595a248e8a5fb412dde926889f7d26c0da95ca04e0909003be75051",
+      "nonvacuous_witness": "OuroborosTwoWindow.Sanity.ouroboros_Tc_two_window_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
+      "justification": "Rat division (z : Q) / (x : Q) is guarded by the hypothesis x != 0; Real division -delta / 2 has the literal denominator 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.T10",
+      "justification": "Nat n / 2 on the even branch is exact; on the odd branch (n % 10) * n + 1 is even because n % 10 is odd and n is odd, so the halving is exact."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.T10",
+      "justification": "Nat n % 2 (parity) and n % 10 (last digit) with constant positive moduli."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.Tc",
+      "justification": "Nat halving: exact on the even branch; on the odd branch (n % 10) * n + c is even for odd c, which every theorem using Tc guarantees via c % 10 = 1. Floor truncation for even c is never used."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.Tc",
+      "justification": "Nat n % 2 and n % 10 with constant positive moduli."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "justification": "Int num / 2 is exact because num % 2 = 0 is a proved conjunct; (B o + b - s a) / 2 is exact because its evenness is a proved conjunct."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
+      "justification": "Int % 2 and % 4 with positive constant moduli; Euclidean emod gives residues in {0,1} and {0,..,3}, so c % 2 = 1 correctly includes negative odd c."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.Tc_coding_bijective",
+      "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10) selecting the conjugates whose odd step keeps the +1 chart bookkeeping of oddChart."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
+      "justification": "Int num / 2 and (B o + b - s a) / 2 are exact: num % 2 = 0 and (B o + b - s a) % 2 = 0 are proved conjuncts of the same statement."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
+      "justification": "Int % 2 and % 4 (constant positive moduli, Euclidean residues), as the carry automaton requires."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.baseBranchHi12"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.baseBranchLo12",
+      "justification": "Kernel Nat subtraction 10^12 - baseOddLower12 c - 1: max table value 594883698172 < 10^12 - 1, so never truncates."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.baseProb",
+      "justification": "Delegates to perronProb with baseVecR > 0 entries, so the row-sum denominator is positive; t = 122 / 1129 has a literal denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
+      "justification": "Real divisions by the literal 10^12 only."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
+      "justification": "Static-only false positive: |2 * baseProb c true - 1| is Real subtraction; the Nat subtractions live in baseBranchLo12/Hi12 and are guarded."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "justification": "Real divisions by literals 10^8 (z threshold) and inside baseProb (positive row sums)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
+      "justification": "Real.sqrt of baseProb i a * baseProb j b, a product of positive probabilities (positive baseVecR), never negative."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
+      "justification": "Real divisions by literal 10^8 and inside baseProb (positive row sums of baseVecR)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.bellman_primal_100088819"
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.binEntropy",
+      "justification": "Real.logb 2 p and logb 2 (1 - p) are junk outside (0,1); binEntropy is only evaluated at 45/100 and 4572/10000 (in C18), both in (0,1)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.carryNextF"
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.carryNextF",
+      "justification": "Int (s B A) % 4 and (.../2) % 2 with Euclidean emod; residues are nonnegative so the == 1 test reads the true parity bit even for negative quotients."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.carryNextF",
+      "justification": "Static-only false positive: B o + bZ - s aZ is Int subtraction (no truncation)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.carryNextS",
+      "justification": "Nat (s * B * A) % 4 with s, A, B odd; the result is 1 or 3."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.carryTreeSum",
+      "justification": "Static-only: Real 1002064 / 10^6 has a literal nonzero denominator (and suffixProb divides by positive suffixVecR row sums)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.carryTreeSum",
+      "justification": "Static-only: Real.sqrt of suffixProb products, which are positive (suffixVecR > 0)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
+      "justification": "Real 1002064 / 10^6 literal denominator; suffixProb denominators are positive row sums of suffixVecR."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
+      "justification": "Real.sqrt of products of positive suffixProb values."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
+      "justification": "Real division by (carryVMin : R) = 982341012346 > 0 and the literal 100."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.chartOf",
+      "justification": "Nat n % 5 with constant modulus; the Fin bound proof is Nat.mod_lt."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "justification": "Real divisions by positive literals only (10^14, 1129, 10, 25, 10^8, 10^5, 100, 1000, 10000, 10^9, 2)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
+      "justification": "Real.logb 2 of perronRadius t at t = 1/10, 3/25 (> 0 by le_perronRadius_of_vec with v = 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
+      "justification": "Real division by decMult k n and decMult (r+1) n, both products of odd branch multipliers, hence >= 1."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.decStepParity",
+      "justification": "Nat n % 2 == 1 parity test with the constant modulus 2; no junk case."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.evenChart",
+      "justification": "Nat (3c) % 5, the multiplication by 2^-1 = 3 mod 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
+      "justification": "Real divisions: logb 2 D / k is junk 0 only at k = 0, which the existential k0 avoids (the statement is not claimed at k = 0); t * 2^(k+m) / D has D >= 1 from IsSmooth357 D."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
+      "justification": "Real.logb 2 D with D >= 1 from IsSmooth357 D (logb 2 1 = 0 is the true value, not junk); rpow k^C with C >= 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
+      "justification": "Static-only false positive: logb 2 D / k - 1, d - t 2^(k+m) / D, d1 - d2 and 1 - tau are Real/Int subtractions."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
+      "justification": "Real (1 - b^2) / 2 has the literal denominator 2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
+      "justification": "Static-only false positive: 1 - b^2, 1 - mu and 2 P - 1 are Real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
+      "justification": "Real division by decMult j n >= 1 (product of odd multipliers)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
+      "justification": "Static-only false positive: 1 - eps is Real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.le_perronRadius_of_vec",
+      "justification": "Only the literal 1 / 2 in the lower Collatz-Wielandt hypothesis L v c <= (1/2) 2^(-t) rowSum; no variable denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
+      "justification": "Inv.inv of 2^eps - 1, which is > 0 because eps > 0 is a hypothesis; never the Real inv-of-zero junk."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
+      "justification": "Static-only false positive: 2^eps - 1 and 1 - eps are Real."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.oddChart",
+      "justification": "Nat 3(a_c c + 1) % 5 with constant modulus."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.oddDigit",
+      "justification": "Nat c % 2 selects c or c + 5; constant modulus."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "justification": "Real divisions by 1129, 2 * baseVecR c > 0, refinedRowRatioDen > 0, 10^14, 10000, 100, 100000."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "justification": "Real.logb 2 of refinedRowRatioNum / refinedRowRatioDen in (0,1) and of 1 + 0.19^4, 1 + 0.19^6 > 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
+      "justification": "Static-only false positive: -(122/1129), 1 - logb are Real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "justification": "Real exponents 52334 / 10^7, 1 / 10^8, 9947666 / 10^7: literal denominators; kernel shows HDiv only at Real (no Nat zero-truncation)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "justification": "Nat guard c % 10 = 1 (constant modulus; forces c >= 1 and c odd)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
+      "justification": "Static-only false positive: 1 - 52334 / 10^7 - 1 / 10^8 is elaborated in Real (kernel shows Real division only)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
+      "justification": "Real exponents 52334 / 10^7, 1 / 10^8, 9947666 / 10^7 with literal denominators; kernel confirms HDiv at Real only."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
+      "justification": "Static-only false positive: the exponent 1 - 52334 / 10^7 - 1 / 10^8 is Real (type ascription), not Nat."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.padicAbs",
+      "justification": "Inv.inv of (p : R)^v_p(|x|) on the x != 0 branch; p^v >= 1 for p in {2, 3, 5, 7}, the only primes used by fivePlaceProduct."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "justification": "Real divisions by positive literals (10^14, 1129, 25, 10^9, 10^7, 10^6, 1000, 100, 2)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
+      "justification": "Real.logb 2 of 1002064/10^6 > 1, of 973/1000 in (0,1), and of 1 - mu (1 - 973/1000) with mu = (1 - 0.19^2)/2, which is about 0.9865 > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.perronProb",
+      "justification": "Division by perronRowSum v t c, which is > 0 whenever v > 0 (sum of a positive entry and a positive rpow times a positive entry); every theorem using it assumes or instantiates v > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.perronRadius",
+      "justification": "Only the literal 1 / 2 inside the Collatz-Wielandt set defining the sInf; no variable denominator."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.perronRadius",
+      "justification": "InfSet.sInf of the Collatz-Wielandt set: nonempty (v = 1 with large R) and bounded below by 0 (every member R satisfies R v c >= positive row term); strictly positive by le_perronRadius_of_vec."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.perronRadius_le_of_vec",
+      "justification": "Only the literal 1 / 2 in the upper Collatz-Wielandt hypothesis (1/2) 2^(-t) rowSum <= R v c; no variable denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "justification": "perronProb row sums are > 0 from hv : v > 0; Inv.inv of 2^(1+t) * rho is of a positive number since rho > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "justification": "Real.sqrt of P0 (1 - P1) and (1 - P0) P1; under the eigen-hypothesis 1 - P1 = P0 and 1 - P0 = P1, so the radicands are squares of numbers in (0,1)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
+      "justification": "Static-only false positive: 1 - perronProb ... is Real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.perron_word_weight_lower",
+      "justification": "Real divisions by v c > 0, vmax >= vmin > 0, and 2^|w| > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.shellSurvivorsC",
+      "justification": "Nat k / 2 is the intended floor (two-window length k + floor(k/2)); Real 1 / 10^9 is a literal (typed Real, so not the Nat value 0)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "OuroborosTwoWindow.shellSurvivorsC",
+      "justification": "Static-only false positive: 1 - 1 / 10^9 is Real (the Nat expressions are k + k / 2 and 2^(k+1), no subtraction)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.sigma10",
+      "justification": "InfSet.sInf over {perronRadius t : t > 0}: nonempty (t = 1), bounded below by 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.sigma10_three_point_bracket",
+      "justification": "Real divisions by the positive literals 10^16 and 10^14 in the bracket endpoints only."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "justification": "Real 8 / delta_S with delta_S > 0 a hypothesis; all other denominators are positive literals (10^9, 2 * 10^6, 10000, 100, 4, 10^7, 10^12, 148 / 10^12 > 0, 54 / 10^12 > 0)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
+      "justification": "Real.logb 2 of N > 0 (hypothesis), of 3, of (1.99)^2 (3 k_w / 4) > 0, and of 96 k55, 96 k150 > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.suffixProb",
+      "justification": "Delegates to perronProb with positive suffixVecR, so row sums are positive; 3 / 25 literal."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
+      "justification": "Division by suffixVecR c > 0 and literals 25, 10^9."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.swap_carry_state_invariant",
+      "justification": "Int (D M) % 4 and E % 2 with Euclidean emod; (-E) % 2 = E % 2 is true precisely because emod is nonnegative."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
+      "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10); it makes c odd so every odd Tc step is an exact halving."
+    }
+  ]
 }
