@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "OuroborosTwoWindow/Verify.lean",
   "declarations_verified": 100,
   "axioms_stdout_sha256": "099c84e3d902dc68e9ca333f2c83bb66b064abae203967174514b8d662c9154a",
@@ -4028,7 +4027,6 @@
         "statement": "OuroborosTwoWindow.suffixVec 0 = 100000000000000"
       }
     ],
-    "bridges": [],
     "cited_hypotheses": [
       "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace"
     ],
