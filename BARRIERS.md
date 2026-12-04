@@ -7,7 +7,7 @@ All **17 of 17** numbered theorems, propositions, and lemmas of Paper 2 (*Two-Wi
 - **33 of 36 compared theorems** (`10` of `12` main theorems and `23` of `24` supporting theorems, covering 14 of 17 paper claims plus the unconditional halves of Proposition 10) are proved **completely unconditionally** in Lean 4 + Mathlib.
 - **3 of 36 compared theorems** (`five_place_wrap_separation`, `ouroboros_two_window_main`, `ouroboros_Tc_two_window_bound` — corresponding to Lemma 14, Theorem 1, and the asymptotic half of Proposition 10(b)) are proved in Lean 4 **parameterized explicitly** by the single external literature hypothesis `SchlickeweiFivePlaceSubspace` (never axiomatized).
 - **Non-vacuity & definition calibration (`Sanity.lean`):** `29` non-vacuity witnesses cover all `29` binder-bearing compared theorems after stripping the cited `SchlickeweiFivePlaceSubspace` hypothesis (`7` compared theorems are zero-binder after stripping), plus `53` affirmative and `53` negative tests covering all `52` testable public definitions/inductives and Lean's equation-compiler auxiliary `CarryTree.brecOn.go`.
-- **Supersession of pre-upgrade baseline:** This formalization completely supersedes the earlier 68-declaration (`2,785`-line, `6/10` main results in Lean) baseline recorded in `paper/draft2/trust-boundary.json`.
+- **Supersession of pre-upgrade baseline:** This formalization completely supersedes the earlier 68-declaration (`2,785`-line, `6/10` main results in Lean) baseline from Draft 2 (`https://mathdiscoveries.org/results/ouroboros-two-window`).
 
 ## Sole Irreducible External Literature Barrier
 
@@ -18,6 +18,6 @@ All **17 of 17** numbered theorems, propositions, and lemmas of Paper 2 (*Two-Wi
 
 ## Non-Theorem Diagnostics and Architectural Remarks Outside Lean
 
-1. **Finite-shell computational table (`k = 6..14` in `paper/draft2/recompute.py`):** Descriptive numerical diagnostics of finite-shell collision statistics included for exposition in Section 6; not a theorem claim.
+1. **Finite-shell computational table (`k = 6..14` in the companion Draft 2 script at `https://mathdiscoveries.org/results/ouroboros-two-window`):** Descriptive numerical diagnostics of finite-shell collision statistics included for exposition in Section 6; not a theorem claim.
 2. **Stage-1 witness margin rounding note (Proposition 10(a)):** Exact arithmetic gives `log_2((1.99)^2 · (3 k / 4)) + s log_2 3 + ε k - (k + 18072) = 0.149558... ∈ (0.1495, 0.1496)` at `k = 3.6 × 10^{10}`, `s = 22,713,482,485`. Paper 2 version 2 rounded `0.149558...` to four decimal places as `0.1496`; `subspace_scale_benchmarks` certifies the exact rigorous interval `(1495 / 10000, 1496 / 10000)`.
 3. **Proposition 10(c) architectural separation remark:** States that uniform two-parameter first-landing transport `E(X, Y) ≤ K X Y^(-0.0052334)` is explicitly separated into a separate manuscript rather than proved in Paper 2; this is a scope boundary statement rather than a theorem proved in Paper 2.

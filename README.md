@@ -19,7 +19,7 @@ All **17 of 17** numbered theorems, propositions, and lemmas of the companion pa
 - `Challenge.lean` / `Solution.lean` / `comparator.json` — standalone Mathlib-only Palomar Challenge specification and re-exporting Solution module (`36/36` compared theorems).
 - `OuroborosTwoWindow/Sanity.lean` — `135` Sanity declarations: `29` non-vacuity witnesses for all `29` binder-bearing compared theorems after stripping the cited `SchlickeweiFivePlaceSubspace` hypothesis (`7` compared theorems are zero-binder after stripping), plus `53` affirmative and `53` negative tests covering all `52` testable public definitions/inductives and `CarryTree.brecOn.go`.
 - `OuroborosTwoWindow/Verify.lean` — `#print axioms` audit across all `100` public theorems in all five proof modules.
-- `sources/claims.md` — canonical claim ledger (`C1`–`C36`) aligned 1-to-1 with `Challenge.lean`.
+- `https://mathdiscoveries.org/results/ouroboros-two-window` — companion write-up and canonical claim ledger (`C1`–`C36`) aligned 1-to-1 with `Challenge.lean`.
 
 ## Building & Checking
 
