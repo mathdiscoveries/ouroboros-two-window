@@ -22,9 +22,9 @@
       "path": "OuroborosTwoWindow/receipt.json",
       "source_sha256": "6838406dbda2463d69c1117c21ef5ffb4deba2ce7cab758f5f366fd7c8cefdcb",
       "source_lines": 5163,
-      "reader_sha256": "302faec86cd6390510bb0d68cd6ac706a54ee8bb10aa002ca0139bb41f666eda",
-      "reader_lines": 5152,
-      "summary": "11 internal workflow fields removed"
+      "reader_sha256": "b4cba95f24394dc3d96c014866c34741f9a2cdcadb332cfaaac37301671a4e15",
+      "reader_lines": 5150,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "README.md",
