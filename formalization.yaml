@@ -144,13 +144,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: >-
-    Prepared for full cloud kernel build, Palomar Comparator verification,
-    non-vacuity and definition sanity checking, and disjoint cross-family blind
-    fidelity audit. Zero sorry outside Challenge.lean, zero admit, zero
-    native_decide, standard Lean 4 axioms only. No human mathematician has yet
-    refereed the proof.
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via OuroborosTwoWindow/Verify.lean, OuroborosTwoWindow/Sanity.lean, and Palomar Comparator verification. Zero sorry outside Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms only. A separate automated statement-fidelity review recorded in OuroborosTwoWindow/fidelity.json independently inspected the 36 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OuroborosTwoWindow"

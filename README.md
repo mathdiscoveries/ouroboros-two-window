@@ -28,6 +28,13 @@ lake build
 lake env lean OuroborosTwoWindow/Verify.lean
 ```
 
+## Prior Work and Antecedents
+
+- **Hans Peter Schlickewei**, *"The quantitative Subspace Theorem for number fields"* (`https://www.numdam.org/item/CM_1992__82_3_245_0/`) — Read primary open-access Numdam PDF pp. 245-247 directly. Provides eqs. (1.3)-(1.5) and height normalizations (1.6)-(1.8) instantiated at five places {infinity, 2, 3, 5, 7} via SchlickeweiFivePlaceSubspace (never axiomatized in Lean).
+- **Jan-Hendrik Evertse and Roberto G. Ferretti**, *"A further improvement of the Quantitative Subspace Theorem"* (`https://doi.org/10.4007/annals.2013.177.2.4`) — Read primary open-access Annals PDF pp. 522-525 (Theorem 3.1, eqs. (3.9)-(3.10)). Quantitative Subspace Theorem context for porting explicit line-count bounds to five places.
+- **Jeffrey C. Lagarias**, *"The 3x + 1 problem and its generalizations"* (`https://doi.org/10.1080/00029890.1985.11971528`) — Read primary scanned journal pages pp. 9, 11-12 (Theorems D and F). Classical one-window baseline contrasted with decimal sigma_10.
+- **H. Nashida**, *"A strict improvement of the Terras-type bound for integers with long Collatz stopping times"* (`https://doi.org/10.5281/zenodo.23019994`) — Read primary open-access Zenodo PDF pp. 1-4, Prop. 15.5, Rem. 16.3, Secs. 17-18. Contrast between effective 2-adic linear-form bounds and ineffective Subspace bounds, and 3n + d transfer parallel to T_c.
+
 ## License
 
 Apache-2.0 (see `LICENSE`).
