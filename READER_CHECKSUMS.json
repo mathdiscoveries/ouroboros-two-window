@@ -8,23 +8,23 @@
       "source_lines": 1267,
       "reader_sha256": "e620900212a72e0b58e29648f2f10939d7d13d274215edfb1fd8c51718069525",
       "reader_lines": 1267,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "OuroborosTwoWindow/fidelity.json",
       "source_sha256": "92d0a535cd5b4891a901fe05d7e9e9412b7a68e18dcb42acade4086abbdf54ae",
       "source_lines": 858,
-      "reader_sha256": "d98ea563aff2d36902b97f29025d2abb5f9946c412d207169ad2720ee6749d4a",
-      "reader_lines": 805,
-      "summary": "13 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "4c2b7c97b1c974a4822bcdd17e12e44d92627512a35743cd76c0f5d961ad2c28",
+      "reader_lines": 799,
+      "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
       "source_sha256": "6838406dbda2463d69c1117c21ef5ffb4deba2ce7cab758f5f366fd7c8cefdcb",
       "source_lines": 5163,
-      "reader_sha256": "b4cba95f24394dc3d96c014866c34741f9a2cdcadb332cfaaac37301671a4e15",
-      "reader_lines": 5150,
-      "summary": "13 internal workflow fields removed"
+      "reader_sha256": "0abfe0de9306a1bf10c006aa53686438031cf86d880810fc1f36f55ed657273d",
+      "reader_lines": 5149,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
@@ -40,7 +40,7 @@
       "source_lines": 96,
       "reader_sha256": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
+      "summary": "standalone reader metadata export"
     }
   ]
 }
