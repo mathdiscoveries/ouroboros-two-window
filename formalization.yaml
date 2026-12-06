@@ -143,7 +143,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via OuroborosTwoWindow/Verify.lean, OuroborosTwoWindow/Sanity.lean, and Palomar Comparator verification. Zero sorry outside Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms only. An automated statement-fidelity assessment recorded in OuroborosTwoWindow/fidelity.json documents the 36 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+  notes: "Checked via OuroborosTwoWindow/Verify.lean, OuroborosTwoWindow/Sanity.lean, and Palomar Comparator verification. Zero sorry outside Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms only. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned OuroborosTwoWindow/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OuroborosTwoWindow"
