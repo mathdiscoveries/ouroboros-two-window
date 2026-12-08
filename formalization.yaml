@@ -273,9 +273,13 @@ alignment:
         N_T(X) <= C * X^0.9947666 for all X >= 1.
     - name: "subspace_scale_benchmarks"
       informal: >-
-        Proposition 10(a): ball-silence floor k > 8e9, Stage-1 witness margin
-        in (0.1495, 0.1496) at k = 3.6e10, delta = 0 persistence at k = 3.8e10,
-        and sufficient applicability thresholds k = 5.5e10 and k = 1.5e11.
+        Proposition 10(a): numerical arithmetic scale benchmarks — ball-silence
+        floor k > 8e9, Stage-1 witness margin in (0.1495, 0.1496) at k = 3.6e10,
+        delta = 0 persistence at k = 3.8e10, and arithmetic inequalities at
+        k = 5.5e10 and k = 1.5e11 (certifying the stated numerical inequalities,
+        not an explicit onset threshold of the asymptotic wrap-separation
+        theorem whose height cutoff H_0 in SchlickeweiFivePlaceSubspace is
+        existential).
     - name: "two_pow_mul_iterate_Tc"
       informal: >-
         Proposition 10(b) affine: exact k-step affine formula

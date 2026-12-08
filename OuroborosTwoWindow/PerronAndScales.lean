@@ -1735,8 +1735,10 @@ theorem chart_only_slice_ceiling :
 1. Ball-silence floor `k > 8 × 10^9` bits whenever `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
 2. Stage-1 counting witness at `k = 36,000,000,000`, `s = 22,713,482,485` (margin `∈ (0.1495, 0.1496)`);
 3. `δ = 0` upper-bound persistence `2^{10^{-9} k} < 12 k` at `k = 3.8 × 10^{10}`;
-4. Sufficient Schlickewei applicability at `k = 5.5 × 10^{10}` (`δ_S = 1.48 × 10^{-10}`, exact norm)
-   and `k = 1.5 × 10^{11}` (`δ_S = 5.4 × 10^{-11}`, generic norm). -/
+4. Numerical arithmetic inequalities at `k = 5.5 × 10^{10}` (`δ_S = 1.48 × 10^{-10}`, exact norm)
+   and `k = 1.5 × 10^{11}` (`δ_S = 5.4 × 10^{-11}`, generic norm); these certify the stated
+   arithmetic conditions rather than an explicit onset threshold of the asymptotic wrap-separation
+   theorem (whose height cutoff `H₀` in `SchlickeweiFivePlaceSubspace` remains existential). -/
 theorem subspace_scale_benchmarks :
     -- (i) Ball-silence floor ~8 × 10^9 bits
     (∀ δ_S N k : ℝ, 0 < δ_S → 0 < N →

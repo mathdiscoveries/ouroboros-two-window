@@ -1105,14 +1105,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OuroborosTwoWindow/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "17d969b61a080ce6f4b583e8ef1a36b62da25c3dfd781ce7169aeb001857d3ac",
+  "sources_sha256": "70ec9bb0e999aaf61698a5bae76548fbd8e47bbbca8c4863718a2cc9be068823",
   "per_file_sha256": {
     "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
     "OuroborosTwoWindow/CarryAutomaton.lean": "f9ef27e8cddaf01a732ea757525e863597f8f9f573c5e56953f09ae8474db826",
     "OuroborosTwoWindow/Certificates.lean": "92dd44f87aa8ea84120549e95f07582c00e638d489e48248612e087d5b304632",
     "OuroborosTwoWindow/ChartCoding.lean": "f7c9ab7883aae35f5f6672764523800fe6208b0fb21051a1276b7e54822aedac",
-    "OuroborosTwoWindow/Defs.lean": "4dabe49a5797ed5b0536c673b0c26f24596f768fc640ff4c443fda5751eecd89",
-    "OuroborosTwoWindow/PerronAndScales.lean": "2739b21c6a034ceced73610ace9c11b56d5cadd6eaf663a6b8f15e71a6af3384",
+    "OuroborosTwoWindow/Defs.lean": "8a1dad58ac0e8442ed65d0655ed915eb3946475746001d9cf0efa8a1f618f2a4",
+    "OuroborosTwoWindow/PerronAndScales.lean": "829512305da067810a66268f133b202a8f626b85a38235901481600e9e7649a7",
     "OuroborosTwoWindow/Sanity.lean": "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0",
     "OuroborosTwoWindow/TwoWindowMain.lean": "fd88b30080da2bdb87626cd5b91118c0f245722c95a5fd5603ccca550a25924f",
     "OuroborosTwoWindow/Verify.lean": "e573867170a96e10a0e384075d5c69e17338601d9de26c1e348992ae581031c9"
@@ -1123,8 +1123,8 @@
     "OuroborosTwoWindow/CarryAutomaton.lean": "f9ef27e8cddaf01a732ea757525e863597f8f9f573c5e56953f09ae8474db826",
     "OuroborosTwoWindow/Certificates.lean": "92dd44f87aa8ea84120549e95f07582c00e638d489e48248612e087d5b304632",
     "OuroborosTwoWindow/ChartCoding.lean": "f7c9ab7883aae35f5f6672764523800fe6208b0fb21051a1276b7e54822aedac",
-    "OuroborosTwoWindow/Defs.lean": "4dabe49a5797ed5b0536c673b0c26f24596f768fc640ff4c443fda5751eecd89",
-    "OuroborosTwoWindow/PerronAndScales.lean": "2739b21c6a034ceced73610ace9c11b56d5cadd6eaf663a6b8f15e71a6af3384",
+    "OuroborosTwoWindow/Defs.lean": "8a1dad58ac0e8442ed65d0655ed915eb3946475746001d9cf0efa8a1f618f2a4",
+    "OuroborosTwoWindow/PerronAndScales.lean": "829512305da067810a66268f133b202a8f626b85a38235901481600e9e7649a7",
     "OuroborosTwoWindow/TwoWindowMain.lean": "fd88b30080da2bdb87626cd5b91118c0f245722c95a5fd5603ccca550a25924f",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"

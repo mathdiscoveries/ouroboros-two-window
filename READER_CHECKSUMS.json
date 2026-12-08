@@ -22,15 +22,15 @@
       "path": "OuroborosTwoWindow/fidelity.json",
       "source_sha256": "92d0a535cd5b4891a901fe05d7e9e9412b7a68e18dcb42acade4086abbdf54ae",
       "source_lines": 858,
-      "reader_sha256": "4c2b7c97b1c974a4822bcdd17e12e44d92627512a35743cd76c0f5d961ad2c28",
-      "reader_lines": 799,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "reader_sha256": "de2dc031450f7e83c0314c4e0104f7e7faacb626f446f8a7da820af4ea04a99c",
+      "reader_lines": 800,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "f5c0f5f09a54b3dd0d30c16a02a6b9eba6b277e62bdb1c4ad790e3e7a860da59",
-      "source_lines": 5166,
-      "reader_sha256": "7543898a0711840d4b4c26521472bfb19fd0e391580ae78a221b14536e2cf773",
+      "source_sha256": "daac3e51ba73f618cddb7f0a50a41cb598b9eb3e7da08e9058020f32daea08e3",
+      "source_lines": 5173,
+      "reader_sha256": "50af895b4792091ca92bd11825af007fd464ecf10a77d36ee04da729d1893865",
       "reader_lines": 5150,
       "summary": "standalone reader metadata export"
     },
