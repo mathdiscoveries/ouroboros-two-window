@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "CITATION.cff",
+      "source_sha256": "668ace283371283250e04c9e54e5b8f106fd05c324b9902a483dc1507e26c8f6",
+      "source_lines": 10,
+      "reader_sha256": "8d47d6f3f9b3b5da2cd952e28d8ae3f89b70f1c5e1d36600abb6b064c2712b46",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "OuroborosTwoWindow/fidelity-packet.json",
       "source_sha256": "4029f1f011cb933fba476ddcf9049267d46e0f9e1d8b904bd4c8f65dfff4258b",
       "source_lines": 1267,
@@ -20,10 +28,10 @@
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "6838406dbda2463d69c1117c21ef5ffb4deba2ce7cab758f5f366fd7c8cefdcb",
-      "source_lines": 5163,
-      "reader_sha256": "0abfe0de9306a1bf10c006aa53686438031cf86d880810fc1f36f55ed657273d",
-      "reader_lines": 5149,
+      "source_sha256": "f5c0f5f09a54b3dd0d30c16a02a6b9eba6b277e62bdb1c4ad790e3e7a860da59",
+      "source_lines": 5166,
+      "reader_sha256": "7543898a0711840d4b4c26521472bfb19fd0e391580ae78a221b14536e2cf773",
+      "reader_lines": 5150,
       "summary": "standalone reader metadata export"
     },
     {
