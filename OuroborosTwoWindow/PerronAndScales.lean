@@ -40,8 +40,9 @@ standard axioms only):
      (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
 5. **Proposition 10(a) & 10(b) unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
    - Ball-silence floor `k > 8 × 10^9`, counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
-     `δ = 0` persistence at `k = 3.8 × 10^{10}`, and sufficient Schlickewei thresholds at
-     `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}`.
+     `δ = 0` persistence at `k = 3.8 × 10^{10}`, and numerical arithmetic inequalities at
+     `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}` (not an explicit onset threshold of the
+     asymptotic wrap-separation theorem, whose `H₀` in `SchlickeweiFivePlaceSubspace` is existential).
    - Conjugate maps `Tc c` (`c ≡ 1 (mod 10)`): identical 5-chart transitions, `k`-step affine formula
      `2^k T_c^k(n) = D_k n + c B_k`, exact modulo-`5 · 2^k` coding bijection, never-dropping floor,
      exact carry-step invariance, and verified cycles of `T_1`, `T_21`, and `T_31`.
@@ -1758,7 +1759,7 @@ theorem subspace_scale_benchmarks :
          ε * k_w - (k_w + 18072) < (1496 : ℝ) / 10000) ∧
     -- (ii') δ = 0 persistence check 2^{ε k} < 12 k at k = 3.8 × 10^{10}
     ((2 : ℝ) ^ ((1 / 10 ^ 9 : ℝ) * 38000000000) < 12 * 38000000000) ∧
-    -- (iii) Sufficient applicability thresholds k = 5.5 × 10^{10} & k = 1.5 × 10^{11}
+    -- (iii) Numerical arithmetic inequalities at k = 5.5 × 10^{10} & k = 1.5 × 10^{11}
     (let ε : ℝ := 1 / 10 ^ 9
      let η : ℝ := 5627 / 10 ^ 7
      let k₅₅ : ℝ := 55000000000

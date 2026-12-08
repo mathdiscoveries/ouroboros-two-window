@@ -6,7 +6,8 @@ project:
   description: >-
     Lean 4 and Mathlib formalization of the two-window stopping-time bound for
     the decimal Ouroboros shortcut map T(n) = n/2 (n even), ((n mod 10)n + 1)/2
-    (n odd), and its odd-offset conjugates T_c (c = 1 mod 10). Unconditionally
+    (n odd), and its odd-offset generalizations T_c (c = 1 mod 10, agreeing with
+    c * T_1(n/c) on cN rather than being globally conjugate on N). Unconditionally
     proves the 5-chart coding bijection, affine and intercept formulas,
     Perron-Frobenius symmetry, three-point convexity bracket
     0.0051726329501765 < sigma_10 < 0.00517263295019, chart-only Bellman
