@@ -21,17 +21,17 @@ Completes the full pure-kernel Lean 4 formalization of Paper 2 (*Two-Window Pass
 literature hypothesis `SchlickeweiFivePlaceSubspace` (Schlickewei 1992, Compositio Math. 82,
 pp. 245–247, eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized):
 
-1. **Five-place `{∞, 2, 3, 5, 7}` linear-form product & Lemma 14 (`five_place_wrap_separation`):**
+1. **Five-place `{∞, 2, 3, 5, 7}` linear-form product & Lemma 16 (`five_place_wrap_separation`):**
    - `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`,
      primitive reduction (`primitive_fivePlaceProduct_le`), and uniform modulo-`2^r` shift
      injectivity across all `{3, 5, 7}`-smooth multipliers `D` with `k⁻¹ log_2 D - 1 ≤ η`.
-2. **Exact 60-state carry-tree pairing for every conjugate map `T_c` (`c ≡ 1 (mod 10)`):**
+2. **Exact 60-state carry-tree pairing for every odd-offset map `T_c` (`c ≡ 1 (mod 10)`):**
    - Generalized `2`-adic affine carry transition tracking `o = (c · E · D) mod 4` (valid for all
      odd `c`, including `c ≡ 3 (mod 4)` such as `T_31`).
    - Exact identity equating the depth-`L` mismatch-weighted geometric-mean sum over all `2^L`
      shifted suffix lifts to `carryTreeSum` for an explicit `CarryTree L`, bounded uniformly by
      `carryVMax / carryVMin < 103 / 100`.
-3. **Theorem 1 (`ouroboros_two_window_main`) & Proposition 10(b) (`ouroboros_Tc_two_window_bound`):**
+3. **Theorem 1 (`ouroboros_two_window_main`) & Proposition 12 (`ouroboros_Tc_two_window_bound`):**
    - High-product slice bound (`δ ≥ η`), second-window residue menu bound, Cauchy–Schwarz collision
      split, far-pair carry-tree bound, close-pair paired-product MGF + soft-lift + intercept bound,
      `O(k^6)` slice summation via `paired_product_0052334_uniform_saving`, and dyadic shell
@@ -538,7 +538,7 @@ private lemma card_image_decMultC_le (c k : ℕ) (S : Finset ℕ) :
     _ ≤ T.card := Finset.card_le_card hsub
     _ = (2 * k + 1) * (k + 1) * (k + 1) := hTcard
 
-/-! ## 3. Lemma 14: Five-Place Wrap Separation at `S = {∞, 2, 3, 5, 7}` -/
+/-! ## 3. Lemma 16: Five-Place Wrap Separation at `S = {∞, 2, 3, 5, 7}` -/
 
 private lemma nat_coprime_div_gcd {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     Nat.Coprime (a / Nat.gcd a b) (b / Nat.gcd a b) := by
@@ -769,7 +769,7 @@ private lemma five_place_wrap_contradiction
   have hlt_mg : |(slopes i : ℝ) - 1| < minGap := lt_of_lt_of_le hratio_small (min_le_right _ _)
   linarith
 
-/-- **Lemma 14 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
+/-- **Lemma 16 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
 for any `0 < τ < 1`, `ε, η, σ > 0` with `τ + η + ε + σ < 1`, and `C ≥ 1`, there exists `k₀`
 such that for all `k ≥ k₀`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, and every
 `r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, reduction modulo `2^r` is injective on the
@@ -1926,7 +1926,7 @@ private lemma Tc_carry_tree_pairing {c : ℕ} (hc : c % 10 = 1) :
                   (carryNextS i j sIsThree flip true) (carryNextF i j sIsThree flip oHigh true) tR) from rfl]
         ring
 
-/-! ## 5. Slice Bounds & Master Assembly (`Theorem 1` & `Proposition 10(b)`) -/
+/-! ## 5. Slice Bounds & Master Assembly (`Theorem 1` & `Proposition 12`) -/
 
 private lemma baseVec_bounds (ch : Fin 5) :
     (840367291052076529 : ℝ) ≤ baseVecR ch ∧ baseVecR ch ≤ (1000000000000000000 : ℝ) := by
@@ -3431,7 +3431,7 @@ private lemma shell_dyadic_sum_bound {c k₀ : ℕ} (hc : c % 10 = 1)
     _ = C_X * (X : ℝ) ^ a_exp := by
         dsimp [C_X]; rw [add_mul, mul_comm den⁻¹]
 
-/-- **Proposition 10(b) Asymptotic & Unified Master Theorem (`prop:scales` part b):**
+/-- **Proposition 12 Asymptotic & Unified Master Theorem (`prop:tc-transfer`):**
 Conditional solely on `SchlickeweiFivePlaceSubspace`, for EVERY positive integer `c ≡ 1 (mod 10)`:
 1. For all sufficiently large `k`, `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
 2. There exists `C > 0` such that `N_{T_c}(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "OuroborosTwoWindow",
   "spec_module": "Challenge",
-  "sources_sha256": "d388052045127bd6349ff44c4fbf8a642220b4b614e06afebb8f44a9b4ac16d7",
-  "scope": "36 compared pure-kernel theorems in OuroborosTwoWindow (C1-C36): 12 main theorems covering all 10 numbered main results of Paper 2 version 2 (Theorems 1, 2, 5-9; Propositions 3, 4(a)/(b), 10(a)/(b)) and 24 supporting theorems covering Lemmas 11-17 and foundational results; 33 unconditional and 3 (C29, C30, C36) explicitly parameterized by the cited hypothesis SchlickeweiFivePlaceSubspace (a Prop definition, never an axiom). Reported build surface: 100 #print axioms theorem queries in Verify.lean across 11 .lean files; 53 Challenge specification definitions/inductives shared by Defs.lean and Challenge.lean (excluding additional auxiliary definitions in the proof library); 135 Sanity.lean declarations (29 non-vacuity witnesses after cited-hypothesis stripping, 7 zero-binder theorems, 53 affirmative and 53 negative tests for the Challenge definition surface). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "sources_sha256": "1db5a9776ce4d3b8ce41ffb6dd9d9daf61cd570de5f8a4e30900485fef0e3cad",
+  "scope": "36 compared pure-kernel theorems in OuroborosTwoWindow (C1-C36): 12 main theorems covering all 12 numbered main results of Draft 3 (Theorems 1, 2, 6–10 and Propositions 3–5, 11, 12) and 24 supporting theorems covering Lemmas 13–19 and foundational results; 33 unconditional and 3 (C29, C30, C36) explicitly parameterized by the cited hypothesis SchlickeweiFivePlaceSubspace (a Prop definition, never an axiom). Reported build surface: 100 #print axioms theorem queries in Verify.lean across 11 .lean files; 53 Challenge specification definitions/inductives shared by Defs.lean and Challenge.lean (excluding additional auxiliary definitions in the proof library); 135 Sanity.lean declarations (29 non-vacuity witnesses after cited-hypothesis stripping, 7 zero-binder theorems, 53 affirmative and 53 negative tests for the Challenge definition surface). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "external_hypotheses": [
     {
       "name": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
@@ -436,7 +436,7 @@
     {
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.Tc",
-      "justification": "Nat halving: exact on the even branch; on the odd branch (n % 10) * n + c is even for odd c, which every theorem using Tc guarantees via c % 10 = 1. Floor truncation for even c is never used."
+      "justification": "The even branch halves an even input. On the odd branch the product (n % 10) * n is odd, so adding odd c makes halving exact. The condition c % 10 = 1 implies c is odd."
     },
     {
       "kind": "modulo_operator",
@@ -456,7 +456,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "OuroborosTwoWindow.Tc_coding_bijective",
-      "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10) selecting the conjugates whose odd step keeps the +1 chart bookkeeping of oddChart."
+      "justification": "The guard c % 10 = 1 selects odd-offset maps with the +1 residue used by oddChart. The modulus is the positive constant 10."
     },
     {
       "kind": "division_operator",
@@ -470,7 +470,8 @@
     },
     {
       "kind": "nat_truncating_sub",
-      "declaration": "OuroborosTwoWindow.baseBranchHi12"
+      "declaration": "OuroborosTwoWindow.baseBranchHi12",
+      "justification": "The largest of the five baseOddLower12 entries is 594883698172, below 10^12, so the natural-number subtraction is exact."
     },
     {
       "kind": "nat_truncating_sub",
@@ -509,7 +510,8 @@
     },
     {
       "kind": "junk_value_api",
-      "declaration": "OuroborosTwoWindow.bellman_primal_100088819"
+      "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
+      "justification": "Each square root has a positive radicand because both factors are probabilities from the positive baseVecR test vector."
     },
     {
       "kind": "junk_value_api",
@@ -518,7 +520,8 @@
     },
     {
       "kind": "division_operator",
-      "declaration": "OuroborosTwoWindow.carryNextF"
+      "declaration": "OuroborosTwoWindow.carryNextF",
+      "justification": "B and s are odd, o has parity flip, and b = a xor flip. Thus B o + bZ - s aZ is even, and integer division by 2 is exact for either sign."
     },
     {
       "kind": "modulo_operator",
@@ -573,7 +576,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
-      "justification": "Real.logb 2 of perronRadius t at t = 1/10, 3/25 (> 0 by le_perronRadius_of_vec with v = 1."
+      "justification": "The lower vector bound with v = 1 gives positive radii at both tilts. The chart bound uses z = 1.00088819 > 0, and the entropy inputs 0.45 and 0.4572 lie strictly between 0 and 1."
     },
     {
       "kind": "division_operator",
@@ -758,7 +761,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.sigma10",
-      "justification": "InfSet.sInf over {perronRadius t : t > 0}: nonempty (t = 1), bounded below by 0."
+      "justification": "The radii at positive tilts form a nonempty set bounded below by zero. The positive lower bound on sigma10 in C17 excludes a zero infimum, since Real.logb 2 0 = 0."
     },
     {
       "kind": "division_operator",
@@ -795,6 +798,5 @@
       "declaration": "OuroborosTwoWindow.two_pow_mul_iterate_Tc",
       "justification": "Nat hypothesis c % 10 = 1 (constant modulus 10); it makes c odd so every odd Tc step is an exact halving."
     }
-  ],
-  "shipped_source_files": 9
+  ]
 }

@@ -285,8 +285,8 @@ noncomputable def sigma10 : ℝ :=
 noncomputable def binEntropy (p : ℝ) : ℝ :=
   p * (-Real.logb 2 p) + (1 - p) * (-Real.logb 2 (1 - p))
 
-/-- Conjugate decimal Ouroboros shortcut map `T_c(n) = n / 2` (`n` even),
-`((n % 10) * n + c) / 2` (`n` odd). At `c = 1`, `Tc 1 = T10`. -/
+/-- Odd-offset decimal Ouroboros shortcut map `T_c(n) = n / 2` (`n` even),
+`((n % 10) * n + c) / 2` (`n` odd; for `c ≡ 1 (mod 10)`, agrees with `c * T_1(n / c)` on `cℕ`, since multiplication by `c` preserves parity and last digit, though not globally conjugate on `ℕ`). At `c = 1`, `Tc 1 = T10`. -/
 def Tc (c n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else ((n % 10) * n + c) / 2
 

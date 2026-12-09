@@ -536,7 +536,7 @@ theorem mismatch_prob_ge_of_bias {p₁ p₂ b : ℝ} (hb : 0 ≤ b)
       _ = b ^ 2 := (sq b).symm
   linarith
 
-/-- **Inductive independent mismatch MGF bound (`decimal-paired-product.md`):**
+/-- **Inductive independent mismatch MGF bound (Lemma 19, `lem:mismatch-mgf`):**
 If every chart has `p_0 + p_1 = 1` and `|2 p_1 - 1| ≤ b`, then for every `w ∈ [0, 1]`,
 `pairedMismatchMGF P w L c₁ c₂ ≤ (1 - μ + μ w)^L` where `μ = (1 - b^2) / 2`. -/
 theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
@@ -605,7 +605,7 @@ theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
 /-! ## 5. Chart-Automaton Strong Connectivity and Diagonal Potential Constancy -/
 
 /-- Every chart `c₁ : Fin 5` reaches every chart `c₂ : Fin 5` in at most 3 steps of the
-5-chart decimal automaton (`decimal-bellman.md`). -/
+5-chart decimal automaton (Paper 2 Section 2). -/
 theorem decimal_charts_strongly_connected (c₁ c₂ : Fin 5) :
     ∃ w : List Bool, w.length ≤ 3 ∧ wordChart c₁ w = c₂ := by
   fin_cases c₁ <;> fin_cases c₂
@@ -635,7 +635,7 @@ theorem decimal_charts_strongly_connected (c₁ c₂ : Fin 5) :
   · exact ⟨[true, false], by decide, by decide⟩
   · exact ⟨[], by decide, by decide⟩
 
-/-- **Irreducibility diagonal-constancy theorem (`decimal-bellman.md`):**
+/-- **Irreducibility diagonal-constancy theorem (Paper 2 Section 3.3):**
 If `P(c, 0), P(c, 1) > 0` with `P(c, 0) + P(c, 1) = 1`, and a potential `V : Fin 5 → ℝ`
 satisfies `P(c, 0) V(evenChart c) + P(c, 1) V(oddChart c) ≤ V c` on every chart `c`, then
 `V` is constant across all five charts. -/

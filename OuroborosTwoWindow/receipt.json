@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "OuroborosTwoWindow/Verify.lean",
-  "print_axioms_statements": 100,
+  "declarations_verified": 100,
+  "axioms_stdout_sha256": "099c84e3d902dc68e9ca333f2c83bb66b064abae203967174514b8d662c9154a",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 336,
+      "line": 338,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.SchlickeweiFivePlaceSubspace",
       "snippet": "fivePlaceProduct x z < ((x : ℝ) ^ 2 + (z : ℝ) ^ 2) ^ (-δ / 2) →",
@@ -51,7 +52,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 297,
+      "line": 299,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.Tc",
       "snippet": "if n % 2 = 0 then n / 2 else ((n % 10) * n + c) / 2",
@@ -80,7 +81,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 806,
+      "line": 813,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
       "snippet": "let E' : ℤ := num / 2",
@@ -123,7 +124,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 620,
+      "line": 624,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
       "snippet": "let E' : ℤ := num / 2",
@@ -195,7 +196,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 563,
+      "line": 565,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
       "snippet": "(baseOddLower12 c : ℝ) / 10 ^ 12 < baseProb c true ∧",
@@ -210,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 567,
+      "line": 569,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
       "snippet": "|2 * baseProb c true - 1| < 19 / 100",
@@ -221,7 +222,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 587,
+      "line": 591,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
       "snippet": "theorem bellman_dual_infeasible_100088820 {z : ℝ} (hz : (100088820 / 10 ^ 8 : ℝ) ≤ z)",
@@ -236,7 +237,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 591,
+      "line": 595,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
       "api": "Real.sqrt",
@@ -251,7 +252,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 576,
+      "line": 579,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
       "snippet": "(if m then (100088819 / 10 ^ 8 : ℝ) else 1) *",
@@ -266,7 +267,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 577,
+      "line": 580,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
       "api": "Real.sqrt",
@@ -281,7 +282,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 292,
+      "line": 294,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.binEntropy",
       "api": "Real.logb",
@@ -375,7 +376,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 642,
+      "line": 646,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
       "snippet": "(if flip then (1002064 / 10 ^ 6 : ℝ) else 1) *",
@@ -390,7 +391,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 643,
+      "line": 647,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
       "api": "Real.sqrt",
@@ -405,7 +406,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 654,
+      "line": 658,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
       "snippet": "carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) ∧",
@@ -434,7 +435,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 530,
+      "line": 532,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
       "snippet": "let θ : ℝ := 517263295017 / 10 ^ 14",
@@ -449,7 +450,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 541,
+      "line": 543,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
       "api": "Real.logb",
@@ -464,7 +465,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 380,
+      "line": 382,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.decOffset_div_decMult_eq_sum",
       "snippet": "(decOffset k n : ℝ) / (decMult k n : ℝ) =",
@@ -507,7 +508,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 724,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "snippet": "Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η →",
@@ -522,7 +523,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 724,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "api": "Real.logb",
@@ -537,7 +538,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 724,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "snippet": "Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η →",
@@ -548,7 +549,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 668,
+      "line": 672,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
       "snippet": "pairedMismatchMGF P w L c₁ c₂ ≤ (1 - ((1 - b ^ 2) / 2) + ((1 - b ^ 2) / 2) * w) ^ L",
@@ -563,7 +564,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 665,
+      "line": 669,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
       "snippet": "(hbias : ∀ c, |2 * P c true - 1| ≤ b)",
@@ -574,7 +575,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 410,
+      "line": 412,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
       "snippet": "0 ≤ (decOffset j n : ℝ) / (decMult j n : ℝ) ∧",
@@ -589,7 +590,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 409,
+      "line": 411,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.intercept_bound_of_mult_floor",
       "snippet": "(hfloor : ∀ r ≤ j, (2 : ℝ) ^ ((1 - ε) * (r : ℝ)) ≤ (decMult r n : ℝ)) :",
@@ -600,7 +601,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 488,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.le_perronRadius_of_vec",
       "snippet": "(hL : ∀ c, L * v c ≤ (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c) :",
@@ -629,7 +630,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 418,
+      "line": 420,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.mult_floor_of_never_drops",
       "snippet": "(hbig : ((2 : ℝ) ^ ε - 1)⁻¹ ≤ (n : ℝ))",
@@ -668,7 +669,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 503,
+      "line": 505,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "snippet": "(2 : ℝ) ^ (-(122 / 1129 : ℝ)) * perronRowSum baseVecR (122 / 1129 : ℝ) c /",
@@ -683,7 +684,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 506,
+      "line": 508,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "api": "Real.logb",
@@ -698,7 +699,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 507,
+      "line": 509,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "snippet": "(9981 : ℝ) / 10000 < 1 - Real.logb 2 (1 + ((19 : ℝ) / 100) ^ 4) ∧",
@@ -709,7 +710,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 841,
+      "line": 848,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -738,7 +739,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 841,
+      "line": 848,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -749,7 +750,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 742,
+      "line": 747,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -764,7 +765,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 742,
+      "line": 747,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -789,7 +790,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 680,
+      "line": 685,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
       "snippet": "(hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :",
@@ -804,7 +805,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 691,
+      "line": 696,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
       "api": "Real.logb",
@@ -834,7 +835,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 284,
+      "line": 286,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perronRadius",
       "snippet": "∀ c, (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c ≤ R * v c }",
@@ -849,7 +850,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 283,
+      "line": 285,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.perronRadius",
       "api": "sInf",
@@ -865,7 +866,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 478,
+      "line": 480,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perronRadius_le_of_vec",
       "snippet": "(hR : ∀ c, (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c ≤ R * v c) :",
@@ -880,7 +881,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 466,
+      "line": 468,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "snippet": "(heig : ∀ c, (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c = ρ * v c) :",
@@ -897,7 +898,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 470,
+      "line": 472,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "api": "Real.sqrt",
@@ -912,7 +913,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 467,
+      "line": 469,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "snippet": "1 - perronProb v t 0 true = perronProb v t 1 true ∧",
@@ -923,7 +924,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 434,
+      "line": 436,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perron_word_weight_lower",
       "snippet": "(hrow : ∀ c, (2 : ℝ) ^ (-t) * perronRowSum v t c / v c ≤ (2 : ℝ) ^ H)",
@@ -938,7 +939,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 346,
+      "line": 348,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.shellSurvivorsC",
       "snippet": "letI : DecidablePred (fun n => ∀ j : ℕ, j ≤ k + k / 2 →",
@@ -954,7 +955,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 347,
+      "line": 349,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.shellSurvivorsC",
       "snippet": "(2 : ℝ) ^ ((1 - (1 : ℝ) / 10 ^ 9) * (j : ℝ)) ≤ (decMultC c j n : ℝ)) := Classical.decPred _",
@@ -965,7 +966,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 288,
+      "line": 290,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.sigma10",
       "api": "Real.logb",
@@ -982,7 +983,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 515,
+      "line": 517,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.sigma10_three_point_bracket",
       "snippet": "(51726329501765 : ℝ) / 10 ^ 16 < sigma10 ∧",
@@ -997,7 +998,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 756,
+      "line": 763,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
       "snippet": "δ_S * Real.logb 2 N < (1 / 10 ^ 9 : ℝ) * k →",
@@ -1012,7 +1013,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 756,
+      "line": 763,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
       "api": "Real.logb",
@@ -1042,7 +1043,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 634,
+      "line": 638,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
       "snippet": "(2 : ℝ) ^ (-(3 / 25 : ℝ)) * (perronRowSum suffixVecR (3 / 25 : ℝ) c / suffixVecR c) <",
@@ -1101,1113 +1102,6 @@
     },
     "errors": []
   },
-  "target": "OuroborosTwoWindow",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "OuroborosTwoWindow/Sanity.lean",
-  "source_files": 9,
-  "sources_sha256": "d388052045127bd6349ff44c4fbf8a642220b4b614e06afebb8f44a9b4ac16d7",
-  "per_file_sha256": {
-    "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
-    "OuroborosTwoWindow/CarryAutomaton.lean": "f9ef27e8cddaf01a732ea757525e863597f8f9f573c5e56953f09ae8474db826",
-    "OuroborosTwoWindow/Certificates.lean": "de5375095ba5c62ab91c59e9157a2dbd25fee47a6aaefee82dfe9f92d4ab97ee",
-    "OuroborosTwoWindow/ChartCoding.lean": "f7c9ab7883aae35f5f6672764523800fe6208b0fb21051a1276b7e54822aedac",
-    "OuroborosTwoWindow/Defs.lean": "8a1dad58ac0e8442ed65d0655ed915eb3946475746001d9cf0efa8a1f618f2a4",
-    "OuroborosTwoWindow/PerronAndScales.lean": "57c453c84f81ffdbcb38253e839b0ab087456e4d760dc0778aa8af9e07c5ae2f",
-    "OuroborosTwoWindow/Sanity.lean": "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0",
-    "OuroborosTwoWindow/TwoWindowMain.lean": "fd88b30080da2bdb87626cd5b91118c0f245722c95a5fd5603ccca550a25924f",
-    "OuroborosTwoWindow/Verify.lean": "e573867170a96e10a0e384075d5c69e17338601d9de26c1e348992ae581031c9"
-  },
-  "inputs_sha256": {
-    "OuroborosTwoWindow/Verify.lean": "e573867170a96e10a0e384075d5c69e17338601d9de26c1e348992ae581031c9",
-    "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
-    "OuroborosTwoWindow/CarryAutomaton.lean": "f9ef27e8cddaf01a732ea757525e863597f8f9f573c5e56953f09ae8474db826",
-    "OuroborosTwoWindow/Certificates.lean": "de5375095ba5c62ab91c59e9157a2dbd25fee47a6aaefee82dfe9f92d4ab97ee",
-    "OuroborosTwoWindow/ChartCoding.lean": "f7c9ab7883aae35f5f6672764523800fe6208b0fb21051a1276b7e54822aedac",
-    "OuroborosTwoWindow/Defs.lean": "8a1dad58ac0e8442ed65d0655ed915eb3946475746001d9cf0efa8a1f618f2a4",
-    "OuroborosTwoWindow/PerronAndScales.lean": "57c453c84f81ffdbcb38253e839b0ab087456e4d760dc0778aa8af9e07c5ae2f",
-    "OuroborosTwoWindow/TwoWindowMain.lean": "fd88b30080da2bdb87626cd5b91118c0f245722c95a5fd5603ccca550a25924f",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
-  },
-  "per_file_code_signatures": {
-    "OuroborosTwoWindow.lean": {
-      "code_sha256": "c49859f1514fe2a1cdb9549080949dadced0bc6b305202ea1739400fd5812829",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/CarryAutomaton.lean": {
-      "code_sha256": "ed4f882d19cebe7cd3fef60383c3f2d37c2af8273bb4cbff0626963178da3791",
-      "code_lines": 473,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "mod_doc"
-        ],
-        [
-          98,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "mod_doc"
-        ],
-        [
-          293,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ],
-        [
-          321,
-          false,
-          "decl_doc"
-        ],
-        [
-          419,
-          false,
-          "mod_doc"
-        ],
-        [
-          419,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/Certificates.lean": {
-      "code_sha256": "efe3eb0ab78daed2a2a3f7873b1db0f55aad748f74eb85f1703a70dedda2d8be",
-      "code_lines": 1089,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          237,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "mod_doc"
-        ],
-        [
-          287,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          430,
-          false,
-          "mod_doc"
-        ],
-        [
-          436,
-          false,
-          "decl_doc"
-        ],
-        [
-          531,
-          false,
-          "decl_doc"
-        ],
-        [
-          621,
-          false,
-          "decl_doc"
-        ],
-        [
-          636,
-          false,
-          "decl_doc"
-        ],
-        [
-          648,
-          false,
-          "decl_doc"
-        ],
-        [
-          660,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          894,
-          false,
-          "mod_doc"
-        ],
-        [
-          894,
-          false,
-          "decl_doc"
-        ],
-        [
-          918,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/ChartCoding.lean": {
-      "code_sha256": "63e95f2ef271bfe69f1f97b17cd7e9acc8507183b704b6d3d8072796f0cc9895",
-      "code_lines": 586,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          85,
-          false,
-          "mod_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          270,
-          false,
-          "mod_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "mod_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ],
-        [
-          435,
-          false,
-          "decl_doc"
-        ],
-        [
-          446,
-          false,
-          "decl_doc"
-        ],
-        [
-          508,
-          false,
-          "mod_doc"
-        ],
-        [
-          508,
-          false,
-          "decl_doc"
-        ],
-        [
-          536,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/Defs.lean": {
-      "code_sha256": "6581566874e57a5e598b7f8685724c84625d06473b326bf153f9918a3293f283",
-      "code_lines": 227,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          211,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/PerronAndScales.lean": {
-      "code_sha256": "54a1ada1001baa1f58073f9575031cc042ca8feec77026128d89db3203b05d0d",
-      "code_lines": 2017,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "mod_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "mod_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ],
-        [
-          329,
-          false,
-          "decl_doc"
-        ],
-        [
-          466,
-          false,
-          "decl_doc"
-        ],
-        [
-          470,
-          false,
-          "decl_doc"
-        ],
-        [
-          566,
-          false,
-          "mod_doc"
-        ],
-        [
-          566,
-          false,
-          "decl_doc"
-        ],
-        [
-          644,
-          false,
-          "mod_doc"
-        ],
-        [
-          651,
-          false,
-          "decl_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          858,
-          false,
-          "decl_doc"
-        ],
-        [
-          908,
-          false,
-          "decl_doc"
-        ],
-        [
-          1118,
-          false,
-          "decl_doc"
-        ],
-        [
-          1310,
-          false,
-          "mod_doc"
-        ],
-        [
-          1338,
-          false,
-          "decl_doc"
-        ],
-        [
-          1565,
-          false,
-          "mod_doc"
-        ],
-        [
-          1565,
-          false,
-          "decl_doc"
-        ],
-        [
-          1652,
-          false,
-          "mod_doc"
-        ],
-        [
-          1706,
-          false,
-          "decl_doc"
-        ],
-        [
-          1830,
-          false,
-          "decl_doc"
-        ],
-        [
-          1839,
-          false,
-          "decl_doc"
-        ],
-        [
-          1927,
-          false,
-          "decl_doc"
-        ],
-        [
-          2006,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/Sanity.lean": {
-      "code_sha256": "641ee2461f13e65b43c416bab89f5f99602d6e7e9a2c1ee7d8fdd5f4fd150709",
-      "code_lines": 343,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          130,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/TwoWindowMain.lean": {
-      "code_sha256": "f65976b564cb1625d9284e25243ec564817e3bac5f61e5efdddcd2d617868058",
-      "code_lines": 3798,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          477,
-          false,
-          "mod_doc"
-        ],
-        [
-          704,
-          false,
-          "decl_doc"
-        ],
-        [
-          1100,
-          false,
-          "mod_doc"
-        ],
-        [
-          1456,
-          false,
-          "decl_doc"
-        ],
-        [
-          1548,
-          false,
-          "decl_doc"
-        ],
-        [
-          1812,
-          false,
-          "mod_doc"
-        ],
-        [
-          1845,
-          false,
-          "decl_doc"
-        ],
-        [
-          1896,
-          false,
-          "decl_doc"
-        ],
-        [
-          1940,
-          false,
-          "decl_doc"
-        ],
-        [
-          2013,
-          false,
-          "decl_doc"
-        ],
-        [
-          2102,
-          false,
-          "decl_doc"
-        ],
-        [
-          2281,
-          false,
-          "decl_doc"
-        ],
-        [
-          2532,
-          false,
-          "decl_doc"
-        ],
-        [
-          2719,
-          false,
-          "decl_doc"
-        ],
-        [
-          3035,
-          false,
-          "decl_doc"
-        ],
-        [
-          3188,
-          false,
-          "decl_doc"
-        ],
-        [
-          3289,
-          false,
-          "decl_doc"
-        ],
-        [
-          3789,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "OuroborosTwoWindow/Verify.lean": {
-      "code_sha256": "e97212f433d34ee3993c42eec32c454c0477c472e841a58f92085a584627be72",
-      "code_lines": 102,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
-    "lakefile.toml": "cd3f827549c4a4d964244c665534f98a9c6f8829890c5b6ba0d387bd6320b730"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_T10_nonvacuous",
-      "OuroborosTwoWindow.Sanity.decOffset_div_decMult_eq_sum_nonvacuous",
-      "OuroborosTwoWindow.Sanity.sibling_T10_parity_flip_nonvacuous",
-      "OuroborosTwoWindow.Sanity.decimal_coding_bijective_nonvacuous",
-      "OuroborosTwoWindow.Sanity.intercept_bound_of_mult_floor_nonvacuous",
-      "OuroborosTwoWindow.Sanity.mult_floor_of_never_drops_nonvacuous",
-      "OuroborosTwoWindow.Sanity.perron_prob_sum_one_nonvacuous",
-      "OuroborosTwoWindow.Sanity.perron_word_weight_lower_nonvacuous",
-      "OuroborosTwoWindow.Sanity.decimal_charts_strongly_connected_nonvacuous",
-      "OuroborosTwoWindow.Sanity.diagonal_potential_const_of_bellman_nonvacuous",
-      "OuroborosTwoWindow.Sanity.perron_symmetry_p0_p1_eq_one_nonvacuous",
-      "OuroborosTwoWindow.Sanity.perronRadius_le_of_vec_nonvacuous",
-      "OuroborosTwoWindow.Sanity.le_perronRadius_of_vec_nonvacuous",
-      "OuroborosTwoWindow.Sanity.perronRadius_convex_nonvacuous",
-      "OuroborosTwoWindow.Sanity.bellman_base_odds_bounds_nonvacuous",
-      "OuroborosTwoWindow.Sanity.bellman_primal_100088819_nonvacuous",
-      "OuroborosTwoWindow.Sanity.bellman_dual_infeasible_100088820_nonvacuous",
-      "OuroborosTwoWindow.Sanity.swap_carry_state_invariant_nonvacuous",
-      "OuroborosTwoWindow.Sanity.affine_step_carry_transition_nonvacuous",
-      "OuroborosTwoWindow.Sanity.suffix_tilt_pressure_cert_nonvacuous",
-      "OuroborosTwoWindow.Sanity.carry_bellman_real_row_nonvacuous",
-      "OuroborosTwoWindow.Sanity.carry_paired_tree_uniform_const_nonvacuous",
-      "OuroborosTwoWindow.Sanity.independent_mismatch_mgf_bound_nonvacuous",
-      "OuroborosTwoWindow.Sanity.paired_product_0052334_uniform_saving_nonvacuous",
-      "OuroborosTwoWindow.Sanity.five_place_wrap_separation_nonvacuous",
-      "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_Tc_nonvacuous",
-      "OuroborosTwoWindow.Sanity.Tc_coding_bijective_nonvacuous",
-      "OuroborosTwoWindow.Sanity.Tc_affine_step_carry_transition_nonvacuous",
-      "OuroborosTwoWindow.Sanity.ouroboros_Tc_two_window_bound_nonvacuous",
-      "OuroborosTwoWindow.Sanity.sanity_oddDigit_aff",
-      "OuroborosTwoWindow.Sanity.sanity_oddDigit_neg",
-      "OuroborosTwoWindow.Sanity.sanity_evenChart_aff",
-      "OuroborosTwoWindow.Sanity.sanity_evenChart_neg",
-      "OuroborosTwoWindow.Sanity.sanity_oddChart_aff",
-      "OuroborosTwoWindow.Sanity.sanity_oddChart_neg",
-      "OuroborosTwoWindow.Sanity.sanity_stepChart_aff",
-      "OuroborosTwoWindow.Sanity.sanity_stepChart_neg",
-      "OuroborosTwoWindow.Sanity.sanity_branchMult_aff",
-      "OuroborosTwoWindow.Sanity.sanity_branchMult_neg",
-      "OuroborosTwoWindow.Sanity.sanity_chartOf_aff",
-      "OuroborosTwoWindow.Sanity.sanity_chartOf_neg",
-      "OuroborosTwoWindow.Sanity.sanity_T10_aff",
-      "OuroborosTwoWindow.Sanity.sanity_T10_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decStepParity_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decStepParity_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decParityWord_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decParityWord_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decMult_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decMult_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decOffset_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decOffset_neg",
-      "OuroborosTwoWindow.Sanity.sanity_wordChart_aff",
-      "OuroborosTwoWindow.Sanity.sanity_wordChart_neg",
-      "OuroborosTwoWindow.Sanity.sanity_wordMult_aff",
-      "OuroborosTwoWindow.Sanity.sanity_wordMult_neg",
-      "OuroborosTwoWindow.Sanity.sanity_perronRowSum_aff",
-      "OuroborosTwoWindow.Sanity.sanity_perronRowSum_neg",
-      "OuroborosTwoWindow.Sanity.sanity_perronProb_aff",
-      "OuroborosTwoWindow.Sanity.sanity_perronProb_neg",
-      "OuroborosTwoWindow.Sanity.sanity_lawWordProb_aff",
-      "OuroborosTwoWindow.Sanity.sanity_lawWordProb_neg",
-      "OuroborosTwoWindow.Sanity.sanity_pairedMismatchMGF_aff",
-      "OuroborosTwoWindow.Sanity.sanity_pairedMismatchMGF_neg",
-      "OuroborosTwoWindow.Sanity.sanity_suffixVec_aff",
-      "OuroborosTwoWindow.Sanity.sanity_suffixVec_neg",
-      "OuroborosTwoWindow.Sanity.sanity_suffixVecR_aff",
-      "OuroborosTwoWindow.Sanity.sanity_suffixVecR_neg",
-      "OuroborosTwoWindow.Sanity.sanity_suffixProb_aff",
-      "OuroborosTwoWindow.Sanity.sanity_suffixProb_neg",
-      "OuroborosTwoWindow.Sanity.sanity_pairIdx_aff",
-      "OuroborosTwoWindow.Sanity.sanity_pairIdx_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryPotential_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryPotential_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryVMin_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryVMin_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryVMax_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryVMax_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryNextS_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryNextS_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryNextF_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryNextF_neg",
-      "OuroborosTwoWindow.Sanity.sanity_CarryTree_aff",
-      "OuroborosTwoWindow.Sanity.sanity_CarryTree_neg",
-      "OuroborosTwoWindow.Sanity.sanity_CarryTree_brecOn_go_aff",
-      "OuroborosTwoWindow.Sanity.sanity_CarryTree_brecOn_go_neg",
-      "OuroborosTwoWindow.Sanity.sanity_carryTreeSum_aff",
-      "OuroborosTwoWindow.Sanity.sanity_carryTreeSum_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseVec_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseVec_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseVecR_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseVecR_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseProb_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseProb_neg",
-      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioNum_aff",
-      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioNum_neg",
-      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioDen_aff",
-      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioDen_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseOddLower12_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseOddLower12_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseBranchLo12_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseBranchLo12_neg",
-      "OuroborosTwoWindow.Sanity.sanity_baseBranchHi12_aff",
-      "OuroborosTwoWindow.Sanity.sanity_baseBranchHi12_neg",
-      "OuroborosTwoWindow.Sanity.sanity_bellmanPrimalPot_aff",
-      "OuroborosTwoWindow.Sanity.sanity_bellmanPrimalPot_neg",
-      "OuroborosTwoWindow.Sanity.sanity_perronRadius_aff",
-      "OuroborosTwoWindow.Sanity.sanity_perronRadius_neg",
-      "OuroborosTwoWindow.Sanity.sanity_sigma10_aff",
-      "OuroborosTwoWindow.Sanity.sanity_sigma10_neg",
-      "OuroborosTwoWindow.Sanity.sanity_binEntropy_aff",
-      "OuroborosTwoWindow.Sanity.sanity_binEntropy_neg",
-      "OuroborosTwoWindow.Sanity.sanity_Tc_aff",
-      "OuroborosTwoWindow.Sanity.sanity_Tc_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decParityWordC_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decParityWordC_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decMultC_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decMultC_neg",
-      "OuroborosTwoWindow.Sanity.sanity_decOffsetC_aff",
-      "OuroborosTwoWindow.Sanity.sanity_decOffsetC_neg",
-      "OuroborosTwoWindow.Sanity.sanity_padicAbs_aff",
-      "OuroborosTwoWindow.Sanity.sanity_padicAbs_neg",
-      "OuroborosTwoWindow.Sanity.sanity_fivePlaceProduct_aff",
-      "OuroborosTwoWindow.Sanity.sanity_fivePlaceProduct_neg",
-      "OuroborosTwoWindow.Sanity.sanity_IsSmooth357_aff",
-      "OuroborosTwoWindow.Sanity.sanity_IsSmooth357_neg",
-      "OuroborosTwoWindow.Sanity.sanity_shellSurvivorsC_aff",
-      "OuroborosTwoWindow.Sanity.sanity_shellSurvivorsC_neg",
-      "OuroborosTwoWindow.Sanity.sanity_shellSurvivors_aff",
-      "OuroborosTwoWindow.Sanity.sanity_shellSurvivors_neg",
-      "OuroborosTwoWindow.Sanity.sanity_NeverDropsC_aff",
-      "OuroborosTwoWindow.Sanity.sanity_NeverDropsC_neg",
-      "OuroborosTwoWindow.Sanity.sanity_N_Tc_aff",
-      "OuroborosTwoWindow.Sanity.sanity_N_Tc_neg",
-      "OuroborosTwoWindow.Sanity.sanity_N_T_aff",
-      "OuroborosTwoWindow.Sanity.sanity_N_T_neg"
-    ],
-    "nonvacuous_witnesses": 29,
-    "positive_tests": 53,
-    "negative_tests": 53,
-    "errors": []
-  },
-  "declarations_verified": 100,
-  "axioms_stdout_sha256": "099c84e3d902dc68e9ca333f2c83bb66b064abae203967174514b8d662c9154a",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -5145,6 +4039,1118 @@
       "OuroborosTwoWindow.ouroboros_two_window_main": [
         "hsub"
       ]
+    }
+  },
+  "target": "OuroborosTwoWindow",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "OuroborosTwoWindow/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "1db5a9776ce4d3b8ce41ffb6dd9d9daf61cd570de5f8a4e30900485fef0e3cad",
+  "per_file_sha256": {
+    "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
+    "OuroborosTwoWindow/CarryAutomaton.lean": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15",
+    "OuroborosTwoWindow/Certificates.lean": "b9bdbdf3cbbfd5cd4ed87812346cbe1a10d3299f8add1b671955fdf0cb3f855f",
+    "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+    "OuroborosTwoWindow/Defs.lean": "7104de2c847eae012a0aea046ea869d2892da9e5391189053c3df3c6f91e86b9",
+    "OuroborosTwoWindow/PerronAndScales.lean": "27631c3daae81fe24d60f31ba852cf84714248dde7ec8503030f4555c0464694",
+    "OuroborosTwoWindow/Sanity.lean": "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0",
+    "OuroborosTwoWindow/TwoWindowMain.lean": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261",
+    "OuroborosTwoWindow/Verify.lean": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725"
+  },
+  "inputs_sha256": {
+    "OuroborosTwoWindow/Verify.lean": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725",
+    "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
+    "OuroborosTwoWindow/CarryAutomaton.lean": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15",
+    "OuroborosTwoWindow/Certificates.lean": "b9bdbdf3cbbfd5cd4ed87812346cbe1a10d3299f8add1b671955fdf0cb3f855f",
+    "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+    "OuroborosTwoWindow/Defs.lean": "7104de2c847eae012a0aea046ea869d2892da9e5391189053c3df3c6f91e86b9",
+    "OuroborosTwoWindow/PerronAndScales.lean": "27631c3daae81fe24d60f31ba852cf84714248dde7ec8503030f4555c0464694",
+    "OuroborosTwoWindow/TwoWindowMain.lean": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e"
+  },
+  "per_file_code_signatures": {
+    "OuroborosTwoWindow.lean": {
+      "code_sha256": "c49859f1514fe2a1cdb9549080949dadced0bc6b305202ea1739400fd5812829",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/CarryAutomaton.lean": {
+      "code_sha256": "ed4f882d19cebe7cd3fef60383c3f2d37c2af8273bb4cbff0626963178da3791",
+      "code_lines": 473,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          419,
+          false,
+          "mod_doc"
+        ],
+        [
+          419,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/Certificates.lean": {
+      "code_sha256": "efe3eb0ab78daed2a2a3f7873b1db0f55aad748f74eb85f1703a70dedda2d8be",
+      "code_lines": 1089,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "mod_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          621,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          648,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "mod_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          918,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/ChartCoding.lean": {
+      "code_sha256": "63e95f2ef271bfe69f1f97b17cd7e9acc8507183b704b6d3d8072796f0cc9895",
+      "code_lines": 586,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "mod_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "mod_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
+        ],
+        [
+          508,
+          false,
+          "mod_doc"
+        ],
+        [
+          508,
+          false,
+          "decl_doc"
+        ],
+        [
+          536,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/Defs.lean": {
+      "code_sha256": "6581566874e57a5e598b7f8685724c84625d06473b326bf153f9918a3293f283",
+      "code_lines": 227,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/PerronAndScales.lean": {
+      "code_sha256": "54a1ada1001baa1f58073f9575031cc042ca8feec77026128d89db3203b05d0d",
+      "code_lines": 2017,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "mod_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          309,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          466,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          566,
+          false,
+          "mod_doc"
+        ],
+        [
+          566,
+          false,
+          "decl_doc"
+        ],
+        [
+          644,
+          false,
+          "mod_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          858,
+          false,
+          "decl_doc"
+        ],
+        [
+          908,
+          false,
+          "decl_doc"
+        ],
+        [
+          1118,
+          false,
+          "decl_doc"
+        ],
+        [
+          1310,
+          false,
+          "mod_doc"
+        ],
+        [
+          1338,
+          false,
+          "decl_doc"
+        ],
+        [
+          1565,
+          false,
+          "mod_doc"
+        ],
+        [
+          1565,
+          false,
+          "decl_doc"
+        ],
+        [
+          1652,
+          false,
+          "mod_doc"
+        ],
+        [
+          1706,
+          false,
+          "decl_doc"
+        ],
+        [
+          1830,
+          false,
+          "decl_doc"
+        ],
+        [
+          1839,
+          false,
+          "decl_doc"
+        ],
+        [
+          1927,
+          false,
+          "decl_doc"
+        ],
+        [
+          2006,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/Sanity.lean": {
+      "code_sha256": "641ee2461f13e65b43c416bab89f5f99602d6e7e9a2c1ee7d8fdd5f4fd150709",
+      "code_lines": 343,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          130,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/TwoWindowMain.lean": {
+      "code_sha256": "f65976b564cb1625d9284e25243ec564817e3bac5f61e5efdddcd2d617868058",
+      "code_lines": 3798,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          477,
+          false,
+          "mod_doc"
+        ],
+        [
+          704,
+          false,
+          "decl_doc"
+        ],
+        [
+          1100,
+          false,
+          "mod_doc"
+        ],
+        [
+          1456,
+          false,
+          "decl_doc"
+        ],
+        [
+          1548,
+          false,
+          "decl_doc"
+        ],
+        [
+          1812,
+          false,
+          "mod_doc"
+        ],
+        [
+          1845,
+          false,
+          "decl_doc"
+        ],
+        [
+          1896,
+          false,
+          "decl_doc"
+        ],
+        [
+          1940,
+          false,
+          "decl_doc"
+        ],
+        [
+          2013,
+          false,
+          "decl_doc"
+        ],
+        [
+          2102,
+          false,
+          "decl_doc"
+        ],
+        [
+          2281,
+          false,
+          "decl_doc"
+        ],
+        [
+          2532,
+          false,
+          "decl_doc"
+        ],
+        [
+          2719,
+          false,
+          "decl_doc"
+        ],
+        [
+          3035,
+          false,
+          "decl_doc"
+        ],
+        [
+          3188,
+          false,
+          "decl_doc"
+        ],
+        [
+          3289,
+          false,
+          "decl_doc"
+        ],
+        [
+          3789,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "OuroborosTwoWindow/Verify.lean": {
+      "code_sha256": "e97212f433d34ee3993c42eec32c454c0477c472e841a58f92085a584627be72",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e",
+    "lakefile.toml": "cd3f827549c4a4d964244c665534f98a9c6f8829890c5b6ba0d387bd6320b730"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_T10_nonvacuous",
+      "OuroborosTwoWindow.Sanity.decOffset_div_decMult_eq_sum_nonvacuous",
+      "OuroborosTwoWindow.Sanity.sibling_T10_parity_flip_nonvacuous",
+      "OuroborosTwoWindow.Sanity.decimal_coding_bijective_nonvacuous",
+      "OuroborosTwoWindow.Sanity.intercept_bound_of_mult_floor_nonvacuous",
+      "OuroborosTwoWindow.Sanity.mult_floor_of_never_drops_nonvacuous",
+      "OuroborosTwoWindow.Sanity.perron_prob_sum_one_nonvacuous",
+      "OuroborosTwoWindow.Sanity.perron_word_weight_lower_nonvacuous",
+      "OuroborosTwoWindow.Sanity.decimal_charts_strongly_connected_nonvacuous",
+      "OuroborosTwoWindow.Sanity.diagonal_potential_const_of_bellman_nonvacuous",
+      "OuroborosTwoWindow.Sanity.perron_symmetry_p0_p1_eq_one_nonvacuous",
+      "OuroborosTwoWindow.Sanity.perronRadius_le_of_vec_nonvacuous",
+      "OuroborosTwoWindow.Sanity.le_perronRadius_of_vec_nonvacuous",
+      "OuroborosTwoWindow.Sanity.perronRadius_convex_nonvacuous",
+      "OuroborosTwoWindow.Sanity.bellman_base_odds_bounds_nonvacuous",
+      "OuroborosTwoWindow.Sanity.bellman_primal_100088819_nonvacuous",
+      "OuroborosTwoWindow.Sanity.bellman_dual_infeasible_100088820_nonvacuous",
+      "OuroborosTwoWindow.Sanity.swap_carry_state_invariant_nonvacuous",
+      "OuroborosTwoWindow.Sanity.affine_step_carry_transition_nonvacuous",
+      "OuroborosTwoWindow.Sanity.suffix_tilt_pressure_cert_nonvacuous",
+      "OuroborosTwoWindow.Sanity.carry_bellman_real_row_nonvacuous",
+      "OuroborosTwoWindow.Sanity.carry_paired_tree_uniform_const_nonvacuous",
+      "OuroborosTwoWindow.Sanity.independent_mismatch_mgf_bound_nonvacuous",
+      "OuroborosTwoWindow.Sanity.paired_product_0052334_uniform_saving_nonvacuous",
+      "OuroborosTwoWindow.Sanity.five_place_wrap_separation_nonvacuous",
+      "OuroborosTwoWindow.Sanity.two_pow_mul_iterate_Tc_nonvacuous",
+      "OuroborosTwoWindow.Sanity.Tc_coding_bijective_nonvacuous",
+      "OuroborosTwoWindow.Sanity.Tc_affine_step_carry_transition_nonvacuous",
+      "OuroborosTwoWindow.Sanity.ouroboros_Tc_two_window_bound_nonvacuous",
+      "OuroborosTwoWindow.Sanity.sanity_oddDigit_aff",
+      "OuroborosTwoWindow.Sanity.sanity_oddDigit_neg",
+      "OuroborosTwoWindow.Sanity.sanity_evenChart_aff",
+      "OuroborosTwoWindow.Sanity.sanity_evenChart_neg",
+      "OuroborosTwoWindow.Sanity.sanity_oddChart_aff",
+      "OuroborosTwoWindow.Sanity.sanity_oddChart_neg",
+      "OuroborosTwoWindow.Sanity.sanity_stepChart_aff",
+      "OuroborosTwoWindow.Sanity.sanity_stepChart_neg",
+      "OuroborosTwoWindow.Sanity.sanity_branchMult_aff",
+      "OuroborosTwoWindow.Sanity.sanity_branchMult_neg",
+      "OuroborosTwoWindow.Sanity.sanity_chartOf_aff",
+      "OuroborosTwoWindow.Sanity.sanity_chartOf_neg",
+      "OuroborosTwoWindow.Sanity.sanity_T10_aff",
+      "OuroborosTwoWindow.Sanity.sanity_T10_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decStepParity_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decStepParity_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decParityWord_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decParityWord_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decMult_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decMult_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decOffset_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decOffset_neg",
+      "OuroborosTwoWindow.Sanity.sanity_wordChart_aff",
+      "OuroborosTwoWindow.Sanity.sanity_wordChart_neg",
+      "OuroborosTwoWindow.Sanity.sanity_wordMult_aff",
+      "OuroborosTwoWindow.Sanity.sanity_wordMult_neg",
+      "OuroborosTwoWindow.Sanity.sanity_perronRowSum_aff",
+      "OuroborosTwoWindow.Sanity.sanity_perronRowSum_neg",
+      "OuroborosTwoWindow.Sanity.sanity_perronProb_aff",
+      "OuroborosTwoWindow.Sanity.sanity_perronProb_neg",
+      "OuroborosTwoWindow.Sanity.sanity_lawWordProb_aff",
+      "OuroborosTwoWindow.Sanity.sanity_lawWordProb_neg",
+      "OuroborosTwoWindow.Sanity.sanity_pairedMismatchMGF_aff",
+      "OuroborosTwoWindow.Sanity.sanity_pairedMismatchMGF_neg",
+      "OuroborosTwoWindow.Sanity.sanity_suffixVec_aff",
+      "OuroborosTwoWindow.Sanity.sanity_suffixVec_neg",
+      "OuroborosTwoWindow.Sanity.sanity_suffixVecR_aff",
+      "OuroborosTwoWindow.Sanity.sanity_suffixVecR_neg",
+      "OuroborosTwoWindow.Sanity.sanity_suffixProb_aff",
+      "OuroborosTwoWindow.Sanity.sanity_suffixProb_neg",
+      "OuroborosTwoWindow.Sanity.sanity_pairIdx_aff",
+      "OuroborosTwoWindow.Sanity.sanity_pairIdx_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryPotential_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryPotential_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryVMin_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryVMin_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryVMax_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryVMax_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryNextS_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryNextS_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryNextF_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryNextF_neg",
+      "OuroborosTwoWindow.Sanity.sanity_CarryTree_aff",
+      "OuroborosTwoWindow.Sanity.sanity_CarryTree_neg",
+      "OuroborosTwoWindow.Sanity.sanity_CarryTree_brecOn_go_aff",
+      "OuroborosTwoWindow.Sanity.sanity_CarryTree_brecOn_go_neg",
+      "OuroborosTwoWindow.Sanity.sanity_carryTreeSum_aff",
+      "OuroborosTwoWindow.Sanity.sanity_carryTreeSum_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseVec_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseVec_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseVecR_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseVecR_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseProb_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseProb_neg",
+      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioNum_aff",
+      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioNum_neg",
+      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioDen_aff",
+      "OuroborosTwoWindow.Sanity.sanity_refinedRowRatioDen_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseOddLower12_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseOddLower12_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseBranchLo12_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseBranchLo12_neg",
+      "OuroborosTwoWindow.Sanity.sanity_baseBranchHi12_aff",
+      "OuroborosTwoWindow.Sanity.sanity_baseBranchHi12_neg",
+      "OuroborosTwoWindow.Sanity.sanity_bellmanPrimalPot_aff",
+      "OuroborosTwoWindow.Sanity.sanity_bellmanPrimalPot_neg",
+      "OuroborosTwoWindow.Sanity.sanity_perronRadius_aff",
+      "OuroborosTwoWindow.Sanity.sanity_perronRadius_neg",
+      "OuroborosTwoWindow.Sanity.sanity_sigma10_aff",
+      "OuroborosTwoWindow.Sanity.sanity_sigma10_neg",
+      "OuroborosTwoWindow.Sanity.sanity_binEntropy_aff",
+      "OuroborosTwoWindow.Sanity.sanity_binEntropy_neg",
+      "OuroborosTwoWindow.Sanity.sanity_Tc_aff",
+      "OuroborosTwoWindow.Sanity.sanity_Tc_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decParityWordC_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decParityWordC_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decMultC_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decMultC_neg",
+      "OuroborosTwoWindow.Sanity.sanity_decOffsetC_aff",
+      "OuroborosTwoWindow.Sanity.sanity_decOffsetC_neg",
+      "OuroborosTwoWindow.Sanity.sanity_padicAbs_aff",
+      "OuroborosTwoWindow.Sanity.sanity_padicAbs_neg",
+      "OuroborosTwoWindow.Sanity.sanity_fivePlaceProduct_aff",
+      "OuroborosTwoWindow.Sanity.sanity_fivePlaceProduct_neg",
+      "OuroborosTwoWindow.Sanity.sanity_IsSmooth357_aff",
+      "OuroborosTwoWindow.Sanity.sanity_IsSmooth357_neg",
+      "OuroborosTwoWindow.Sanity.sanity_shellSurvivorsC_aff",
+      "OuroborosTwoWindow.Sanity.sanity_shellSurvivorsC_neg",
+      "OuroborosTwoWindow.Sanity.sanity_shellSurvivors_aff",
+      "OuroborosTwoWindow.Sanity.sanity_shellSurvivors_neg",
+      "OuroborosTwoWindow.Sanity.sanity_NeverDropsC_aff",
+      "OuroborosTwoWindow.Sanity.sanity_NeverDropsC_neg",
+      "OuroborosTwoWindow.Sanity.sanity_N_Tc_aff",
+      "OuroborosTwoWindow.Sanity.sanity_N_Tc_neg",
+      "OuroborosTwoWindow.Sanity.sanity_N_T_aff",
+      "OuroborosTwoWindow.Sanity.sanity_N_T_neg"
+    ],
+    "nonvacuous_witnesses": 29,
+    "positive_tests": 53,
+    "negative_tests": 53,
+    "errors": []
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e",
+      "reason": "manifest-name-sync"
     }
   }
 }

@@ -293,8 +293,8 @@ noncomputable def sigma10 : ℝ :=
 noncomputable def binEntropy (p : ℝ) : ℝ :=
   p * (-Real.logb 2 p) + (1 - p) * (-Real.logb 2 (1 - p))
 
-/-- Conjugate decimal Ouroboros shortcut map `T_c(n) = n / 2` (`n` even),
-`((n % 10) * n + c) / 2` (`n` odd). At `c = 1`, `Tc 1 = T10`. -/
+/-- Odd-offset decimal Ouroboros shortcut map `T_c(n) = n / 2` (`n` even),
+`((n % 10) * n + c) / 2` (`n` odd; for `c ≡ 1 (mod 10)`, agrees with `c * T_1(n / c)` on `cℕ`, since multiplication by `c` preserves parity and last digit, though not globally conjugate on `ℕ`). At `c = 1`, `Tc 1 = T10`. -/
 def Tc (c n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else ((n % 10) * n + c) / 2
 
@@ -376,7 +376,7 @@ theorem two_pow_mul_iterate_T10 (k n : ℕ) :
     2 ^ k * T10^[k] n = decMult k n * n + decOffset k n := by
   sorry
 
-/-- **Lemma 11(b):** Exact rational intercept expansion
+/-- **Lemma 13(b) (`lem:affine-identity`):** Exact rational intercept expansion
 `B_k(n) / D_k(n) = ∑_{0 ≤ r < k, a_r(n) = 1} 2^r / D_{r+1}(n)`. -/
 theorem decOffset_div_decMult_eq_sum (k n : ℕ) :
     (decOffset k n : ℝ) / (decMult k n : ℝ) =
@@ -405,7 +405,7 @@ theorem decimal_two_odd_product_nonunique :
     wordMult (0 : Fin 5) [true, false, true] = 45 := by
   sorry
 
-/-- **Lemma 13(a):** Under the prefix multiplier floor `D_r(n) ≥ 2^{(1 - ε) r}` (`0 ≤ r ≤ j`)
+/-- **Lemma 15(a) (`lem:intercept-floor`):** Under the prefix multiplier floor `D_r(n) ≥ 2^{(1 - ε) r}` (`0 ≤ r ≤ j`)
 with `ε > 0`, the affine intercept satisfies `0 ≤ B_j(n) / D_j(n) ≤ j · 2^{ε j}`. -/
 theorem intercept_bound_of_mult_floor {n j : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hfloor : ∀ r ≤ j, (2 : ℝ) ^ ((1 - ε) * (r : ℝ)) ≤ (decMult r n : ℝ)) :
@@ -413,7 +413,7 @@ theorem intercept_bound_of_mult_floor {n j : ℕ} {ε : ℝ} (hε : 0 < ε)
     (decOffset j n : ℝ) / (decMult j n : ℝ) ≤ (j : ℝ) * (2 : ℝ) ^ (ε * (j : ℝ)) := by
   sorry
 
-/-- **Lemma 13(b):** If `n ≥ 1` satisfies `T10^[r] n ≥ n` for all `0 ≤ r ≤ j` and
+/-- **Lemma 15(b) (`lem:intercept-floor`):** If `n ≥ 1` satisfies `T10^[r] n ≥ n` for all `0 ≤ r ≤ j` and
 `n ≥ (2^ε - 1)⁻¹` (`ε > 0`), then `D_r(n) ≥ 2^{(1 - ε) r}` for every `0 ≤ r ≤ j`. -/
 theorem mult_floor_of_never_drops {n j : ℕ} {ε : ℝ}
     (hn : 1 ≤ n) (hε : 0 < ε)
@@ -441,12 +441,12 @@ theorem perron_word_weight_lower {v : Fin 5 → ℝ} {t H vmin vmax : ℝ}
   sorry
 
 /-- Every chart `c₁ : Fin 5` reaches every chart `c₂ : Fin 5` in at most 3 steps of the
-5-chart decimal automaton (`decimal-bellman.md`). -/
+5-chart decimal automaton (Paper 2 Section 2). -/
 theorem decimal_charts_strongly_connected (c₁ c₂ : Fin 5) :
     ∃ w : List Bool, w.length ≤ 3 ∧ wordChart c₁ w = c₂ := by
   sorry
 
-/-- **Irreducibility diagonal-constancy theorem (`decimal-bellman.md`):**
+/-- **Irreducibility diagonal-constancy theorem (Paper 2 Section 3.3):**
 If `P(c, 0), P(c, 1) > 0` with `P(c, 0) + P(c, 1) = 1`, and a potential `V : Fin 5 → ℝ`
 satisfies `P(c, 0) V(evenChart c) + P(c, 1) V(oddChart c) ≤ V c` on every chart `c`, then
 `V` is constant across all five charts. -/
@@ -457,7 +457,7 @@ theorem diagonal_potential_const_of_bellman {P : Fin 5 → Bool → ℝ} {V : Fi
     ∀ c₁ c₂ : Fin 5, V c₁ = V c₂ := by
   sorry
 
-/-- **Proposition 4(a) (Exact Perron Symmetry):** For EVERY real `t`, if `v : Fin 5 → ℝ` is a
+/-- **Proposition 4 (`prop:perron-symmetry`, Exact Perron Symmetry):** For EVERY real `t`, if `v : Fin 5 → ℝ` is a
 positive right eigenvector of `M_t` with eigenvalue `ρ > 0`
 (`∀ c, (1 / 2) · 2^(-t) · perronRowSum v t c = ρ · v c`), then:
 1. `1 - p_0(t) = p_1(t) = (2^(1 + t) · ρ)⁻¹`,
@@ -518,7 +518,7 @@ theorem sigma10_three_point_bracket :
     sigma10 < (517263295019 : ℝ) / 10 ^ 14 := by
   sorry
 
-/-- **Proposition 4(b) (`prop:perron-symmetry` part b):**
+/-- **Proposition 5 (`prop:chart-ceiling`):**
 1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
 2. At slice `δ = 0.00025`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`,
@@ -569,10 +569,11 @@ theorem bellman_base_odds_bounds (c : Fin 5) :
     |2 * baseProb c true - 1| < 19 / 100 := by
   sorry
 
-/-- **Primal Feasibility Theorem (`z_* ≥ 1.00088819`, `decimal-bellman.md`):**
+/-- **Primal Feasibility Theorem (`z_*(baseProb) ≥ 1.00088819`, Theorem 6):**
 The explicit positive symmetric 15-state potential `bellmanPrimalPot` satisfies all chart-pair
-Bellman inequalities at `z = 1.00088819` in `ℝ` (exact equalities on the 5 diagonal agreement
-rows and strict slack on all other rows). -/
+Bellman inequalities (`≤`) at `z = 1.00088819` in `ℝ` for the explicit test-vector branch law
+`baseProb := perronProb baseVecR (122 / 1129)` (non-strict `≤` in this compared statement;
+stricter off-diagonal slack is checked only in the internal rational helper `bellman_primal_rows_ok`). -/
 theorem bellman_primal_100088819 (i j : Fin 5) (m : Bool) :
     (0 : ℝ) < (bellmanPrimalPot (pairIdx i j) : ℝ) ∧
     (if m then (100088819 / 10 ^ 8 : ℝ) else 1) *
@@ -583,9 +584,10 @@ theorem bellman_primal_100088819 (i j : Fin 5) (m : Bool) :
       (bellmanPrimalPot (pairIdx i j) : ℝ) := by
   sorry
 
-/-- **Unconditional Dual Obstruction Theorem (`z_* < 1.00088820`, `decimal-bellman.md`):**
+/-- **Unconditional Dual Obstruction Theorem (infeasible for all `z ≥ 1.00088820`, giving `z_*(baseProb) ≤ 1.00088820`, Theorem 7):**
 For ANY `z ≥ 100088820 / 10^8`, NO positive chart-pair potential `V : Fin 5 → Fin 5 → ℝ`
-can satisfy the base-tilt `t = 122 / 1129` Bellman inequalities across all `(i, j, m)`. -/
+can satisfy the Bellman inequalities across all `(i, j, m)` for the explicit test-vector branch law
+`baseProb := perronProb baseVecR (122 / 1129)`. -/
 theorem bellman_dual_infeasible_100088820 {z : ℝ} (hz : (100088820 / 10 ^ 8 : ℝ) ≤ z)
     (V : Fin 5 → Fin 5 → ℝ) (hVpos : ∀ i j, 0 < V i j)
     (hfeas : ∀ (i j : Fin 5) (m : Bool),
@@ -597,7 +599,7 @@ theorem bellman_dual_infeasible_100088820 {z : ℝ} (hz : (100088820 / 10 ^ 8 : 
     False := by
   sorry
 
-/-- **Swap invariance of tracked carry residues (`decimal-carry-coupling.md`):**
+/-- **Swap invariance of tracked carry residues (Theorem 8 swap invariance, `thm:carry-law`):**
 Swapping `x` and `y` transforms `D · y = M · x + E` into `M · x = D · y + (-E)`, leaving
 both tracked residues `s = (M · D) mod 4` and `f = E mod 2` identically invariant. -/
 theorem swap_carry_state_invariant (D M E x y : ℤ) (hrel : D * y = M * x + E) :
@@ -630,7 +632,7 @@ theorem affine_step_carry_transition {D M E x y x' y' A B a b : ℤ}
     (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2 := by
   sorry
 
-/-- **Suffix-tilt (`u = 3/25`) uniform pressure certificate (`decimal-suffix-tilt.md`):**
+/-- **Suffix-tilt (`u = 3/25`) uniform pressure certificate (Lemma 17, `lem:suffix-pressure`):**
 On all five charts, `2^{-3/25} · perronRowSum suffixVecR (3/25) c / suffixVecR c < 2^{0.994888886}`. -/
 theorem suffix_tilt_pressure_cert (c : Fin 5) :
     (2 : ℝ) ^ (-(3 / 25 : ℝ)) * (perronRowSum suffixVecR (3 / 25 : ℝ) c / suffixVecR c) <
@@ -657,7 +659,7 @@ theorem carry_paired_tree_uniform_const {L : ℕ} (i j : Fin 5) (s f : Bool) (tr
     (carryVMax : ℝ) / (carryVMin : ℝ) < 103 / 100 := by
   sorry
 
-/-- **Inductive independent mismatch MGF bound (`decimal-paired-product.md`):**
+/-- **Inductive independent mismatch MGF bound (Lemma 19, `lem:mismatch-mgf`):**
 If every chart has `p_0 + p_1 = 1` and `|2 p_1 - 1| ≤ b`, then for every `w ∈ [0, 1]`,
 `pairedMismatchMGF P w L c₁ c₂ ≤ (1 - μ + μ w)^L` where `μ = (1 - b^2) / 2`. -/
 theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
@@ -670,7 +672,7 @@ theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
     pairedMismatchMGF P w L c₁ c₂ ≤ (1 - ((1 - b ^ 2) / 2) + ((1 - b ^ 2) / 2) * w) ^ L := by
   sorry
 
-/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (`decimal-paired-product.md`):**
+/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (Theorem 10, `thm:paired-slice`):**
 For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`
@@ -707,7 +709,7 @@ theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
                 len * A - a * b - ε * ρ - qε) / 2))) := by
   sorry
 
-/-- **Lemma 14 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
+/-- **Lemma 16 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
 for any `0 < τ < 1`, `ε, η, σ > 0` with `τ + η + ε + σ < 1`, and `C ≥ 1`, there exists `k₀`
 such that for all `k ≥ k₀`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, and every
 `r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, reduction modulo `2^r` is injective on the
@@ -747,7 +749,7 @@ theorem ouroboros_two_window_main
       (N_T X : ℝ) ≤ C * (X : ℝ) ^ (9947666 / 10 ^ 7 : ℝ)) := by
   sorry
 
-/-- **Proposition 10(a) (`prop:scales` part a):** All four ineffective Subspace scale benchmarks:
+/-- **Proposition 11 (`prop:scales`):** All four ineffective Subspace scale benchmarks:
 1. Ball-silence floor `k > 8 × 10^9` bits whenever `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
 2. Stage-1 counting witness at `k = 36,000,000,000`, `s = 22,713,482,485` (margin `∈ (0.1495, 0.1496)`);
 3. `δ = 0` upper-bound persistence `2^{10^{-9} k} < 12 k` at `k = 3.8 × 10^{10}`;
@@ -774,7 +776,7 @@ theorem subspace_scale_benchmarks :
          ε * k_w - (k_w + 18072) < (1496 : ℝ) / 10000) ∧
     -- (ii') δ = 0 persistence check 2^{ε k} < 12 k at k = 3.8 × 10^{10}
     ((2 : ℝ) ^ ((1 / 10 ^ 9 : ℝ) * 38000000000) < 12 * 38000000000) ∧
-    -- (iii) Sufficient applicability thresholds k = 5.5 × 10^{10} & k = 1.5 × 10^{11}
+    -- (iii) Numerical arithmetic inequalities at k = 5.5 × 10^{10} & k = 1.5 × 10^{11}
     (let ε : ℝ := 1 / 10 ^ 9
      let η : ℝ := 5627 / 10 ^ 7
      let k₅₅ : ℝ := 55000000000
@@ -787,7 +789,7 @@ theorem subspace_scale_benchmarks :
      8 / ds₁₅₀ < (1 - ε) * k₁₅₀) := by
   sorry
 
-/-- **Conjugate `k`-step affine formula (`c ≡ 1 (mod 10)`):**
+/-- **Odd-offset `T_c` `k`-step affine formula (`c ≡ 1 (mod 10)`):**
 `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 theorem two_pow_mul_iterate_Tc {c : ℕ} (hc : c % 10 = 1) (k n : ℕ) :
     2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n := by
@@ -820,7 +822,7 @@ theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}
     (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2 := by
   sorry
 
-/-- **Explicit cycles of `T_1`, `T_21`, and `T_31` (`prop:scales` part b):**
+/-- **Explicit cycles of `T_1`, `T_21`, and `T_31` (Proposition 12, `prop:tc-transfer`):**
 - `T_1`: fixed point `(1)` and 4-cycle `(5, 13, 20, 10)`.
 - `T_21`: fixed point `(21)`, non-scaled 6-cycle `(1, 11, 16, 8, 4, 2)`, and 4-cycle `(9, 51, 36, 18)`.
 - `T_31`: fixed point `(31)`, non-scaled 5-cycle `(1, 16, 8, 4, 2)`, and 7-cycle `(5, 28, 14, 7, 40, 20, 10)`. -/
@@ -835,7 +837,7 @@ theorem Tc_explicit_cycles :
       Tc 31 20 = 10 ∧ Tc 31 10 = 5) := by
   sorry
 
-/-- **Proposition 10(b) Asymptotic & Unified Master Theorem (`prop:scales` part b):**
+/-- **Proposition 12 Asymptotic & Unified Master Theorem (`prop:tc-transfer`):**
 Conditional solely on `SchlickeweiFivePlaceSubspace`, for EVERY positive integer `c ≡ 1 (mod 10)`:
 1. For all sufficiently large `k`, `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
 2. There exists `C > 0` such that `N_{T_c}(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/

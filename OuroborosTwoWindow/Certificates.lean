@@ -36,11 +36,11 @@ Coupling for Decimal Ouroboros*) inside the Lean 4 kernel with ZERO `sorry` and 
      row ratios `≤ R_* = 471195504462776601760919106403375529 / 472887959161064230500000000000000000`,
      and `-Real.logb 2 R_* > 0.00517263295017`.
    - Also proves the 4-copy and 6-copy binary atom dimension bounds `d_4 > 0.9981`, `d_6 > 0.99993`.
-3. **Exact two-sided 15-state Bellman bracket `1.00088819 ≤ z_* < 1.00088820` at `t = 122/1129`:**
+3. **Exact two-sided 15-state Bellman bounds for `baseProb := perronProb baseVecR (122/1129)` (feasible at `1.00088819`, infeasible for `z ≥ 1.00088820`, so `1.00088819 ≤ z_*(baseProb) ≤ 1.00088820` and every feasible `z < 1.00088820`):**
    - `bellman_base_odds_bounds`: exact `1129`-th power odds enclosure on all 5 charts, plus
      `|2 · baseProb c true - 1| < 19 / 100`.
    - `bellman_primal_100088819`: explicit 15-state positive symmetric potential certified on all
-     30 rows (5 diagonal equalities + 25 strict inequalities).
+     rows (`≤` in the compared statement; stricter off-diagonal slack in `bellman_primal_rows_ok`).
    - `bellman_dual_infeasible_100088820`: unconditional proof via symmetrization,
      `diagonal_potential_const_of_bellman`, and the 11-row positive dual obstruction that NO
      positive potential `V : Fin 5 → Fin 5 → ℝ` is feasible at any `z ≥ 1.00088820`.
@@ -324,7 +324,7 @@ theorem dec_logb2_lt_of_nat {a b num den : ℕ} (hb : 0 < b) (hba : b ≤ a) (hd
     mul_le_mul_of_nonneg_left hln2.le (by positivity)
   exact lt_of_le_of_lt hlog (lt_of_lt_of_le h1 h2)
 
-/-- **Suffix-tilt (`u = 3/25`) uniform pressure certificate (`decimal-suffix-tilt.md`):**
+/-- **Suffix-tilt (`u = 3/25`) uniform pressure certificate (Lemma 17, `lem:suffix-pressure`):**
 On all five charts, `2^{-3/25} · perronRowSum suffixVecR (3/25) c / suffixVecR c < 2^{0.994888886}`. -/
 theorem suffix_tilt_pressure_cert (c : Fin 5) :
     (2 : ℝ) ^ (-(3 / 25 : ℝ)) * (perronRowSum suffixVecR (3 / 25 : ℝ) c / suffixVecR c) <
@@ -508,7 +508,7 @@ theorem one_window_pressure_00517263295017 :
     linarith only [hlogb_lt]
   exact ⟨hrow_all, htheta, hd4, hd6⟩
 
-/-! ## 3. Exact 15-State Base-Tilt Bellman Bracket `1.00088819 ≤ z_* < 1.00088820` -/
+/-! ## 3. Exact 15-State Base-Tilt Bellman Bounds for `baseProb` (`1.00088819` feasible, `z ≥ 1.00088820` infeasible) -/
 
 theorem base_odds_pow1129_ok (c : Fin 5) :
     (baseOddLower12 c * baseVec (evenChart c)) ^ 1129 <
@@ -618,10 +618,11 @@ theorem bellman_primal_rows_ok :
     ∀ (i j : Fin 5) (m : Bool), checkBellmanPrimalRow i j m = true := by
   decide +kernel
 
-/-- **Primal Feasibility Theorem (`z_* ≥ 1.00088819`, `decimal-bellman.md`):**
+/-- **Primal Feasibility Theorem (`z_*(baseProb) ≥ 1.00088819`, Theorem 6):**
 The explicit positive symmetric 15-state potential `bellmanPrimalPot` satisfies all chart-pair
-Bellman inequalities at `z = 1.00088819` in `ℝ` (exact equalities on the 5 diagonal agreement
-rows and strict slack on all other rows). -/
+Bellman inequalities (`≤`) at `z = 1.00088819` in `ℝ` for the explicit test-vector branch law
+`baseProb := perronProb baseVecR (122 / 1129)` (non-strict `≤` in this compared statement;
+stricter off-diagonal slack is checked only in the internal rational helper `bellman_primal_rows_ok`). -/
 theorem bellman_primal_100088819 (i j : Fin 5) (m : Bool) :
     (0 : ℝ) < (bellmanPrimalPot (pairIdx i j) : ℝ) ∧
     (if m then (100088819 / 10 ^ 8 : ℝ) else 1) *
@@ -764,9 +765,9 @@ def dualCoeffInt (k : Fin 11) : ℤ :=
 theorem dual_coeffs_all_pos : ∀ k : Fin 11, 0 < dualCoeffInt k := by
   decide +kernel
 
-/-- **Unconditional Dual Obstruction Theorem (`z_* < 1.00088820`, `decimal-bellman.md`):**
+/-- **Unconditional Dual Obstruction Theorem (infeasible for all `z ≥ 1.00088820`, giving `z_*(baseProb) ≤ 1.00088820`, Theorem 7):**
 For ANY `z ≥ 100088820 / 10^8`, NO positive chart-pair potential `V : Fin 5 → Fin 5 → ℝ`
-can satisfy the base-tilt `t = 122 / 1129` Bellman inequalities across all `(i, j, m)`. -/
+can satisfy the Bellman inequalities across all `(i, j, m)` for `baseProb := perronProb baseVecR (122 / 1129)`. -/
 theorem bellman_dual_infeasible_100088820 {z : ℝ} (hz : (100088820 / 10 ^ 8 : ℝ) ≤ z)
     (V : Fin 5 → Fin 5 → ℝ) (hVpos : ∀ i j, 0 < V i j)
     (hfeas : ∀ (i j : Fin 5) (m : Bool),
@@ -1036,7 +1037,7 @@ theorem paired_product_log_bounds :
   · rw [hneg2]; norm_num at h3 ⊢; exact h3
   · rw [hneg4]; norm_num at h4 ⊢; exact h4
 
-/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (`decimal-paired-product.md`):**
+/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (Theorem 10, `thm:paired-slice`):**
 For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`

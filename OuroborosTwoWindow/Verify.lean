@@ -91,7 +91,7 @@ axioms `{propext, Classical.choice, Quot.sound}` (`0 sorry`, `0 admit`, `0 nativ
 #print axioms OuroborosTwoWindow.paired_product_log_bounds
 #print axioms OuroborosTwoWindow.paired_product_0052334_uniform_saving
 
--- PerronAndScales.lean (27 theorems)
+-- PerronAndScales.lean (29 theorems)
 #print axioms OuroborosTwoWindow.decOffset_div_decMult_eq_sum
 #print axioms OuroborosTwoWindow.intercept_bound_of_mult_floor
 #print axioms OuroborosTwoWindow.mult_floor_of_never_drops

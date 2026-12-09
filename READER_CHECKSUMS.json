@@ -1,14 +1,78 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "668ace283371283250e04c9e54e5b8f106fd05c324b9902a483dc1507e26c8f6",
-      "source_lines": 10,
-      "reader_sha256": "8d47d6f3f9b3b5da2cd952e28d8ae3f89b70f1c5e1d36600abb6b064c2712b46",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
+      "path": "Challenge.lean",
+      "source_sha256": "cacff81b4aeea11b6e6ae3c06d3666c966e549b786b8dbda189664bcbabe3ae8",
+      "source_lines": 853,
+      "reader_sha256": "cacff81b4aeea11b6e6ae3c06d3666c966e549b786b8dbda189664bcbabe3ae8",
+      "reader_lines": 853,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e7ef506b28eb575d544c5940cbd506e4b03fce953f03de7a94652710e4f71fd4"
+    },
+    {
+      "path": "OuroborosTwoWindow/CarryAutomaton.lean",
+      "source_sha256": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15",
+      "source_lines": 573,
+      "reader_sha256": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15",
+      "reader_lines": 573,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f9ef27e8cddaf01a732ea757525e863597f8f9f573c5e56953f09ae8474db826"
+    },
+    {
+      "path": "OuroborosTwoWindow/Certificates.lean",
+      "source_sha256": "b9bdbdf3cbbfd5cd4ed87812346cbe1a10d3299f8add1b671955fdf0cb3f855f",
+      "source_lines": 1223,
+      "reader_sha256": "b9bdbdf3cbbfd5cd4ed87812346cbe1a10d3299f8add1b671955fdf0cb3f855f",
+      "reader_lines": 1223,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "92dd44f87aa8ea84120549e95f07582c00e638d489e48248612e087d5b304632"
+    },
+    {
+      "path": "OuroborosTwoWindow/ChartCoding.lean",
+      "source_sha256": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+      "source_lines": 692,
+      "reader_sha256": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+      "reader_lines": 692,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f7c9ab7883aae35f5f6672764523800fe6208b0fb21051a1276b7e54822aedac"
+    },
+    {
+      "path": "OuroborosTwoWindow/Defs.lean",
+      "source_sha256": "7104de2c847eae012a0aea046ea869d2892da9e5391189053c3df3c6f91e86b9",
+      "source_lines": 364,
+      "reader_sha256": "7104de2c847eae012a0aea046ea869d2892da9e5391189053c3df3c6f91e86b9",
+      "reader_lines": 364,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4dabe49a5797ed5b0536c673b0c26f24596f768fc640ff4c443fda5751eecd89"
+    },
+    {
+      "path": "OuroborosTwoWindow/PerronAndScales.lean",
+      "source_sha256": "27631c3daae81fe24d60f31ba852cf84714248dde7ec8503030f4555c0464694",
+      "source_lines": 2228,
+      "reader_sha256": "27631c3daae81fe24d60f31ba852cf84714248dde7ec8503030f4555c0464694",
+      "reader_lines": 2228,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "2739b21c6a034ceced73610ace9c11b56d5cadd6eaf663a6b8f15e71a6af3384"
+    },
+    {
+      "path": "OuroborosTwoWindow/TwoWindowMain.lean",
+      "source_sha256": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261",
+      "source_lines": 3952,
+      "reader_sha256": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261",
+      "reader_lines": 3952,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fd88b30080da2bdb87626cd5b91118c0f245722c95a5fd5603ccca550a25924f"
+    },
+    {
+      "path": "OuroborosTwoWindow/Verify.lean",
+      "source_sha256": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725",
+      "source_lines": 128,
+      "reader_sha256": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725",
+      "reader_lines": 128,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e573867170a96e10a0e384075d5c69e17338601d9de26c1e348992ae581031c9"
     },
     {
       "path": "OuroborosTwoWindow/fidelity-packet.json",
@@ -20,25 +84,25 @@
     },
     {
       "path": "OuroborosTwoWindow/fidelity.json",
-      "source_sha256": "e8120c4c177876590eb1694628c55fc0ed82153aafda063d3ee9a47c6e59f1ab",
-      "source_lines": 858,
-      "reader_sha256": "da18bd6d2ded69e7ec10ea86967632085796d3731e288c97577b2605ee35b34d",
-      "reader_lines": 800,
-      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
-    },
-    {
-      "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "71dfa166692d29637fa2cc9de5dde697ac4513bcf92bba29c0ac6544f8c225e2",
-      "source_lines": 5176,
-      "reader_sha256": "91fa7ee5dde634c11378b0f94b3765b4863160d8203cf4aff5a86cb9d43cdc3c",
-      "reader_lines": 5150,
+      "source_sha256": "a6151384d38b8acabd7de7dd5a2104745e44c7ec934bde97c3adb4be22be8c7c",
+      "source_lines": 869,
+      "reader_sha256": "07e467edda3dfa0e40c5268de1b4386fd70153771614011f12eeb25de8cd3f6d",
+      "reader_lines": 802,
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "OuroborosTwoWindow/receipt.json",
+      "source_sha256": "4374dff52d301c2e61d87d651369ec415065b5ae0a04cd052e64711127437182",
+      "source_lines": 5378,
+      "reader_sha256": "478852abe3699f81234c9e031865db814a9620494479fdd4fab2997d19e0c186",
+      "reader_lines": 5156,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
       "path": "README.md",
-      "source_sha256": "31a9eb409afd0c52b0d00d48881138a99b1ef8efc70c839d552cef7be80f6091",
+      "source_sha256": "60306c6c0e54a976f78defe8cb76c05ac8dcf803400c3b19434f30ad4ac2193d",
       "source_lines": 40,
-      "reader_sha256": "539bdfec46d3cafcc6adadbd170aa34533e74b7902163ba3443df0c9b6b3e784",
+      "reader_sha256": "de5232f7bf0bb885814f9f5d81ff872808a4e07fdcaceaf4d50e861ce0e9b3bd",
       "reader_lines": 42,
       "summary": "reader checksum note added"
     },

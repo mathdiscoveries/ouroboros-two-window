@@ -12,19 +12,19 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-!
-# Perron Symmetry, Three-Point `σ₁₀` Bracket, Intercept Floor, Chart-Only Wall, & Conjugate `T_c`
+# Perron Symmetry, Three-Point `σ₁₀` Bracket, Intercept Floor, Chart-Only Wall, & Odd-Offset `T_c`
 
 Upgrades every unconditional proposition and lemma of Paper 2 (*Two-Window Passage and Correlated
 2-Adic Carry Coupling for Decimal Ouroboros*) into pure-kernel Lean 4 (`0 sorry`, `0 native_decide`,
 standard axioms only):
 
-1. **Lemma 11(b) & Lemma 13 (`decOffset_div_decMult_eq_sum`, `intercept_bound_of_mult_floor`,
+1. **Lemma 13(b) & Lemma 15 (`decOffset_div_decMult_eq_sum`, `intercept_bound_of_mult_floor`,
    `mult_floor_of_never_drops`):**
    - Exact rational intercept expansion `B_k(n) / D_k(n) = ∑_{r < k, a_r = 1} 2^r / D_{r+1}(n)`.
    - Intercept bound `0 ≤ B_j(n) / D_j(n) ≤ j · 2^{ε j}` under multiplier floor `D_r ≥ 2^{(1-ε) r}`.
    - Never-dropping floor: `T10^[r] n ≥ n` (`0 ≤ r ≤ j`) and `n ≥ (2^ε - 1)⁻¹` imply
      `D_r(n) ≥ 2^{(1-ε) r}`.
-2. **Proposition 4(a) (`perron_symmetry_p0_p1_eq_one`):**
+2. **Proposition 4 (`perron_symmetry_p0_p1_eq_one`):**
    - For every real `t`, every positive right eigenvector `v` of `M_t` with eigenvalue `ρ > 0`
      satisfies `1 - p_0(t) = p_1(t) = 1 / (2^{1+t} ρ)`, `p_0(t) + p_1(t) = 1`, and unit Hellinger
      affinity `√(p_0 (1 - p_1)) + √((1 - p_0) p_1) = 1` identically.
@@ -35,15 +35,15 @@ standard axioms only):
      convexity of `t ↦ perronRadius t`, and the three-point convexity enclosure
      `0.0051726329501765 < sigma10 < 0.00517263295019` using 23-digit unimodular 5-term `atanh`
      prime logs and a 15-term MVT Taylor `exp` enclosure.
-4. **Proposition 4(b) (`chart_only_slice_ceiling`):**
+4. **Proposition 5 (`chart_only_slice_ceiling`):**
    - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, chart-only slice gain caps at `δ = 0.00025`
      (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
-5. **Proposition 10(a) & 10(b) unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
+5. **Propositions 11 & 12 unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
    - Ball-silence floor `k > 8 × 10^9`, counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
      `δ = 0` persistence at `k = 3.8 × 10^{10}`, and numerical arithmetic inequalities at
      `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}` (not an explicit onset threshold of the
      asymptotic wrap-separation theorem, whose `H₀` in `SchlickeweiFivePlaceSubspace` is existential).
-   - Conjugate maps `Tc c` (`c ≡ 1 (mod 10)`): identical 5-chart transitions, `k`-step affine formula
+   - Odd-offset maps `Tc c` (`c ≡ 1 (mod 10)`): identical 5-chart transitions, `k`-step affine formula
      `2^k T_c^k(n) = D_k n + c B_k`, exact modulo-`5 · 2^k` coding bijection, never-dropping floor,
      exact carry-step invariance, and verified cycles of `T_1`, `T_21`, and `T_31`.
 -/
@@ -52,9 +52,9 @@ standard axioms only):
 
 namespace OuroborosTwoWindow
 
-/-! ## 1. Lemma 11(b) & Lemma 13: Intercept Expansion, Intercept Bound, & Never-Dropping Floor -/
+/-! ## 1. Lemma 13(b) & Lemma 15: Intercept Expansion, Intercept Bound, & Never-Dropping Floor -/
 
-/-- **Lemma 11(b):** Exact rational intercept expansion
+/-- **Lemma 13(b) (`lem:affine-identity`):** Exact rational intercept expansion
 `B_k(n) / D_k(n) = ∑_{0 ≤ r < k, a_r(n) = 1} 2^r / D_{r+1}(n)`. -/
 theorem decOffset_div_decMult_eq_sum (k n : ℕ) :
     (decOffset k n : ℝ) / (decMult k n : ℝ) =
@@ -78,7 +78,7 @@ theorem decOffset_div_decMult_eq_sum (k n : ℕ) :
       · simp only [↓reduceIte, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
         rw [add_div, mul_div_mul_right _ _ ha_pos.ne']
 
-/-- **Lemma 13(a):** Under the prefix multiplier floor `D_r(n) ≥ 2^{(1 - ε) r}` (`0 ≤ r ≤ j`)
+/-- **Lemma 15(a) (`lem:intercept-floor`):** Under the prefix multiplier floor `D_r(n) ≥ 2^{(1 - ε) r}` (`0 ≤ r ≤ j`)
 with `ε > 0`, the affine intercept satisfies `0 ≤ B_j(n) / D_j(n) ≤ j · 2^{ε j}`. -/
 theorem intercept_bound_of_mult_floor {n j : ℕ} {ε : ℝ} (hε : 0 < ε)
     (hfloor : ∀ r ≤ j, (2 : ℝ) ^ ((1 - ε) * (r : ℝ)) ≤ (decMult r n : ℝ)) :
@@ -116,7 +116,7 @@ theorem intercept_bound_of_mult_floor {n j : ℕ} {ε : ℝ} (hε : 0 < ε)
     _ = (j : ℝ) * (2 : ℝ) ^ (ε * (j : ℝ)) := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
-/-- **Lemma 13(b):** If `n ≥ 1` satisfies `T10^[r] n ≥ n` for all `0 ≤ r ≤ j` and
+/-- **Lemma 15(b) (`lem:intercept-floor`):** If `n ≥ 1` satisfies `T10^[r] n ≥ n` for all `0 ≤ r ≤ j` and
 `n ≥ (2^ε - 1)⁻¹` (`ε > 0`), then `D_r(n) ≥ 2^{(1 - ε) r}` for every `0 ≤ r ≤ j`. -/
 theorem mult_floor_of_never_drops {n j : ℕ} {ε : ℝ}
     (hn : 1 ≤ n) (hε : 0 < ε)
@@ -206,9 +206,9 @@ theorem mult_floor_of_never_drops {n j : ℕ} {ε : ℝ}
     congr 1; ring
   rwa [hexp] at hdiv
 
-/-! ## 2. Proposition 4(a): Exact Perron Symmetry `1 - p_0(t) = p_1(t) = 1 / (2^{1+t} ρ)` -/
+/-! ## 2. Proposition 4: Exact Perron Symmetry `1 - p_0(t) = p_1(t) = 1 / (2^{1+t} ρ)` -/
 
-/-- **Proposition 4(a) (Exact Perron Symmetry):** For EVERY real `t`, if `v : Fin 5 → ℝ` is a
+/-- **Proposition 4 (`prop:perron-symmetry`, Exact Perron Symmetry):** For EVERY real `t`, if `v : Fin 5 → ℝ` is a
 positive right eigenvector of `M_t` with eigenvalue `ρ > 0`
 (`∀ c, (1 / 2) · 2^(-t) · perronRowSum v t c = ρ · v c`), then:
 1. `1 - p_0(t) = p_1(t) = (2^(1 + t) · ρ)⁻¹`,
@@ -1455,7 +1455,7 @@ theorem sigma10_three_point_bracket :
     Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by norm_num) hinf_ge
   exact ⟨by linarith, by linarith⟩
 
-/-! ## 4. Proposition 4(b): Chart-Only Slice Ceiling (`< 3.001 × 10⁻⁵`) & Soft-Lift `0.00519874` -/
+/-! ## 4. Proposition 5: Chart-Only Slice Ceiling (`< 3.001 × 10⁻⁵`) & Soft-Lift `0.00519874` -/
 
 private def wallVec10 (c : Fin 5) : ℕ :=
   match c.val with
@@ -1489,7 +1489,7 @@ private def wallFl12 (c : Fin 5) : ℕ :=
   | 3 => 1140918311614
   | _ => 1301694593777
 
-/-- **Proposition 4(b) (`prop:perron-symmetry` part b):**
+/-- **Proposition 5 (`prop:chart-ceiling`):**
 1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
 2. At slice `δ = 0.00025`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`,
@@ -1730,9 +1730,9 @@ theorem chart_only_slice_ceiling :
   · have hmax : max (0 : ℝ) (24167 / 10 ^ 8) = 24167 / 10 ^ 8 := max_eq_right (by norm_num)
     rw [hmax]; dsimp [θ, H_base, t_base]; constructor <;> linarith [hlz_lo, hh2_soft]
 
-/-! ## 5. Proposition 10(a) & 10(b) Unconditional: Scale Benchmarks, Conjugate `T_c` Invariance, & Cycles -/
+/-! ## 5. Propositions 11 & 12 Unconditional: Scale Benchmarks, Odd-Offset `T_c` Transfer, & Cycles -/
 
-/-- **Proposition 10(a) (`prop:scales` part a):** All four ineffective Subspace scale benchmarks:
+/-- **Proposition 11 (`prop:scales`):** All four ineffective Subspace scale benchmarks:
 1. Ball-silence floor `k > 8 × 10^9` bits whenever `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
 2. Stage-1 counting witness at `k = 36,000,000,000`, `s = 22,713,482,485` (margin `∈ (0.1495, 0.1496)`);
 3. `δ = 0` upper-bound persistence `2^{10^{-9} k} < 12 k` at `k = 3.8 × 10^{10}`;
@@ -1808,7 +1808,7 @@ theorem subspace_scale_benchmarks :
     have hexp : (1 / 10 ^ 9 : ℝ) * 38000000000 = (38 : ℕ) := by norm_num
     rw [hexp, Real.rpow_natCast]
     norm_num
-  · -- (iii) Sufficient applicability thresholds
+  · -- (iii) Numerical arithmetic inequalities at k = 5.5 × 10^{10} & k = 1.5 × 10^{11}
     have h55_eq : Real.logb 2 (96 * (55000000000 : ℝ)) =
         42 + Real.logb 2 ((5280000000000 : ℝ) / 4398046511104) := by
       have hm : (96 : ℝ) * 55000000000 = (2 : ℝ) ^ (42 : ℕ) * ((5280000000000 : ℝ) / 4398046511104) := by
@@ -1832,7 +1832,7 @@ theorem subspace_scale_benchmarks :
     · rw [h55_eq]; norm_num at h55_hi ⊢; linarith
     · rw [h150_eq]; norm_num at h150_hi ⊢; linarith
 
-/-! ### 5.1. Conjugate Decimal Family `T_c` (`c ≡ 1 (mod 10)`) -/
+/-! ### 5.1. Odd-Offset Decimal Family `T_c` (`c ≡ 1 (mod 10)`) -/
 
 theorem Tc_one_eq_T10 : Tc 1 = T10 := rfl
 
@@ -1896,7 +1896,7 @@ theorem decMultC_odd (c k n : ℕ) : decMultC c k n % 2 = 1 := by
 theorem decMultC_pos (c k n : ℕ) : 0 < decMultC c k n := by
   have := decMultC_odd c k n; omega
 
-/-- **Conjugate `k`-step affine formula (`c ≡ 1 (mod 10)`):**
+/-- **Odd-offset `T_c` `k`-step affine formula (`c ≡ 1 (mod 10)`):**
 `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 theorem two_pow_mul_iterate_Tc {c : ℕ} (hc : c % 10 = 1) (k n : ℕ) :
     2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n := by
@@ -2210,7 +2210,7 @@ theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}
   have hnext_f : (E' * D') % 2 = ((B * o + b - s' * a) / 2) % 2 := by omega
   exact ⟨hb, hD', hM', hnum_even, hrel', hs'_eq, hshift_even, hnext_f⟩
 
-/-- **Explicit cycles of `T_1`, `T_21`, and `T_31` (`prop:scales` part b):**
+/-- **Explicit cycles of `T_1`, `T_21`, and `T_31` (Proposition 12, `prop:tc-transfer`):**
 - `T_1`: fixed point `(1)` and 4-cycle `(5, 13, 20, 10)`.
 - `T_21`: fixed point `(21)`, non-scaled 6-cycle `(1, 11, 16, 8, 4, 2)`, and 4-cycle `(9, 51, 36, 18)`.
 - `T_31`: fixed point `(31)`, non-scaled 5-cycle `(1, 16, 8, 4, 2)`, and 7-cycle `(5, 28, 14, 7, 40, 20, 10)`. -/

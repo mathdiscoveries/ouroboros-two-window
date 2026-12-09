@@ -18,8 +18,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # 60-State Decimal Carry Automaton, Affine Swap Invariance, & `z = 1.002064` Certificate
 
-Formalizes the core carry-coupling engine of Paper 2 (`decimal-carry-coupling.md`,
-`check_decimal_carry_coupling.py`, `check_decimal_suffix_tilt.py`):
+Formalizes the core carry-coupling engine of Paper 2 (Theorem 8, Lemma 17,
+Lemma 18, and Theorem 9):
 
 1. **Exact 2-adic affine-step and swap invariance in `ℤ`:**
    - `odd_sq_mod_four`: every odd integer satisfies `a^2 ≡ 1 (mod 4)`.
@@ -62,7 +62,7 @@ theorem parent_lift_in_pair {E D : ℤ} (hD : D % 2 = 1) :
     rw [Int.mul_emod, hD, mul_one, Int.emod_emod]
   omega
 
-/-- **Swap invariance of tracked carry residues (`decimal-carry-coupling.md`):**
+/-- **Swap invariance of tracked carry residues (Theorem 8 swap invariance, `thm:carry-law`):**
 Swapping `x` and `y` transforms `D · y = M · x + E` into `M · x = D · y + (-E)`, leaving
 both tracked residues `s = (M · D) mod 4` and `f = E mod 2` identically invariant. -/
 theorem swap_carry_state_invariant (D M E x y : ℤ) (hrel : D * y = M * x + E) :
@@ -510,7 +510,7 @@ theorem carry_bellman_real_row (i j : Fin 5) (sIsThree flip oHigh : Bool) :
 
 /-! ## 4. Inductive Paired-Tree Mismatch Bound -/
 
-/-- **Inductive Paired-Tree Carry Bound (`decimal-carry-coupling.md`):**
+/-- **Inductive Paired-Tree Carry Bound (Theorem 9, `thm:carry-tree`):**
 For EVERY depth `L`, EVERY initial carry state `(i, j, s, f)`, and EVERY shared-carry lift
 tree `tree : CarryTree L`:
 `carryTreeSum i j s f tree ≤ V(i, j, s, f) / V_min ≤ V_max / V_min`. -/
