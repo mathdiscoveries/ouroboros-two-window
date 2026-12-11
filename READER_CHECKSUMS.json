@@ -3,69 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": "Challenge.lean",
-      "source_sha256": "36445faf0b838e5d73f1f5ade5234f9ec8f224ba10f7ffd35fa286f786842566",
-      "source_lines": 863,
-      "reader_sha256": "36445faf0b838e5d73f1f5ade5234f9ec8f224ba10f7ffd35fa286f786842566",
-      "reader_lines": 863,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "cacff81b4aeea11b6e6ae3c06d3666c966e549b786b8dbda189664bcbabe3ae8"
-    },
-    {
-      "path": "OuroborosTwoWindow/CarryAutomaton.lean",
-      "source_sha256": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
-      "source_lines": 578,
-      "reader_sha256": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
-      "reader_lines": 578,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15"
-    },
-    {
-      "path": "OuroborosTwoWindow/Certificates.lean",
-      "source_sha256": "5bd9d11247021c1bf1e0003a1b24ea547efcc593daeea09a5699d88eddfc8832",
-      "source_lines": 1227,
-      "reader_sha256": "5bd9d11247021c1bf1e0003a1b24ea547efcc593daeea09a5699d88eddfc8832",
-      "reader_lines": 1227,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "b9bdbdf3cbbfd5cd4ed87812346cbe1a10d3299f8add1b671955fdf0cb3f855f"
-    },
-    {
-      "path": "OuroborosTwoWindow/Defs.lean",
-      "source_sha256": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-      "source_lines": 369,
-      "reader_sha256": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-      "reader_lines": 369,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "7104de2c847eae012a0aea046ea869d2892da9e5391189053c3df3c6f91e86b9"
-    },
-    {
-      "path": "OuroborosTwoWindow/PerronAndScales.lean",
-      "source_sha256": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
-      "source_lines": 2229,
-      "reader_sha256": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
-      "reader_lines": 2229,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "27631c3daae81fe24d60f31ba852cf84714248dde7ec8503030f4555c0464694"
-    },
-    {
-      "path": "OuroborosTwoWindow/Sanity.lean",
-      "source_sha256": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
-      "source_lines": 458,
-      "reader_sha256": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
-      "reader_lines": 458,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0"
-    },
-    {
-      "path": "OuroborosTwoWindow/TwoWindowMain.lean",
-      "source_sha256": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
-      "source_lines": 3954,
-      "reader_sha256": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
-      "reader_lines": 3954,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261"
-    },
-    {
       "path": "OuroborosTwoWindow/fidelity-packet.json",
       "source_sha256": "4029f1f011cb933fba476ddcf9049267d46e0f9e1d8b904bd4c8f65dfff4258b",
       "source_lines": 1267,
