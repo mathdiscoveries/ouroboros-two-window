@@ -21,6 +21,15 @@
       "dossier_sha256": "5bd9d11247021c1bf1e0003a1b24ea547efcc593daeea09a5699d88eddfc8832"
     },
     {
+      "path": "OuroborosTwoWindow/TwoWindowMain.lean",
+      "source_sha256": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
+      "source_lines": 3954,
+      "reader_sha256": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
+      "reader_lines": 3954,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435"
+    },
+    {
       "path": "OuroborosTwoWindow/fidelity-packet.json",
       "source_sha256": "4029f1f011cb933fba476ddcf9049267d46e0f9e1d8b904bd4c8f65dfff4258b",
       "source_lines": 1267,
@@ -30,17 +39,17 @@
     },
     {
       "path": "OuroborosTwoWindow/fidelity.json",
-      "source_sha256": "c37bf13558606d3cd8d45de5d89f31b84afd21830eb837f28c6dae87f3afe059",
-      "source_lines": 904,
-      "reader_sha256": "59b10cd74cc2bbc5d42e48d10f506171c2468c169753774391ea92fb3d9c6251",
+      "source_sha256": "436f11fcad16f432e4741ea038672d6068311bc1ae29f740aa129144c3814195",
+      "source_lines": 915,
+      "reader_sha256": "103a0338dfb3a3ed8a9e24f14c08da21d87dacff2fb63cab670dab7b256efd6f",
       "reader_lines": 803,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "976f664d8f02b85dfa76ebac2e07b0212d7e8db18f071fbcebec10d4078a23b8",
+      "source_sha256": "38359066fb6e7f82cf9d851a0381eadb38ab363c095f129aad5296da7db56fa9",
       "source_lines": 5933,
-      "reader_sha256": "250bde260a2b6c5f51d0065355e6b439a90a036ee9324e1d85f049b66f256b0b",
+      "reader_sha256": "6ee9d0f88bcefe3c62cc5cb814559aea9ca5598a06726bb2e9e3e9e8232c219d",
       "reader_lines": 5260,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -54,10 +63,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "9a4aace66f587b521d234595845f6b64c50b549c3386d274d0a8f4d61d6315b1",
-      "source_lines": 356,
-      "reader_sha256": "7f30c1ceb92bee3d63d4a0d8ee58241cc2eb33d3f06cc72fbd9df60191b82cc9",
-      "reader_lines": 356,
+      "source_sha256": "7ca4189ea7cd91acd968d6104291e0f3817965a73ab3552e8b0de2a48f97dfde",
+      "source_lines": 361,
+      "reader_sha256": "6a617236d0a0df412fa97dcb268f92efcd4ba807b157fc6e1b533423a0b58411",
+      "reader_lines": 361,
       "summary": "standalone reader metadata export"
     },
     {

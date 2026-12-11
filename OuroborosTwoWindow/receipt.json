@@ -1105,7 +1105,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OuroborosTwoWindow/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "6b9dd361ee50fb3d0812b1c3f77754f4cae8c6a52cc66eca83d7f0d2af520326",
+  "sources_sha256": "6af6430ee9b57fbd6e6f29779b2b8736e3f06c9008851df7d5013e8fcdb3e670",
   "per_file_sha256": {
     "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
     "OuroborosTwoWindow/CarryAutomaton.lean": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
@@ -1114,7 +1114,7 @@
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
     "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
     "OuroborosTwoWindow/Sanity.lean": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
-    "OuroborosTwoWindow/TwoWindowMain.lean": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
+    "OuroborosTwoWindow/TwoWindowMain.lean": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
     "OuroborosTwoWindow/Verify.lean": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725"
   },
   "inputs_sha256": {
@@ -1125,7 +1125,7 @@
     "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
     "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
-    "OuroborosTwoWindow/TwoWindowMain.lean": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
+    "OuroborosTwoWindow/TwoWindowMain.lean": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e"
   },

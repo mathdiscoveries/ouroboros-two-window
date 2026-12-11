@@ -45,11 +45,16 @@ sources:
       systems. Formalizes the version 4 proof pipeline across 36 compared theorems
       in pure-kernel Lean 4 (33 unconditional theorems and 3 asymptotic theorems
       parameterized explicitly by SchlickeweiFivePlaceSubspace, never
-      axiomatized), with Theorem 2's 4-/6-copy inequalities certified as direct
-      scalar numerical bounds and Theorem 9's translated-suffix pairing proved
-      internally in TwoWindowMain.lean alongside the compared shared-lift tree
-      bound carry_paired_tree_uniform_const. No human mathematician has yet
-      refereed the proof.
+      axiomatized): 15 of 19 paper claims are formalized in full, Theorem 2 is
+      partial at the paper level (one_window_pressure_00517263295017 certifies
+      the pressure bound and the two scalar 4-/6-copy numerical inequalities
+      directly without a separate multi-copy residue atom-dimension bridge),
+      Theorem 9's translated-suffix pairing is proved internally in
+      TwoWindowMain.lean alongside the compared shared-lift tree bound
+      carry_paired_tree_uniform_const, and Lemma 16, Theorem 1, and the
+      asymptotic part of Proposition 12 are parameterized explicitly by
+      SchlickeweiFivePlaceSubspace. No human mathematician has yet refereed the
+      proof.
   - title: "The quantitative Subspace Theorem for number fields"
     authors:
       - "Hans Peter Schlickewei"

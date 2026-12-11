@@ -16,10 +16,10 @@ import Mathlib.Tactic
 /-!
 # Five-Place Wrap Separation, Carry-Tree Pairing, & Main Stopping-Time Theorems
 
-Completes the full pure-kernel Lean 4 formalization of Paper 2 (*Two-Window Passage and Correlated
-2-Adic Carry Coupling for Decimal Ouroboros*), parameterized solely by the explicit external
-literature hypothesis `SchlickeweiFivePlaceSubspace` (Schlickewei 1992, Compositio Math. 82,
-pp. 245–247, eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized):
+Formalizes the wrap-separation, carry-tree pairing, and main stopping-time theorems of Paper 2
+(*Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros*), parameterized
+solely by `SchlickeweiFivePlaceSubspace` (Schlickewei 1992, Compositio Math. 82, pp. 245–247,
+eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized; full scope in `BARRIERS.md`):
 
 1. **Five-place `{∞, 2, 3, 5, 7}` linear-form product & Lemma 16 (`five_place_wrap_separation`):**
    - `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`,
