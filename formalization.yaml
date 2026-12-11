@@ -99,7 +99,7 @@ status:
     Lean 4 and Mathlib formalization (OuroborosTwoWindow, 6 library modules
     under OuroborosTwoWindow/ — Defs plus 5 proof modules — along with root
     OuroborosTwoWindow, Sanity, Verify, Challenge, and Solution: 11 .lean files,
-    100 #print axioms declarations in Verify.lean, zero sorry outside
+    100 #print axioms theorems explicitly queried in Verify.lean, zero sorry outside
     Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms
     only). Formalizes all 19 numbered claims of version 3 (12 main + 7 supporting) across 36 compared
     theorems: 33 unconditional theorems covering 5-chart coding, intercept
@@ -230,8 +230,9 @@ alignment:
     - name: "chart_only_slice_ceiling"
       informal: >-
         Proposition 5: lower pressure witnesses at t = 1/10 and 3/25,
-        chart-only slice gains at delta = 0.00025 (< 3.001e-5, < 2.932e-5, < 0),
-        and soft-lift saving > 0.00519874.
+        chart-only slice gains evaluated on the zero-prefix-excess slice
+        delta = 0.00025 and d_r = 0 (Proposition 5(b): direct < 3.001e-5,
+        far-pair < 2.932e-5, close-pair < 0), and soft-lift saving > 0.00519874.
     - name: "bellman_base_odds_bounds"
       informal: >-
         Section 3.3: exact 10^-12 probability enclosures on all 5 charts for
@@ -293,8 +294,8 @@ alignment:
     - name: "subspace_scale_benchmarks"
       informal: >-
         Proposition 11: numerical arithmetic scale benchmarks — ball-silence
-        floor k > 8e9, Stage-1 witness margin in (0.1495, 0.1496) at k = 3.6e10,
-        delta = 0 persistence at k = 3.8e10, and arithmetic inequalities at
+        floor k > 8e9 for delta_S > 0 and N > 0, Stage-1 witness margin in
+        (0.1495, 0.1496) at k = 3.6e10, delta = 0 persistence at k = 3.8e10, and arithmetic inequalities at
         k = 5.5e10 and k = 1.5e11 (certifying the stated numerical inequalities,
         not an explicit onset threshold of the asymptotic wrap-separation
         theorem whose height cutoff H_0 in SchlickeweiFivePlaceSubspace is

@@ -4148,14 +4148,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OuroborosTwoWindow/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "e1895f009ce9cf1758faa32840ace63ef3347abe354f6fc6df92b70340c57a80",
+  "sources_sha256": "dcf1fefe0e758a2c43e8a39650b51dca52018b2f3d65a83593f89bdd9c8427f9",
   "per_file_sha256": {
     "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
     "OuroborosTwoWindow/CarryAutomaton.lean": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
     "OuroborosTwoWindow/Certificates.lean": "5bd9d11247021c1bf1e0003a1b24ea547efcc593daeea09a5699d88eddfc8832",
     "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-    "OuroborosTwoWindow/PerronAndScales.lean": "fb7c03f3e2d62d2c3176055a8e7fd145e76b0f10a637a7eca29d756df99ada84",
+    "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
     "OuroborosTwoWindow/Sanity.lean": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
     "OuroborosTwoWindow/TwoWindowMain.lean": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
     "OuroborosTwoWindow/Verify.lean": "52e70aa7525c6edabc52cb0a83c0191ccc8dfd9ced520a96598dce2ba996a725"
@@ -4167,7 +4167,7 @@
     "OuroborosTwoWindow/Certificates.lean": "5bd9d11247021c1bf1e0003a1b24ea547efcc593daeea09a5699d88eddfc8832",
     "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-    "OuroborosTwoWindow/PerronAndScales.lean": "fb7c03f3e2d62d2c3176055a8e7fd145e76b0f10a637a7eca29d756df99ada84",
+    "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
     "OuroborosTwoWindow/TwoWindowMain.lean": "e7edaaffe70ef92f2c6d679fa2036f7665ef975acbafbc6266bd2f10b7760435",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e"

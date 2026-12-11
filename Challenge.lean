@@ -528,8 +528,8 @@ theorem sigma10_three_point_bracket :
 /-- **Proposition 5 (`prop:chart-ceiling`):**
 1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
-2. At slice `δ = 0.00025`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`,
-   and `σ₁₀ < 0.00517263295019`, the chart-only slice gains satisfy:
+2. On the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), with `τ_lo = 0.47`,
+   `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`, and `σ₁₀ < 0.00517263295019`, the chart-only gains satisfy:
    - direct gain `< 0.00003001`,
    - far-pair gain `< 0.00002932`,
    - close-pair gain `< 0`.
@@ -759,7 +759,7 @@ theorem ouroboros_two_window_main
   sorry
 
 /-- **Proposition 11 (`prop:scales`):** All four ineffective Subspace scale benchmarks:
-1. Ball-silence floor `k > 8 × 10^9` bits whenever `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
+1. Ball-silence floor `k > 8 × 10^9` bits for all reals `δ_S > 0`, `N > 0`, and `k` satisfying `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
 2. Stage-1 counting witness at `k = 36,000,000,000`, `s = 22,713,482,485` (margin `∈ (0.1495, 0.1496)`);
 3. `δ = 0` upper-bound persistence `2^{10^{-9} k} < 12 k` at `k = 3.8 × 10^{10}`;
 4. Numerical arithmetic inequalities at `k = 5.5 × 10^{10}` (`δ_S = 1.48 × 10^{-10}`, exact norm)

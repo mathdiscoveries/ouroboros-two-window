@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "OuroborosTwoWindow",
   "spec_module": "Challenge",
-  "sources_sha256": "e1895f009ce9cf1758faa32840ace63ef3347abe354f6fc6df92b70340c57a80",
+  "sources_sha256": "dcf1fefe0e758a2c43e8a39650b51dca52018b2f3d65a83593f89bdd9c8427f9",
   "scope": "36 compared pure-kernel theorems in OuroborosTwoWindow (C1-C36). The 12 main theorems cover all 12 numbered main results of Draft 3, and the 24 supporting theorems cover Lemmas 13–19 and foundational results. Of the 36 theorems, 33 are unconditional. C29, C30 and C36 take the cited Prop definition SchlickeweiFivePlaceSubspace as an explicit hypothesis. The package contains 11 .lean files totaling 10,530 lines. Verify.lean contains 100 distinct #print axioms queries. The 53 public definitions and inductives in Challenge.lean match their declarations in Defs.lean. Sanity.lean contains 135 theorems (29 non-vacuity witnesses after cited-hypothesis stripping, with the bellman_dual_infeasible_100088820 witness also omitting hfeas to exhibit an admissible z >= 1.00088820 and a positive candidate potential V > 0 before the feasibility constraint whose impossibility is the theorem's conclusion; 7 zero-binder theorems; 53 affirmative and 53 negative tests for the Challenge definition surface). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "external_hypotheses": [
     {

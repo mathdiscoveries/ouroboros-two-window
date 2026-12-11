@@ -37,10 +37,10 @@ standard axioms only):
      `0.0051726329501765 < sigma10 < 0.00517263295019` using 23-digit unimodular 5-term `atanh`
      prime logs and a 15-term MVT Taylor `exp` enclosure.
 4. **Proposition 5 (`chart_only_slice_ceiling`):**
-   - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, chart-only slice gain caps at `δ = 0.00025`
-     (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
+   - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, chart-only slice gain caps on the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0`
+     (Proposition 5(b): `direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
 5. **Propositions 11 & 12 unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
-   - Ball-silence floor `k > 8 × 10^9`, counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
+   - Ball-silence floor `k > 8 × 10^9` (for `δ_S > 0`, `N > 0`), counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
      `δ = 0` persistence at `k = 3.8 × 10^{10}`, and numerical arithmetic inequalities at
      `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}` (not an explicit onset threshold of the
      asymptotic wrap-separation theorem, whose `H₀` in `SchlickeweiFivePlaceSubspace` is existential).
@@ -1493,8 +1493,8 @@ private def wallFl12 (c : Fin 5) : ℕ :=
 /-- **Proposition 5 (`prop:chart-ceiling`):**
 1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
-2. At slice `δ = 0.00025`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`,
-   and `σ₁₀ < 0.00517263295019`, the chart-only slice gains satisfy:
+2. On the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), with `τ_lo = 0.47`,
+   `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`, and `σ₁₀ < 0.00517263295019`, the chart-only gains satisfy:
    - direct gain `< 0.00003001`,
    - far-pair gain `< 0.00002932`,
    - close-pair gain `< 0`.
@@ -1734,7 +1734,7 @@ theorem chart_only_slice_ceiling :
 /-! ## 5. Propositions 11 & 12 Unconditional: Scale Benchmarks, Odd-Offset `T_c` Transfer, & Cycles -/
 
 /-- **Proposition 11 (`prop:scales`):** All four ineffective Subspace scale benchmarks:
-1. Ball-silence floor `k > 8 × 10^9` bits whenever `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
+1. Ball-silence floor `k > 8 × 10^9` bits for all reals `δ_S > 0`, `N > 0`, and `k` satisfying `δ_S log_2 N < 10^{-9} k` and `log_2 N ≥ 8 / δ_S`;
 2. Stage-1 counting witness at `k = 36,000,000,000`, `s = 22,713,482,485` (margin `∈ (0.1495, 0.1496)`);
 3. `δ = 0` upper-bound persistence `2^{10^{-9} k} < 12 k` at `k = 3.8 × 10^{10}`;
 4. Numerical arithmetic inequalities at `k = 5.5 × 10^{10}` (`δ_S = 1.48 × 10^{-10}`, exact norm)
