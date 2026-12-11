@@ -5,23 +5,22 @@ project:
   name: "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros"
   description: >-
     Lean 4 and Mathlib formalization of the two-window stopping-time bound for
-    the decimal Ouroboros shortcut map T(n) = n/2 (n even), ((n mod 10)n + 1)/2
-    (n odd), and its odd-offset generalizations T_c (c = 1 mod 10, agreeing with
-    c * T_1(n/c) on cN rather than being globally conjugate on N). Unconditionally
-    proves the 5-chart coding bijection, affine and intercept formulas,
-    Perron-Frobenius symmetry, three-point convexity bracket
+    decimal Ouroboros T(n) = n/2 (even), ((n mod 10)n + 1)/2 (odd), and odd-offset
+    maps T_c (c = 1 mod 10, where multiplication by c conjugates T_1 onto the
+    invariant subset cN via T_c(n) = c * T_1(n/c)). Unconditionally proves the 5-chart coding bijection,
+    affine/intercept formulas, Perron-Frobenius symmetry, three-point bracket
     0.0051726329501765 < sigma_10 < 0.00517263295019, chart-only Bellman
-    primal-dual bounds (1.00088819 feasible, z >= 1.00088820 infeasible, so
-    z_*(baseProb) in [1.00088819, 1.00088820]) for the
-    explicit baseVecR test-vector branch law, chart-only slice
-    ceiling, exact 2-adic 60-state carry-automaton coupling at z = 1.002064
-    across arbitrary binary lift trees, independent mismatch MGF bound, uniform
-    paired-product saving > 0.0052334 + 10^-8, ineffective scale benchmarks, and
-    explicit cycles of T_1, T_21, and T_31. Parameterized explicitly by
-    Schlickewei's five-place Subspace Theorem at {infinity, 2, 3, 5, 7} (never
-    axiomatized), proves five-place wrap separation and
-    N_{T_c}(X) <= C X^0.9947666 for all c = 1 (mod 10). Companion paper and
-    verification archive: https://mathdiscoveries.org/results/ouroboros-two-window
+    primal-dual bounds (1.00088819 feasible, z >= 1.00088820 infeasible) for
+    baseProb (the baseVecR test-vector law), chart-only slice ceiling, 60-state
+    carry-automaton coupling at z = 1.002064 under the fixed suffix test-vector
+    law suffixProb := perronProb suffixVecR (3/25) across shared-carry lift trees
+    (one shared high lift bit per parent node), independent mismatch MGF bound,
+    uniform paired-product saving > 0.0052334 + 10^-8, scale benchmarks, and
+    cycles of T_1, T_21, T_31.
+    Parameterized by Schlickewei's five-place Subspace Theorem at {infinity, 2,
+    3, 5, 7} (never axiomatized), proves wrap separation and, for each c = 1
+    (mod 10), shell threshold k_0(c) and constant C_c > 0 with N_{T_c}(X) <= C_c
+    X^0.9947666. Archive: https://mathdiscoveries.org/results/ouroboros-two-window
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -106,7 +105,9 @@ status:
     theorems: 33 unconditional theorems covering 5-chart coding, intercept
     floors, Perron symmetry, three-point sigma_10 bracket, chart-only Bellman
     primal-dual bounds (z = 1.00088819 feasible, z >= 1.00088820 infeasible, giving z_*(baseProb) in [1.00088819, 1.00088820]) for the explicit baseVecR branch law, chart-only slice ceiling,
-    exact 60-state carry automaton at z = 1.002064, paired-product saving
+    exact 60-state carry automaton at z = 1.002064 under the fixed suffix
+    test-vector law suffixProb := perronProb suffixVecR (3/25) on shared-carry
+    lift trees (one shared high lift bit per parent node), paired-product saving
     0.0052334 + 10^-8, scale benchmarks, and T_c transfer and explicit cycles;
     plus 3 asymptotic theorems (five-place wrap separation, Theorem 1, and
     unified T_c stopping-time bound) parameterized explicitly by
@@ -121,14 +122,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Recorded audit models appear in internal repository metadata; prompt transcripts, session logs, and scrubbed model identities are omitted from the public export. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -176,12 +177,14 @@ alignment:
         products 15 and 45.
     - name: "intercept_bound_of_mult_floor"
       informal: >-
-        Lemma 15(a): prefix multiplier floor D_r(n) >= 2^((1 - eps) r) implies
+        Lemma 15(a): for eps > 0, prefix multiplier floor
+        D_r(n) >= 2^((1 - eps) r) (0 <= r <= j) implies
         0 <= B_j(n) / D_j(n) <= j * 2^(eps * j).
     - name: "mult_floor_of_never_drops"
       informal: >-
-        Lemma 15(b): n >= max(1, (2^eps - 1)^(-1)) with T10^[r] n >= n for
-        r <= j implies D_r(n) >= 2^((1 - eps) r) for all r <= j.
+        Lemma 15(b): for eps > 0, n >= 1 with n >= (2^eps - 1)^(-1) and
+        T10^[r] n >= n for all 0 <= r <= j implies
+        D_r(n) >= 2^((1 - eps) r) for all 0 <= r <= j.
     - name: "perron_prob_sum_one"
       informal: >-
         Section 2 eq. (4): exact normalization p_0 + p_1 = 1 of the tilted
@@ -216,8 +219,10 @@ alignment:
     - name: "one_window_pressure_00517263295017"
       informal: >-
         Theorem 2: one-window pressure certificate -log_2 R_* >
-        0.00517263295017 at t = 122/1129 plus 4-copy (> 0.9981) and 6-copy
-        (> 0.99993) multi-copy barriers at bias 19/100.
+        0.00517263295017 at t = 122/1129 plus numerical lower-bound
+        certificates 1 - log_2(1 + (19/100)^r) > 0.9981 at r = 4 and > 0.99993
+        at r = 6 (scalar expressions directly, without formalizing a separate
+        multi-copy atom dimension bridge in Lean).
     - name: "sigma10_three_point_bracket"
       informal: >-
         Proposition 3: three-point convexity bracket
@@ -257,11 +262,16 @@ alignment:
     - name: "carry_bellman_real_row"
       informal: >-
         Lemma 18: real-valued 60-state carry-coupling Bellman inequalities
-        across all 200 ordered (120 unordered) rows at z = 1.002064.
+        across all 200 ordered (120 unordered) rows at z = 1.002064 under the
+        fixed suffix test-vector law suffixProb := perronProb suffixVecR (3/25),
+        with one shared parent high lift bit oHigh per node.
     - name: "carry_paired_tree_uniform_const"
       informal: >-
         Theorem 9: uniform paired-tree carry bound carryTreeSum <= V_max / V_min
-        < 103/100 for every depth L, state, and lift tree.
+        < 103/100 under the fixed suffix test-vector law suffixProb :=
+        perronProb suffixVecR (3/25) for every depth L, initial carry state,
+        and shared-carry lift tree CarryTree L (one shared high lift bit per
+        parent node, not separate child lift choices).
     - name: "independent_mismatch_mgf_bound"
       informal: >-
         Lemma 19: inductive independent mismatch MGF bound <= (1 - mu + mu w)^L
@@ -309,5 +319,7 @@ alignment:
     - name: "ouroboros_Tc_two_window_bound"
       informal: >-
         Proposition 12 asymptotic: conditional solely on
-        SchlickeweiFivePlaceSubspace, |S_{c,k}| <= 2^((1 - 0.0052334 - 10^-8) k)
-        for large k and N_{T_c}(X) <= C * X^0.9947666 for every c = 1 (mod 10).
+        SchlickeweiFivePlaceSubspace, for each fixed c = 1 (mod 10) there exist
+        a c-dependent shell threshold k_0(c) and constant C_c > 0 such that
+        |S_{c,k}| <= 2^((1 - 0.0052334 - 10^-8) k) for all k >= k_0(c) and
+        N_{T_c}(X) <= C_c * X^0.9947666 for all X >= 1.

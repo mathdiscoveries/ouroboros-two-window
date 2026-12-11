@@ -35,7 +35,9 @@ Coupling for Decimal Ouroboros*) inside the Lean 4 kernel with ZERO `sorry` and 
    - Pure-`Nat` `1129`-th power checks verifying all 5 ceilings at `t = 122/1129`, all 5 Perron
      row ratios `≤ R_* = 471195504462776601760919106403375529 / 472887959161064230500000000000000000`,
      and `-Real.logb 2 R_* > 0.00517263295017`.
-   - Also proves the 4-copy and 6-copy binary atom dimension bounds `d_4 > 0.9981`, `d_6 > 0.99993`.
+   - Also certifies the numerical lower-bound expressions `1 - Real.logb 2 (1 + (19/100)^r)`
+     exceeding `0.9981` at `r = 4` and `0.99993` at `r = 6` (scalar inequalities directly,
+     without defining a multi-copy atom dimension bridge in Lean).
 3. **Exact two-sided 15-state Bellman bounds for `baseProb := perronProb baseVecR (122/1129)` (feasible at `1.00088819`, infeasible for `z ≥ 1.00088820`, so `1.00088819 ≤ z_*(baseProb) ≤ 1.00088820` and every feasible `z < 1.00088820`):**
    - `bellman_base_odds_bounds`: exact `1129`-th power odds enclosure on all 5 charts, plus
      `|2 · baseProb c true - 1| < 19 / 100`.
@@ -391,7 +393,9 @@ theorem base_ceil18_real_le (c : Fin 5) :
 On all five charts at `t = 122 / 1129`:
 1. `(2 : ℝ) ^ (-(122 / 1129)) · perronRowSum baseVecR (122 / 1129) c / (2 · baseVecR c) ≤ R_*`,
 2. `-Real.logb 2 R_* > 517263295017 / 10^{14}`,
-3. Binary 4-copy and 6-copy dimensions exceed `0.9981` and `0.99993` at bias `b = 19/100`. -/
+3. Numerical lower-bound certificates `1 - Real.logb 2 (1 + (19 / 100)^r)` exceeding `0.9981`
+   at `r = 4` and `0.99993` at `r = 6` (certifying the scalar lower-bound expressions directly,
+   without defining a separate multi-copy atom dimension object in Lean). -/
 theorem one_window_pressure_00517263295017 :
     (∀ c : Fin 5,
       (2 : ℝ) ^ (-(122 / 1129 : ℝ)) * perronRowSum baseVecR (122 / 1129 : ℝ) c /

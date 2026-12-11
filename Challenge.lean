@@ -19,10 +19,11 @@ public import Mathlib.Data.Int.Interval
 # Palomar Challenge Specification for `OuroborosTwoWindow`
 
 Standalone Mathlib-only specification of all 36 main and supporting theorems formalizing Paper 2
-(*Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros*). Every public
-definition below is a verbatim, tactic-free pure term-mode copy of the definition of the same name
-in `OuroborosTwoWindow`, and every theorem signature is verbatim; `Solution.lean` imports the
-proved `OuroborosTwoWindow` library directly.
+(*Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros*). The 53 public
+tactic-free pure term-mode definitions below match the corresponding declarations in
+`OuroborosTwoWindow/Defs.lean`, and the 36 theorem statements match the proved declarations
+re-exported by `Solution.lean` (`comparator.json` compares all 36 theorems and selects no
+standalone definitions).
 
 All 33 unconditional theorems require zero external hypotheses; the remaining 3 asymptotic
 theorems (`five_place_wrap_separation`, `ouroboros_two_window_main`, and
@@ -207,8 +208,10 @@ inductive CarryTree : ℕ → Type
   | leaf : CarryTree 0
   | node {L : ℕ} (oHigh : Bool) (left right : CarryTree L) : CarryTree (L + 1)
 
-/-- Mismatch-weighted geometric-mean path sum over all `2^L` leaves of a shared-carry tree,
-weighting each mismatch by `z = 1.002064` (`1002064 / 10^6`). -/
+/-- Mismatch-weighted geometric-mean path sum under the fixed suffix test-vector law
+`suffixProb := perronProb suffixVecR (3 / 25)` over all `2^L` leaves of a shared-carry tree
+(one shared high lift bit `oHigh` per parent node), weighting each mismatch by
+`z = 1.002064` (`1002064 / 10^6`). -/
 noncomputable def carryTreeSum :
     {L : ℕ} → Fin 5 → Fin 5 → Bool → Bool → CarryTree L → ℝ
   | 0, _, _, _, _, .leaf => 1
@@ -294,7 +297,9 @@ noncomputable def binEntropy (p : ℝ) : ℝ :=
   p * (-Real.logb 2 p) + (1 - p) * (-Real.logb 2 (1 - p))
 
 /-- Odd-offset decimal Ouroboros shortcut map `T_c(n) = n / 2` (`n` even),
-`((n % 10) * n + c) / 2` (`n` odd; for `c ≡ 1 (mod 10)`, agrees with `c * T_1(n / c)` on `cℕ`, since multiplication by `c` preserves parity and last digit, though not globally conjugate on `ℕ`). At `c = 1`, `Tc 1 = T10`. -/
+`((n % 10) * n + c) / 2` (`n` odd; for `c ≡ 1 (mod 10)`, multiplication by `c` preserves parity and
+last digit and thus conjugates `T_1` onto the invariant subset `cℕ`, where `T_c(n) = c * T_1(n / c)`;
+for `c > 1` this scaling map only covers `cℕ`, while at `c = 1`, `Tc 1 = T10`). -/
 def Tc (c n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else ((n % 10) * n + c) / 2
 
@@ -499,7 +504,9 @@ theorem perronRadius_convex {t₁ t₂ w : ℝ} (hw0 : 0 ≤ w) (hw1 : w ≤ 1) 
 On all five charts at `t = 122 / 1129`:
 1. `(2 : ℝ) ^ (-(122 / 1129)) · perronRowSum baseVecR (122 / 1129) c / (2 · baseVecR c) ≤ R_*`,
 2. `-Real.logb 2 R_* > 517263295017 / 10^{14}`,
-3. Binary 4-copy and 6-copy dimensions exceed `0.9981` and `0.99993` at bias `b = 19/100`. -/
+3. Numerical lower-bound certificates `1 - Real.logb 2 (1 + (19 / 100)^r)` exceeding `0.9981`
+   at `r = 4` and `0.99993` at `r = 6` (certifying the scalar lower-bound expressions directly,
+   without defining a separate multi-copy atom dimension object in Lean). -/
 theorem one_window_pressure_00517263295017 :
     (∀ c : Fin 5,
       (2 : ℝ) ^ (-(122 / 1129 : ℝ)) * perronRowSum baseVecR (122 / 1129 : ℝ) c /
@@ -653,7 +660,9 @@ theorem carry_bellman_real_row (i j : Fin 5) (sIsThree flip oHigh : Bool) :
       (carryPotential (pairIdx i j) sIsThree flip : ℝ) := by
   sorry
 
-/-- Uniform constant bound `carryTreeSum ≤ V_max / V_min < 103 / 100` independent of `L` and state. -/
+/-- Uniform constant bound `carryTreeSum ≤ V_max / V_min < 103 / 100` under the fixed suffix
+test-vector law `suffixProb := perronProb suffixVecR (3 / 25)`, independent of depth `L`, state,
+and shared-carry lift tree `tree : CarryTree L` (one shared high lift bit per parent node). -/
 theorem carry_paired_tree_uniform_const {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : CarryTree L) :
     carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) ∧
     (carryVMax : ℝ) / (carryVMin : ℝ) < 103 / 100 := by
@@ -838,9 +847,10 @@ theorem Tc_explicit_cycles :
   sorry
 
 /-- **Proposition 12 Asymptotic & Unified Master Theorem (`prop:tc-transfer`):**
-Conditional solely on `SchlickeweiFivePlaceSubspace`, for EVERY positive integer `c ≡ 1 (mod 10)`:
-1. For all sufficiently large `k`, `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
-2. There exists `C > 0` such that `N_{T_c}(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/
+Conditional solely on `SchlickeweiFivePlaceSubspace`, for each fixed positive integer
+`c ≡ 1 (mod 10)`:
+1. There exists `k₀(c)` such that `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`.
+2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1`. -/
 theorem ouroboros_Tc_two_window_bound
     (hsub : SchlickeweiFivePlaceSubspace) (c : ℕ) (hc : c % 10 = 1) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →

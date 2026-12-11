@@ -34,11 +34,12 @@ pp. 245–247, eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatiz
 3. **Theorem 1 (`ouroboros_two_window_main`) & Proposition 12 (`ouroboros_Tc_two_window_bound`):**
    - High-product slice bound (`δ ≥ η`), second-window residue menu bound, Cauchy–Schwarz collision
      split, far-pair carry-tree bound, close-pair paired-product MGF + soft-lift + intercept bound,
-     `O(k^6)` slice summation via `paired_product_0052334_uniform_saving`, and dyadic shell
-     summation yielding:
-     - `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all sufficiently large `k`, and
-     - `N_{T_c}(X) ≤ C · X^0.9947666` for all `X ≥ 1` and every `c ≡ 1 (mod 10)` (with `c = 1`
-       giving Theorem 1).
+     summation over `O(k^6)` slices with an `O(k)` per-slice factor (giving an `O(k^7)` prefactor
+     absorbed by the exponential saving) via `paired_product_0052334_uniform_saving`, and dyadic
+     shell summation yielding, for each fixed `c ≡ 1 (mod 10)`, a `c`-dependent shell threshold
+     `k₀(c)` and constant `C_c > 0` such that:
+     - `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`, and
+     - `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1` (with `c = 1` giving Theorem 1).
 -/
 
 @[expose] public section
@@ -3432,9 +3433,10 @@ private lemma shell_dyadic_sum_bound {c k₀ : ℕ} (hc : c % 10 = 1)
         dsimp [C_X]; rw [add_mul, mul_comm den⁻¹]
 
 /-- **Proposition 12 Asymptotic & Unified Master Theorem (`prop:tc-transfer`):**
-Conditional solely on `SchlickeweiFivePlaceSubspace`, for EVERY positive integer `c ≡ 1 (mod 10)`:
-1. For all sufficiently large `k`, `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
-2. There exists `C > 0` such that `N_{T_c}(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/
+Conditional solely on `SchlickeweiFivePlaceSubspace`, for each fixed positive integer
+`c ≡ 1 (mod 10)`:
+1. There exists `k₀(c)` such that `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`.
+2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1`. -/
 theorem ouroboros_Tc_two_window_bound
     (hsub : SchlickeweiFivePlaceSubspace) (c : ℕ) (hc : c % 10 = 1) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →

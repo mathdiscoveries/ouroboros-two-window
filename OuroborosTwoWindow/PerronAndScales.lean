@@ -21,9 +21,10 @@ standard axioms only):
 1. **Lemma 13(b) & Lemma 15 (`decOffset_div_decMult_eq_sum`, `intercept_bound_of_mult_floor`,
    `mult_floor_of_never_drops`):**
    - Exact rational intercept expansion `B_k(n) / D_k(n) = ∑_{r < k, a_r = 1} 2^r / D_{r+1}(n)`.
-   - Intercept bound `0 ≤ B_j(n) / D_j(n) ≤ j · 2^{ε j}` under multiplier floor `D_r ≥ 2^{(1-ε) r}`.
-   - Never-dropping floor: `T10^[r] n ≥ n` (`0 ≤ r ≤ j`) and `n ≥ (2^ε - 1)⁻¹` imply
-     `D_r(n) ≥ 2^{(1-ε) r}`.
+   - Intercept bound: for `ε > 0`, prefix multiplier floor `D_r(n) ≥ 2^{(1-ε) r}` (`0 ≤ r ≤ j`)
+     implies `0 ≤ B_j(n) / D_j(n) ≤ j · 2^{ε j}`.
+   - Never-dropping floor: for `ε > 0`, `n ≥ 1`, `n ≥ (2^ε - 1)⁻¹`, and `T10^[r] n ≥ n`
+     (`0 ≤ r ≤ j`) imply `D_r(n) ≥ 2^{(1-ε) r}` for all `0 ≤ r ≤ j`.
 2. **Proposition 4 (`perron_symmetry_p0_p1_eq_one`):**
    - For every real `t`, every positive right eigenvector `v` of `M_t` with eigenvalue `ρ > 0`
      satisfies `1 - p_0(t) = p_1(t) = 1 / (2^{1+t} ρ)`, `p_0(t) + p_1(t) = 1`, and unit Hellinger

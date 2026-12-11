@@ -6,7 +6,7 @@
     }
   ],
   "title": "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros",
-  "description": "Lean 4 formalization (ouroboros-two-window). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (ouroboros-two-window; Solution.lean and the audited library compile with zero sorry, zero native_decide, and standard Lean 4 axioms only; Challenge.lean is the Palomar Comparator specification holding the 36 intentional sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -45,5 +45,5 @@
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI systems."
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

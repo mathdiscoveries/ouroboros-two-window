@@ -16,7 +16,10 @@ import Mathlib.Tactic
 Provides:
 1. Canonical non-vacuity witness theorems (`∃ b₁, …, ∃ bₙ, True`) for every binder-bearing
    compared theorem in `Challenge.lean` (with the sole external literature citation
-   `SchlickeweiFivePlaceSubspace` tracked under `external_hypotheses` in `fidelity.json`).
+   `SchlickeweiFivePlaceSubspace` tracked under `external_hypotheses` in `fidelity.json`;
+   for the infeasibility theorem `bellman_dual_infeasible_100088820`, the witness also omits
+   `hfeas`, exhibiting an admissible `z ≥ 100088820 / 10 ^ 8` and positive candidate potential
+   `V > 0` before the feasibility constraint whose impossibility is the theorem's conclusion).
 2. Affirmative AND negative (`¬`, `≠`, or `→ False`) named theorems for every testable public
    `def`/`inductive` on the Trusted Definition Surface of `Challenge.lean` (53/53 testable
    definitions, including Lean's equation-compiler auxiliary `CarryTree.brecOn.go`).

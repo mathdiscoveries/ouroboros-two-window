@@ -38,10 +38,12 @@ Lemma 18, and Theorem 9):
    - Exact verification of all 5 identity rows (`i = j, s = 1, o = 0`) and all 115 strict
      Bellman rows at `z = 1.002064` with ZERO `native_decide`.
 4. **Inductive paired-tree mismatch bound (`carry_paired_tree_bound`):**
-   - For every depth `L`, every initial carry state `(i, j, s, f)`, and every shared-carry
-     lift policy `tree : CarryTree L`, the mismatch-weighted geometric-mean path sum satisfies
-     `carryTreeSum i j s f tree ≤ V_max / V_min` (`1006667557482 / 982341012346`), yielding
-     `O((1.002064)^{-h})` decay for paired suffixes with at least `h` mismatches.
+   - Under the fixed suffix test-vector law `suffixProb := perronProb suffixVecR (3 / 25)`, for
+     every depth `L`, every initial carry state `(i, j, s, f)`, and every shared-carry lift policy
+     `tree : CarryTree L` (one shared high lift bit `oHigh` per parent node), the mismatch-weighted
+     geometric-mean path sum satisfies `carryTreeSum i j s f tree ≤ V_max / V_min`
+     (`1006667557482 / 982341012346`), yielding `O((1.002064)^{-h})` decay for paired suffixes
+     with at least `h` mismatches.
 -/
 
 @[expose] public section
@@ -511,8 +513,9 @@ theorem carry_bellman_real_row (i j : Fin 5) (sIsThree flip oHigh : Bool) :
 /-! ## 4. Inductive Paired-Tree Mismatch Bound -/
 
 /-- **Inductive Paired-Tree Carry Bound (Theorem 9, `thm:carry-tree`):**
-For EVERY depth `L`, EVERY initial carry state `(i, j, s, f)`, and EVERY shared-carry lift
-tree `tree : CarryTree L`:
+Under the fixed suffix test-vector law `suffixProb := perronProb suffixVecR (3 / 25)`, for EVERY
+depth `L`, EVERY initial carry state `(i, j, s, f)`, and EVERY shared-carry lift tree
+`tree : CarryTree L` (one shared high lift bit `oHigh` per parent node):
 `carryTreeSum i j s f tree ≤ V(i, j, s, f) / V_min ≤ V_max / V_min`. -/
 theorem carry_paired_tree_bound {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : CarryTree L) :
     carryTreeSum i j s f tree ≤ (carryPotential (pairIdx i j) s f : ℝ) / (carryVMin : ℝ) := by
@@ -556,7 +559,9 @@ theorem carry_paired_tree_bound {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : Car
       have hrow := carry_bellman_real_row i j s f oH
       exact hcomb.trans (by rw [hpull]; exact div_le_div_of_nonneg_right hrow hvmin_pos.le)
 
-/-- Uniform constant bound `carryTreeSum ≤ V_max / V_min < 103 / 100` independent of `L` and state. -/
+/-- Uniform constant bound `carryTreeSum ≤ V_max / V_min < 103 / 100` under the fixed suffix
+test-vector law `suffixProb := perronProb suffixVecR (3 / 25)`, independent of depth `L`, state,
+and shared-carry lift tree `tree : CarryTree L` (one shared high lift bit per parent node). -/
 theorem carry_paired_tree_uniform_const {L : ℕ} (i j : Fin 5) (s f : Bool) (tree : CarryTree L) :
     carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) ∧
     (carryVMax : ℝ) / (carryVMin : ℝ) < 103 / 100 := by
