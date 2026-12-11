@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "CITATION.cff",
+      "source_sha256": "b0ad7c9578d9f62fe27789654549870236ee10f5b3d76a7b70e21638c6df2b44",
+      "source_lines": 11,
+      "reader_sha256": "668ace283371283250e04c9e54e5b8f106fd05c324b9902a483dc1507e26c8f6",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "OuroborosTwoWindow/fidelity-packet.json",
       "source_sha256": "4029f1f011cb933fba476ddcf9049267d46e0f9e1d8b904bd4c8f65dfff4258b",
       "source_lines": 1267,
@@ -28,18 +36,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c72a0feead084e9d61501b88747f541ef2f358fd92ab2301c1ea39b705cdd73a",
+      "source_sha256": "6e513a6317ccf13ce1caafbd94fe066c7852a153e897c6601806b7865a2f4dd3",
       "source_lines": 43,
-      "reader_sha256": "3c3f59cc863e4cde858e2f4b50279f3055b04151d93715d54ea59fb4fd660e99",
+      "reader_sha256": "0e94eb0a409475950813efc4eb82e5bc5246b284e877da44e1dd697ab9ca2a4d",
       "reader_lines": 45,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "274d948102e3cc62973a4265e4e240f7ffdd560407a3bac404cbeffccda3d591",
-      "source_lines": 326,
-      "reader_sha256": "c736ef22085d35e63e3ca5ead730f8a2cc2d4c2bc6f11cdab5c4ef2fde6bd210",
-      "reader_lines": 326,
+      "source_sha256": "a0955b1973b8f729c38b970bd1b4c1f8a943a71a490a474a93351a0df46ed6cd",
+      "source_lines": 355,
+      "reader_sha256": "d19c15cdb24fd4543fd83a9cabb5d90bfe764c53e2938fe28f0481014ecd0ab9",
+      "reader_lines": 355,
       "summary": "standalone reader metadata export"
     },
     {

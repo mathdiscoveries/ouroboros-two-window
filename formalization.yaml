@@ -41,11 +41,15 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion preprint (version 3) and Lean 4 library generated and checked by AI
-      systems. Formalizes all 19 numbered claims of version 3 (12 main + 7 supporting) across 36 compared
-      theorems in pure-kernel Lean 4 (33 unconditional theorems and 3 asymptotic
-      theorems parameterized explicitly by SchlickeweiFivePlaceSubspace, never
-      axiomatized). No human mathematician has yet refereed the proof.
+      Companion preprint (version 4) and Lean 4 library generated and checked by AI
+      systems. Formalizes the version 4 proof pipeline across 36 compared theorems
+      in pure-kernel Lean 4 (33 unconditional theorems and 3 asymptotic theorems
+      parameterized explicitly by SchlickeweiFivePlaceSubspace, never
+      axiomatized), with Theorem 2's 4-/6-copy inequalities certified as direct
+      scalar numerical bounds and Theorem 9's translated-suffix pairing proved
+      internally in TwoWindowMain.lean alongside the compared shared-lift tree
+      bound carry_paired_tree_uniform_const. No human mathematician has yet
+      refereed the proof.
   - title: "The quantitative Subspace Theorem for number fields"
     authors:
       - "Hans Peter Schlickewei"
@@ -99,20 +103,28 @@ status:
     Lean 4 and Mathlib formalization (OuroborosTwoWindow, 6 library modules
     under OuroborosTwoWindow/ — Defs plus 5 proof modules — along with root
     OuroborosTwoWindow, Sanity, Verify, Challenge, and Solution: 11 .lean files,
-    100 #print axioms theorems explicitly queried in Verify.lean, zero sorry outside
-    Challenge.lean, zero admit, zero native_decide, standard Lean 4 axioms
-    only). Formalizes all 19 numbered claims of version 3 (12 main + 7 supporting) across 36 compared
-    theorems: 33 unconditional theorems covering 5-chart coding, intercept
-    floors, Perron symmetry, three-point sigma_10 bracket, chart-only Bellman
-    primal-dual bounds (z = 1.00088819 feasible, z >= 1.00088820 infeasible, giving z_*(baseProb) in [1.00088819, 1.00088820]) for the explicit baseVecR branch law, chart-only slice ceiling,
-    exact 60-state carry automaton at z = 1.002064 under the fixed suffix
-    test-vector law suffixProb := perronProb suffixVecR (3/25) on shared-carry
-    lift trees (one shared high lift bit per parent node), paired-product saving
-    0.0052334 + 10^-8, scale benchmarks, and T_c transfer and explicit cycles;
-    plus 3 asymptotic theorems (five-place wrap separation, Theorem 1, and
-    unified T_c stopping-time bound) parameterized explicitly by
-    SchlickeweiFivePlaceSubspace. Does not formalize Schlickewei's five-place
-    Subspace Theorem itself or descriptive finite-shell tables.
+    100 explicit #print axioms theorem queries in Verify.lean across the five
+    proof modules, omitting public definitions such as T10 and CarryTree; zero
+    sorry, zero admit, zero native_decide, and standard Lean 4 axioms only on
+    Solution.lean and the queried proof-side theorems, distinct from the 36
+    intentional specification sorry placeholders in Challenge.lean). Covers the
+    version 4 proof pipeline across 36 compared theorems: 33 unconditional
+    theorems covering 5-chart coding, intercept floors, Perron symmetry,
+    three-point sigma_10 bracket, scalar 4-/6-copy numerical lower bounds,
+    chart-only Bellman primal-dual bounds (z = 1.00088819 feasible, z >=
+    1.00088820 infeasible, giving z_*(baseProb) in [1.00088819, 1.00088820]) for
+    the explicit baseVecR branch law, chart-only slice ceiling, exact 60-state
+    carry automaton at z = 1.002064 under the fixed suffix test-vector law
+    suffixProb := perronProb suffixVecR (3/25) on shared-carry lift trees (one
+    shared high lift bit per parent node; translated-suffix pairing is proved
+    internally in TwoWindowMain.lean), paired-product saving 0.0052334 + 10^-8,
+    scale benchmarks, and T_c transfer (scaling conjugates T_1 to T_c restricted
+    to cN for c > 1) and explicit cycles; plus 3 asymptotic theorems
+    (five-place wrap separation, Theorem 1, and unified T_c stopping-time bound
+    on all of N) parameterized explicitly by SchlickeweiFivePlaceSubspace. Does
+    not formalize Schlickewei's five-place Subspace Theorem itself, a separate
+    multi-copy residue atom-dimension bridge, or descriptive finite-shell
+    tables.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -133,17 +145,30 @@ automation:
 
 fidelity:
   divergences: >-
-    None on the 36 compared theorems with respect to exact quantifiers: 33
-    theorems are proved unconditionally and 3 asymptotic theorems
-    (five_place_wrap_separation, ouroboros_two_window_main,
+    Two compared-surface scope qualifications apply relative to prose summaries
+    of the companion preprint: (1) in Theorem 2
+    (one_window_pressure_00517263295017), Challenge.lean certifies the two
+    scalar numerical inequalities 1 - log_2(1 + (19/100)^4) > 0.9981 and
+    1 - log_2(1 + (19/100)^6) > 0.99993 directly without formalizing a separate
+    multi-copy residue atom-dimension bridge; (2) in Theorem 9
+    (carry_paired_tree_uniform_const), Challenge.lean compares the abstract
+    shared-lift tree bound carryTreeSum <= V_max / V_min < 103/100 over
+    CarryTree L, while the pairing argument linking actual translated suffixes
+    to shared-lift trees is proved internally in TwoWindowMain.lean and consumed
+    by ouroboros_two_window_main and ouroboros_Tc_two_window_bound rather than
+    compared as a standalone Challenge.lean theorem. In addition, 3 asymptotic
+    theorems (five_place_wrap_separation, ouroboros_two_window_main,
     ouroboros_Tc_two_window_bound) are parameterized explicitly by
     SchlickeweiFivePlaceSubspace (Schlickewei 1992, eqs. (1.3)-(1.5), never
-    axiomatized). In Proposition 11, the exact Stage-1 witness margin is
-    0.149558... in (0.1495, 0.1496); subspace_scale_benchmarks proves the exact
-    interval (1495/10000, 1496/10000). Theorems 6 and 7 certify the chart-only
-    Bellman bounds (z = 1.00088819 feasible, z >= 1.00088820 infeasible, so z_*(baseProb) in [1.00088819, 1.00088820]) for the explicit
-    scale-10^18 test-vector branch law baseProb := perronProb baseVecR (122/1129),
-    not via a formalized eigenvector perturbation bound to the exact Perron eigenvector.
+    axiomatized); in Proposition 11, subspace_scale_benchmarks proves the exact
+    interval (1495/10000, 1496/10000) for the Stage-1 witness margin
+    0.149558...; in Theorems 6 and 7, the chart-only Bellman bounds (z =
+    1.00088819 feasible, z >= 1.00088820 infeasible, so z_*(baseProb) in
+    [1.00088819, 1.00088820]) apply to the explicit scale-10^18 test-vector
+    branch law baseProb := perronProb baseVecR (122/1129), not via a formalized
+    eigenvector perturbation bound to the exact Perron eigenvector; and in
+    Proposition 12, scaling by c > 1 conjugates T_1 to the restriction of T_c
+    to cN while ouroboros_Tc_two_window_bound holds on all of N.
 
 review:
   status: agent-reviewed
@@ -258,8 +283,9 @@ alignment:
         Theorem 8: exact 2-adic affine-step carry transition law in Z.
     - name: "suffix_tilt_pressure_cert"
       informal: >-
-        Lemma 17: uniform suffix-tilt pressure bound < 2^0.994888886 on all
-        five charts at u = 3/25.
+        Lemma 17: uniform suffix-tilt pressure bound perronRowSum < 2^0.994888886
+        (equivalently normalized (M_u v)_c / v_c < 2^(-0.005111114)) on all five
+        charts at u = 3/25.
     - name: "carry_bellman_real_row"
       informal: >-
         Lemma 18: real-valued 60-state carry-coupling Bellman inequalities
@@ -268,11 +294,14 @@ alignment:
         with one shared parent high lift bit oHigh per node.
     - name: "carry_paired_tree_uniform_const"
       informal: >-
-        Theorem 9: uniform paired-tree carry bound carryTreeSum <= V_max / V_min
-        < 103/100 under the fixed suffix test-vector law suffixProb :=
-        perronProb suffixVecR (3/25) for every depth L, initial carry state,
-        and shared-carry lift tree CarryTree L (one shared high lift bit per
-        parent node, not separate child lift choices).
+        Theorem 9 (compared shared-lift tree bound): uniform paired-tree carry
+        bound carryTreeSum <= V_max / V_min < 103/100 under the fixed suffix
+        test-vector law suffixProb := perronProb suffixVecR (3/25) for every
+        depth L, initial carry state, and shared-carry lift tree CarryTree L
+        (one shared high lift bit per parent node, not separate child lift
+        choices; connecting translated suffixes to CarryTree L is proved
+        internally in TwoWindowMain.lean and used in ouroboros_two_window_main
+        and ouroboros_Tc_two_window_bound).
     - name: "independent_mismatch_mgf_bound"
       informal: >-
         Lemma 19: inductive independent mismatch MGF bound <= (1 - mu + mu w)^L
