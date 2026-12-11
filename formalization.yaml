@@ -283,7 +283,8 @@ alignment:
         Theorem 8: exact 2-adic affine-step carry transition law in Z.
     - name: "suffix_tilt_pressure_cert"
       informal: >-
-        Lemma 17: uniform suffix-tilt pressure bound perronRowSum < 2^0.994888886
+        Lemma 17: uniform suffix-tilt pressure bound
+        2^(-u) * perronRowSum suffixVecR (3/25) c / suffixVecR c < 2^0.994888886
         (equivalently normalized (M_u v)_c / v_c < 2^(-0.005111114)) on all five
         charts at u = 3/25.
     - name: "carry_bellman_real_row"

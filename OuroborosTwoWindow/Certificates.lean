@@ -23,14 +23,18 @@ import Mathlib.Tactic.Positivity
 /-!
 # Pure-Kernel Pressure, Bellman Bracket, & `0.0052334` Paired-Product Certificates for Paper 2
 
-Verifies all quantitative theorems of Paper 2 (*Two-Window Passage and Correlated 2-Adic Carry
-Coupling for Decimal Ouroboros*) inside the Lean 4 kernel with ZERO `sorry` and ZERO `native_decide`:
+Verifies the core pressure, Bellman bracket, and `0.0052334` paired-product certificate theorems of
+Paper 2 (*Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros*) inside the
+Lean 4 kernel with ZERO `sorry` and ZERO `native_decide` (the optimized three-point pressure bracket,
+scale benchmarks, `T_c` transfer, and asymptotic counting bounds live in `PerronAndScales.lean` and
+`TwoWindowMain.lean`):
 
 1. **Self-contained 5-term `atanh` calculus log enclosures (`dec_log_atanh5_bounds`, `dec_log_two_15d`):**
    - Proves `693147180559922 / 10^{15} < Real.log 2 < 693147180559953 / 10^{15}` via
      `2 = (10/9)^3 · (9/8)^3 · (128/125)`.
    - Proves `suffix_tilt_pressure_cert`: at suffix tilt `u = 3/25`, every chart satisfies
-     `2^{-u} · (M_u v)_c / v_c < 2^{0.994888886}`.
+     `2^{-u} · perronRowSum suffixVecR (3/25) c / suffixVecR c < 2^{0.994888886}` (equivalently
+     `(M_u v)_c / v_c < 2^{-0.005111114}` for the normalized transfer matrix `M_u`).
 2. **One-window refined pressure certificate (`one_window_pressure_00517263295017`):**
    - Pure-`Nat` `1129`-th power checks verifying all 5 ceilings at `t = 122/1129`, all 5 Perron
      row ratios `≤ R_* = 471195504462776601760919106403375529 / 472887959161064230500000000000000000`,
@@ -1045,10 +1049,12 @@ theorem paired_product_log_bounds :
 For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`
-  (explicitly constructed in the proof) simultaneously achieving the far-pair saving
-  `F / 2 ≥ g` and either `b_* = 0` (all pairs distant, saving `≥ g`) or the close-pair
-  saving `N(δ, d_r) / 2 > g` uniformly across all `d_r ≥ -10^{-9}` (using the exact real
-  logarithms `log_2(1.002064)`, `-log_2(0.973)`, `-log_2(1 - μ(1 - 0.973))`).
+  (chosen after both slice parameters `δ` and `d_r` are fixed; explicitly constructed as a
+  function of `(δ, d_r)` in the proof) simultaneously achieving the far-pair saving `F / 2 ≥ g`
+  and either `b_* = 0` (all pairs distant, saving `≥ g`) or the close-pair saving `N(δ, d_r) / 2 > g`;
+  the saving `g` is uniform across all `(δ, d_r)` with `δ, d_r ≥ -10^{-9}`, while the cutoff `b_*`
+  depends on both `δ` and `d_r` (using the exact real logarithms `log_2(1.002064)`,
+  `-log_2(0.973)`, `-log_2(1 - μ(1 - 0.973))`).
 - Adding `θ = 0.00517263295017` yields total saving `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`! -/
 theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
     (hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :

@@ -685,10 +685,12 @@ theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
 For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`
-  (explicitly constructed in the proof) simultaneously achieving the far-pair saving
-  `F / 2 ≥ g` and either `b_* = 0` (all pairs distant, saving `≥ g`) or the close-pair
-  saving `N(δ, d_r) / 2 > g` uniformly across all `d_r ≥ -10^{-9}` (using the exact real
-  logarithms `log_2(1.002064)`, `-log_2(0.973)`, `-log_2(1 - μ(1 - 0.973))`).
+  (chosen after both slice parameters `δ` and `d_r` are fixed; explicitly constructed as a
+  function of `(δ, d_r)` in the proof) simultaneously achieving the far-pair saving `F / 2 ≥ g`
+  and either `b_* = 0` (all pairs distant, saving `≥ g`) or the close-pair saving `N(δ, d_r) / 2 > g`;
+  the saving `g` is uniform across all `(δ, d_r)` with `δ, d_r ≥ -10^{-9}`, while the cutoff `b_*`
+  depends on both `δ` and `d_r` (using the exact real logarithms `log_2(1.002064)`,
+  `-log_2(0.973)`, `-log_2(1 - μ(1 - 0.973))`).
 - Adding `θ = 0.00517263295017` yields total saving `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`! -/
 theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
     (hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :
