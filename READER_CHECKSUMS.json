@@ -1125,12 +1125,12 @@
     },
     {
       "path": "OuroborosTwoWindow/Sanity.lean",
-      "source_sha256": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
+      "source_sha256": "4601a44004d0c8f91128f50e369ce03ca9148ecc5f1e469298faa521d061d194",
       "source_lines": 458,
-      "reader_sha256": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
+      "reader_sha256": "4601a44004d0c8f91128f50e369ce03ca9148ecc5f1e469298faa521d061d194",
       "reader_lines": 458,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0",
+      "dossier_sha256": "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
       "dossier_code_sha256": "641ee2461f13e65b43c416bab89f5f99602d6e7e9a2c1ee7d8fdd5f4fd150709",
       "dossier_doc_slots": [
         [
@@ -1148,6 +1148,10 @@
           false,
           "mod_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "22a5182a89d68b4c88570e74797cb6208f6442a2c2b9574cd3189a54c6f20460",
+        "6f2a87410c785d5101902be6088db5f7862936edd31c04835f3394e9842809f0"
       ]
     },
     {
@@ -1286,17 +1290,17 @@
     },
     {
       "path": "OuroborosTwoWindow/fidelity.json",
-      "source_sha256": "436f11fcad16f432e4741ea038672d6068311bc1ae29f740aa129144c3814195",
-      "source_lines": 915,
-      "reader_sha256": "103a0338dfb3a3ed8a9e24f14c08da21d87dacff2fb63cab670dab7b256efd6f",
-      "reader_lines": 803,
-      "summary": "standalone reader metadata export"
+      "source_sha256": "2dde5d849c8f36280da8c45b38c0fdccad65541b16dc38636c408c5bbf57a55d",
+      "source_lines": 1023,
+      "reader_sha256": "91f0038aca8b7638900d3ad7de2ec2a3f6b6f7d52302990137c96a0d908c4bd6",
+      "reader_lines": 919,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "38359066fb6e7f82cf9d851a0381eadb38ab363c095f129aad5296da7db56fa9",
-      "source_lines": 5933,
-      "reader_sha256": "6ee9d0f88bcefe3c62cc5cb814559aea9ca5598a06726bb2e9e3e9e8232c219d",
+      "source_sha256": "4a1fb1a59f6b00f291e315dbf65ba91bc5296f96813e0ed4c2cd4cb5ed63fd81",
+      "source_lines": 5953,
+      "reader_sha256": "d11da6af47cdc4d6691b07353f524d33fffa4edee6d351fddcb8d3d794098fad",
       "reader_lines": 5260,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -1310,7 +1314,7 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5eda99654548bb355bf87c1dfae8abeb2d70c1b7c770a748d06a64d33a6091b4",
+      "source_sha256": "769ba7b9ecb6735e6401e06dccd39abb0d20a1988ce7fa46f3648bcd7960ce8d",
       "source_lines": 363,
       "reader_sha256": "95d28d576a149308bcab72353b4f1e242ab2b7a42af27d1924dec0e174ae77d8",
       "reader_lines": 360,

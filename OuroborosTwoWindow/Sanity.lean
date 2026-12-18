@@ -11,10 +11,10 @@ public import OuroborosTwoWindow
 import Mathlib.Tactic
 
 /-!
-# Definition Sanity & Non-Vacuity Witnesses (`OuroborosTwoWindow.Sanity`)
+# Definition Sanity & Hypothesis-Satisfiability Witnesses (`OuroborosTwoWindow.Sanity`)
 
 Provides:
-1. Canonical non-vacuity witness theorems (`∃ b₁, …, ∃ bₙ, True`) for every binder-bearing
+1. Canonical hypothesis-satisfiability witness theorems (`∃ b₁, …, ∃ bₙ, True`) for every binder-bearing
    compared theorem in `Challenge.lean` (with the sole external literature citation
    `SchlickeweiFivePlaceSubspace` tracked under `external_hypotheses` in `fidelity.json`;
    for the infeasibility theorem `bellman_dual_infeasible_100088820`, the witness also omits
@@ -33,7 +33,7 @@ namespace OuroborosTwoWindow.Sanity
 
 open OuroborosTwoWindow
 
-/-! ## 1. Non-Vacuity Witnesses for Binder-Bearing Compared Theorems (29) -/
+/-! ## 1. Hypothesis-Satisfiability Witnesses for Binder-Bearing Compared Theorems (29) -/
 
 theorem two_pow_mul_iterate_T10_nonvacuous :
     ∃ (k n : ℕ), True :=
