@@ -15,7 +15,7 @@ project:
     carry-automaton coupling at z = 1.002064 under the fixed suffix test-vector
     law suffixProb := perronProb suffixVecR (3/25) across shared-carry lift trees
     (one shared high lift bit per parent node), independent mismatch MGF bound,
-    uniform paired-product saving > 0.0052334 + 10^-8, scale benchmarks, and
+    uniform paired-product saving > 0.0052334 + 10^-8, scale arithmetic, and
     cycles of T_1, T_21, T_31.
     Parameterized by Schlickewei's five-place Subspace Theorem at {infinity, 2,
     3, 5, 7} (never axiomatized), proves wrap separation and, for each c = 1
@@ -45,10 +45,10 @@ sources:
       systems. Formalizes the version 4 proof pipeline across 36 compared theorems
       in pure-kernel Lean 4 (33 unconditional theorems and 3 asymptotic theorems
       parameterized explicitly by SchlickeweiFivePlaceSubspace, never
-      axiomatized): 15 of 19 paper claims are formalized in full, Theorem 2 is
-      partial at the paper level (one_window_pressure_00517263295017 certifies
-      the pressure bound and the two scalar 4-/6-copy numerical inequalities
-      directly without a separate multi-copy residue atom-dimension bridge),
+      axiomatized). Fifteen mathematical results and one arithmetic check are
+      unconditional. Theorem 2 contains two scalar inequalities, both proved
+      in one_window_pressure_00517263295017. Proposition 11 concerns scale
+      arithmetic alone. The geometric interpretation is a written deduction.
       Theorem 9's translated-suffix pairing is proved internally in
       TwoWindowMain.lean alongside the compared shared-lift tree bound
       carry_paired_tree_uniform_const, and Lemma 16, Theorem 1, and the
@@ -79,6 +79,17 @@ sources:
       Read primary open-access Annals PDF pp. 522-525 (Theorem 3.1, eqs.
       (3.9)-(3.10)). Quantitative Subspace Theorem context for porting explicit
       line-count bounds to five places.
+  - title: "A stopping time problem on the positive integers"
+    authors:
+      - "R. Terras"
+    id: "https://doi.org/10.4064/aa-30-3-241-252"
+    type: paper
+    location: "Acta Arithmetica 30 (1976), no. 3, 241-252"
+    relationship: background
+    note: >-
+      Bibliographic metadata checked. Lagarias (1985) corroborates the
+      classical parity-word bijection. ChartCoding.lean proves the five-chart
+      version in Lemma 14 directly as decimal_coding_bijective.
   - title: "The 3x + 1 problem and its generalizations"
     authors:
       - "Jeffrey C. Lagarias"
@@ -99,7 +110,33 @@ sources:
     note: >-
       Read primary open-access Zenodo PDF pp. 1-4, Prop. 15.5, Rem. 16.3,
       Secs. 17-18. Contrast between effective 2-adic linear-form bounds and
-      ineffective Subspace bounds, and 3n + d transfer parallel to T_c.
+      ineffective Subspace bounds. For odd d scaling on the 2-adic integers
+      is invertible, while on positive integers scaling by c reaches only cN.
+
+  - title: "Conditional Two-Window Bound N_T(X) = O(X^0.94476) for 3x+1 Infinite Stopping Times (Under Subspace Hypothesis)"
+    authors:
+      - "Tyler B. Hughes"
+    id: "collatz-two-window-non-descent"
+    type: paper
+    location: "Math Discoveries, edition 7 (12 December 2026)"
+    relationship: background
+    author_endorsement: participated
+    note: >-
+      The classical two-window argument uses a three-place Subspace hypothesis
+      and scalar Bernoulli contraction. The decimal argument uses five places
+      and a 60-state carry estimate. The proof does not assume the classical bound.
+
+  - title: "Two-window bounds for the first drop below the starting value"
+    type: other
+    location: "Unprinted internal research note (two-window-passage.md, date and priority undetermined)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      This unrefereed note reports the same decimal shell saving 0.0052334,
+      shared-carry method and paired suffix products. The paper supplies
+      proofs and Lean formalization without asserting priority. The note’s
+      separate two-parameter transport estimate relies on four unrefereed
+      inputs, none of which enters the proof of the decimal bound.
 
 related_formalizations: []
 
@@ -123,8 +160,7 @@ status:
     suffixProb := perronProb suffixVecR (3/25) on shared-carry lift trees (one
     shared high lift bit per parent node; translated-suffix pairing is proved
     internally in TwoWindowMain.lean), paired-product saving 0.0052334 + 10^-8,
-    scale benchmarks, and T_c transfer (scaling conjugates T_1 to T_c restricted
-    to cN for c > 1) and explicit cycles; plus 3 asymptotic theorems
+    scale arithmetic, and explicit cycles of T_1, T_21 and T_31; plus 3 asymptotic theorems
     (five-place wrap separation, Theorem 1, and unified T_c stopping-time bound
     on all of N) parameterized explicitly by SchlickeweiFivePlaceSubspace. Does
     not formalize Schlickewei's five-place Subspace Theorem itself, a separate
@@ -139,14 +175,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: >-
     Two compared-surface scope qualifications apply relative to prose summaries
@@ -171,14 +207,15 @@ fidelity:
     [1.00088819, 1.00088820]) apply to the explicit scale-10^18 test-vector
     branch law baseProb := perronProb baseVecR (122/1129), not via a formalized
     eigenvector perturbation bound to the exact Perron eigenvector; and in
-    Proposition 12, scaling by c > 1 conjugates T_1 to the restriction of T_c
-    to cN while ouroboros_Tc_two_window_bound holds on all of N.
+    Proposition 12, the scaling identity on cN is a written observation.
+    For each positive c congruent to 1 modulo 10, the conditional theorem
+    ouroboros_Tc_two_window_bound holds on all of N.
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via OuroborosTwoWindow/Verify.lean and OuroborosTwoWindow/Sanity.lean (zero sorry, zero admit, zero native_decide, and standard Lean 4 axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 36 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned OuroborosTwoWindow/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via OuroborosTwoWindow/Verify.lean and OuroborosTwoWindow/Sanity.lean (zero sorry, zero admit, zero native_decide, and standard Lean 4 axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 36 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 36 formal Lean theorem statements against their informal mathematical statements; the pinned OuroborosTwoWindow/fidelity.json records the claim-mapping ledger, hypothesis or parameter witness references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "OuroborosTwoWindow"

@@ -11,7 +11,7 @@ public import OuroborosTwoWindow
 /-!
 # OuroborosTwoWindow Axiom Verification Entrypoint
 
-Prints the axiom footprint of every public theorem exported by `OuroborosTwoWindow`
+Prints the axiom footprint of the 100 theorems listed below from `OuroborosTwoWindow`
 across all five library modules (`ChartCoding`, `CarryAutomaton`, `Certificates`,
 `PerronAndScales`, `TwoWindowMain`). Every theorem must rely solely on standard Lean 4
 axioms `{propext, Classical.choice, Quot.sound}` (`0 sorry`, `0 admit`, `0 native_decide`).

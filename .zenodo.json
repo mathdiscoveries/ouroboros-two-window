@@ -43,6 +43,11 @@
       "identifier": "https://doi.org/10.5281/zenodo.23019994",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-30-3-241-252",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
