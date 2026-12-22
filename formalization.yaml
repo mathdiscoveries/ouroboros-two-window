@@ -35,9 +35,9 @@ sources:
   - title: "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ouroboros-two-window"
+    id: "https://doi.org/10.5281/zenodo.25510530"
     type: paper
-    location: "https://mathdiscoveries.org/results/ouroboros-two-window"
+    location: "https://doi.org/10.5281/zenodo.25510530"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -55,6 +55,7 @@ sources:
       asymptotic part of Proposition 12 are parameterized explicitly by
       SchlickeweiFivePlaceSubspace. No human mathematician has yet refereed the
       proof.
+      Companion page: https://mathdiscoveries.org/results/ouroboros-two-window.
   - title: "The quantitative Subspace Theorem for number fields"
     authors:
       - "Hans Peter Schlickewei"
