@@ -40,7 +40,8 @@ standard axioms only):
    - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, chart-only slice gain caps on the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0`
      (Proposition 5(b): `direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
 5. **Propositions 11 & 12 unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
-   - Ball-silence floor `k > 8 × 10^9` (for `δ_S > 0`, `N > 0`), counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
+   - Ball-silence floor `k > 8 × 10^9` (for `δ_S > 0`, `N > 0`, `δ_S log_2 N < 10^{-9} k` and
+     `log_2 N ≥ 8 / δ_S`), counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
      `δ = 0` persistence at `k = 3.8 × 10^{10}`, and numerical arithmetic inequalities at
      `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}` (not an explicit onset threshold of the
      asymptotic wrap-separation theorem, whose `H₀` in `SchlickeweiFivePlaceSubspace` is existential).

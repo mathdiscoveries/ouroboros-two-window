@@ -80,7 +80,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 824,
+      "line": 825,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.Tc_affine_step_carry_transition",
       "snippet": "let E' : ℤ := num / 2",
@@ -123,7 +123,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 631,
+      "line": 632,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.affine_step_carry_transition",
       "snippet": "let E' : ℤ := num / 2",
@@ -195,7 +195,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 572,
+      "line": 573,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
       "snippet": "(baseOddLower12 c : ℝ) / 10 ^ 12 < baseProb c true ∧",
@@ -210,7 +210,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 576,
+      "line": 577,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.bellman_base_odds_bounds",
       "snippet": "|2 * baseProb c true - 1| < 19 / 100",
@@ -221,7 +221,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 598,
+      "line": 599,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
       "snippet": "theorem bellman_dual_infeasible_100088820 {z : ℝ} (hz : (100088820 / 10 ^ 8 : ℝ) ≤ z)",
@@ -236,7 +236,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 602,
+      "line": 603,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.bellman_dual_infeasible_100088820",
       "api": "Real.sqrt",
@@ -251,7 +251,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 586,
+      "line": 587,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
       "snippet": "(if m then (100088819 / 10 ^ 8 : ℝ) else 1) *",
@@ -266,7 +266,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 587,
+      "line": 588,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.bellman_primal_100088819",
       "api": "Real.sqrt",
@@ -375,7 +375,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 653,
+      "line": 654,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
       "snippet": "(if flip then (1002064 / 10 ^ 6 : ℝ) else 1) *",
@@ -390,7 +390,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 654,
+      "line": 655,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.carry_bellman_real_row",
       "api": "Real.sqrt",
@@ -405,7 +405,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 667,
+      "line": 668,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.carry_paired_tree_uniform_const",
       "snippet": "carryTreeSum i j s f tree ≤ (carryVMax : ℝ) / (carryVMin : ℝ) ∧",
@@ -434,7 +434,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 539,
+      "line": 540,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
       "snippet": "let θ : ℝ := 517263295017 / 10 ^ 14",
@@ -449,7 +449,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 550,
+      "line": 551,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.chart_only_slice_ceiling",
       "api": "Real.logb",
@@ -507,7 +507,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 735,
+      "line": 736,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "snippet": "Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η →",
@@ -522,7 +522,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 735,
+      "line": 736,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "api": "Real.logb",
@@ -537,7 +537,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 735,
+      "line": 736,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.five_place_wrap_separation",
       "snippet": "Real.logb 2 (D : ℝ) / (k : ℝ) - 1 ≤ η →",
@@ -548,7 +548,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 681,
+      "line": 682,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
       "snippet": "pairedMismatchMGF P w L c₁ c₂ ≤ (1 - ((1 - b ^ 2) / 2) + ((1 - b ^ 2) / 2) * w) ^ L",
@@ -563,7 +563,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 678,
+      "line": 679,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.independent_mismatch_mgf_bound",
       "snippet": "(hbias : ∀ c, |2 * P c true - 1| ≤ b)",
@@ -600,7 +600,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 493,
+      "line": 494,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.le_perronRadius_of_vec",
       "snippet": "(hL : ∀ c, L * v c ≤ (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c) :",
@@ -668,7 +668,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 512,
+      "line": 513,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "snippet": "(2 : ℝ) ^ (-(122 / 1129 : ℝ)) * perronRowSum baseVecR (122 / 1129 : ℝ) c /",
@@ -683,7 +683,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 515,
+      "line": 516,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "api": "Real.logb",
@@ -698,7 +698,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 517,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.one_window_pressure_00517263295017",
       "snippet": "(9981 : ℝ) / 10000 < 1 - Real.logb 2 (1 + ((19 : ℝ) / 100) ^ 4) ∧",
@@ -709,7 +709,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 860,
+      "line": 861,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -738,7 +738,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 860,
+      "line": 861,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.ouroboros_Tc_two_window_bound",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -749,7 +749,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 758,
+      "line": 759,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -764,7 +764,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 758,
+      "line": 759,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.ouroboros_two_window_main",
       "snippet": "(2 : ℝ) ^ ((1 - 52334 / 10 ^ 7 - 1 / 10 ^ 8 : ℝ) * (k : ℝ))) ∧",
@@ -789,7 +789,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 696,
+      "line": 697,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
       "snippet": "(hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :",
@@ -804,7 +804,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 707,
+      "line": 708,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.paired_product_0052334_uniform_saving",
       "api": "Real.logb",
@@ -865,7 +865,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 485,
+      "line": 486,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perronRadius_le_of_vec",
       "snippet": "(hR : ∀ c, (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c ≤ R * v c) :",
@@ -880,7 +880,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 473,
+      "line": 474,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "snippet": "(heig : ∀ c, (1 / 2 : ℝ) * (2 : ℝ) ^ (-t) * perronRowSum v t c = ρ * v c) :",
@@ -897,7 +897,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 477,
+      "line": 478,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "api": "Real.sqrt",
@@ -912,7 +912,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 474,
+      "line": 475,
       "kind": "nat_truncating_sub",
       "declaration": "OuroborosTwoWindow.perron_symmetry_p0_p1_eq_one",
       "snippet": "1 - perronProb v t 0 true = perronProb v t 1 true ∧",
@@ -923,7 +923,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 441,
+      "line": 442,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.perron_word_weight_lower",
       "snippet": "(hrow : ∀ c, (2 : ℝ) ^ (-t) * perronRowSum v t c / v c ≤ (2 : ℝ) ^ H)",
@@ -982,7 +982,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 524,
+      "line": 525,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.sigma10_three_point_bracket",
       "snippet": "(51726329501765 : ℝ) / 10 ^ 16 < sigma10 ∧",
@@ -997,7 +997,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 774,
+      "line": 775,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
       "snippet": "δ_S * Real.logb 2 N < (1 / 10 ^ 9 : ℝ) * k →",
@@ -1012,7 +1012,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 774,
+      "line": 775,
       "kind": "junk_value_api",
       "declaration": "OuroborosTwoWindow.subspace_scale_benchmarks",
       "api": "Real.logb",
@@ -1042,7 +1042,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 645,
+      "line": 646,
       "kind": "division_operator",
       "declaration": "OuroborosTwoWindow.suffix_tilt_pressure_cert",
       "snippet": "(2 : ℝ) ^ (-(3 / 25 : ℝ)) * (perronRowSum suffixVecR (3 / 25 : ℝ) c / suffixVecR c) <",
@@ -1105,14 +1105,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "OuroborosTwoWindow/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "fce35659f10e29de5d101e958084c887352ea621d8fa7e3eff584c0a776bcced",
+  "sources_sha256": "39e166c5a10e34e35148463c21193a536349ef740a6ae6b3f63952447105c6b8",
   "per_file_sha256": {
     "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
     "OuroborosTwoWindow/CarryAutomaton.lean": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
     "OuroborosTwoWindow/Certificates.lean": "91ac49b62cb16bbff81448d750cf126eb08faeedfa593a2b3ce56e43c5038a48",
-    "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+    "OuroborosTwoWindow/ChartCoding.lean": "92dff74cc672d6c0057b43c63e9363cef037eccd29692e987d133c8747951d70",
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-    "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
+    "OuroborosTwoWindow/PerronAndScales.lean": "de6486ee4378a6088cda00c1aef287e754fcc73e5b797722e50bc8c0720c4758",
     "OuroborosTwoWindow/Sanity.lean": "4601a44004d0c8f91128f50e369ce03ca9148ecc5f1e469298faa521d061d194",
     "OuroborosTwoWindow/TwoWindowMain.lean": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
     "OuroborosTwoWindow/Verify.lean": "a3743eb3bb1738dd7685b7b3db7e379c9a98454f7c6644bad29d9883c65f9551"
@@ -1122,9 +1122,9 @@
     "OuroborosTwoWindow.lean": "929bc82349d49d6a0a2b7b2cbfc06b08f565ea965b4f328b1ac42465d438ba6c",
     "OuroborosTwoWindow/CarryAutomaton.lean": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
     "OuroborosTwoWindow/Certificates.lean": "91ac49b62cb16bbff81448d750cf126eb08faeedfa593a2b3ce56e43c5038a48",
-    "OuroborosTwoWindow/ChartCoding.lean": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
+    "OuroborosTwoWindow/ChartCoding.lean": "92dff74cc672d6c0057b43c63e9363cef037eccd29692e987d133c8747951d70",
     "OuroborosTwoWindow/Defs.lean": "faca3c70da842a1c2884630b8914e6582b519211ed69f1d47f4923430128bef1",
-    "OuroborosTwoWindow/PerronAndScales.lean": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
+    "OuroborosTwoWindow/PerronAndScales.lean": "de6486ee4378a6088cda00c1aef287e754fcc73e5b797722e50bc8c0720c4758",
     "OuroborosTwoWindow/TwoWindowMain.lean": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "2661e085833ebb67ed661623c38b26ef43b319280c6b06bc40c00832d169857e"

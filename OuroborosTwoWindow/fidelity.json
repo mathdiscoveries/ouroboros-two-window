@@ -5,7 +5,7 @@
   "blocking_reds": 0,
   "target": "OuroborosTwoWindow",
   "spec_module": "Challenge",
-  "sources_sha256": "fce35659f10e29de5d101e958084c887352ea621d8fa7e3eff584c0a776bcced",
+  "sources_sha256": "39e166c5a10e34e35148463c21193a536349ef740a6ae6b3f63952447105c6b8",
   "scope": "Statement fidelity of 36 compared pure-kernel Lean 4 theorems in pure mathematics, 12 main and 24 supporting. Of these, 33 are unconditional and 3 explicitly assume SchlickeweiFivePlaceSubspace. Reviewed 53 packet definitions, 76 footgun signoffs, 29 required nonvacuity witnesses and 7 binder-free cases with coverage inapplicable after citation removal. The 53 affirmative and 53 negative definition tests cover 52 testable packet declarations plus CarryTree.brecOn.go. Proof status follows the supplied metadata.",
   "external_hypotheses": [
     {

@@ -258,7 +258,9 @@ alignment:
         Perron transition law on every chart.
     - name: "perron_word_weight_lower"
       informal: >-
-        Section 2 eq. (5): telescoping Perron word-weight lower bound
+        Section 2 eq. (5): for 0 < vmin <= v_c <= vmax and
+        2^(-t) perronRowSum(v, t, c) / v_c <= 2^H on every chart c,
+        telescoping Perron word-weight lower bound
         (vmin / vmax) * 2^(-H |w|) * (D(w) / 2^|w|)^t <= lawWordProb.
     - name: "decimal_charts_strongly_connected"
       informal: >-
@@ -366,7 +368,8 @@ alignment:
     - name: "subspace_scale_benchmarks"
       informal: >-
         Proposition 11: numerical arithmetic scale benchmarks — ball-silence
-        floor k > 8e9 for delta_S > 0 and N > 0, Stage-1 witness margin in
+        floor k > 8e9 for delta_S > 0, N > 0, delta_S log_2 N < 1e-9 k and
+        log_2 N >= 8 / delta_S, Stage-1 witness margin in
         (0.1495, 0.1496) at k = 3.6e10, delta = 0 persistence at k = 3.8e10, and arithmetic inequalities at
         k = 5.5e10 and k = 1.5e11 (certifying the stated numerical inequalities,
         not an explicit onset threshold of the asymptotic wrap-separation

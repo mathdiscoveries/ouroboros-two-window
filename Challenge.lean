@@ -433,8 +433,9 @@ theorem perron_prob_sum_one {v : Fin 5 → ℝ} (hv : ∀ c, 0 < v c) (t : ℝ) 
   sorry
 
 /-- **Exact telescoping word-weight lower bound:**
-If `∀ c, 2^(-t) · perronRowSum v t c / v c ≤ 2^H` (`v c ∈ [vmin, vmax]`), then every word `w`
-from chart `c` has Perron probability at least `(vmin / vmax) · 2^(-H |w|) · (D(w) / 2^|w|)^t`. -/
+If `∀ c, 2^(-t) · perronRowSum v t c / v c ≤ 2^H` and `0 < vmin ≤ v c ≤ vmax` for every
+chart `c`, then every word `w` from chart `c` has Perron probability at least
+`(vmin / vmax) · 2^(-H |w|) · (D(w) / 2^|w|)^t`. -/
 theorem perron_word_weight_lower {v : Fin 5 → ℝ} {t H vmin vmax : ℝ}
     (hv : ∀ c, 0 < v c) (hmin_pos : 0 < vmin)
     (hbnd : ∀ c, vmin ≤ v c ∧ v c ≤ vmax)
