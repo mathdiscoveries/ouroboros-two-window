@@ -12,9 +12,9 @@
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "400a8d03ce95d18aa6896b491c66ec23a2eb11882db1d431cc52feda4549d518",
+      "source_sha256": "7b0d7d2dd8c74a3ca30cf81a6fc55b6febaaf041767cf4e42edcf02189fcccf2",
       "source_lines": 866,
-      "reader_sha256": "400a8d03ce95d18aa6896b491c66ec23a2eb11882db1d431cc52feda4549d518",
+      "reader_sha256": "7b0d7d2dd8c74a3ca30cf81a6fc55b6febaaf041767cf4e42edcf02189fcccf2",
       "reader_lines": 866,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "20bcde65f90d62eebab158da99cd13fc6fd31302ae602ab234279c435e1e8f17",
@@ -453,12 +453,12 @@
     },
     {
       "path": "OuroborosTwoWindow/CarryAutomaton.lean",
-      "source_sha256": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
+      "source_sha256": "03ba5e9760a477d9d2571f5d209d6b64aa86c0a50d1ca3410c9e2ad53fb7c795",
       "source_lines": 578,
-      "reader_sha256": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
+      "reader_sha256": "03ba5e9760a477d9d2571f5d209d6b64aa86c0a50d1ca3410c9e2ad53fb7c795",
       "reader_lines": 578,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15",
+      "dossier_sha256": "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
       "dossier_code_sha256": "ed4f882d19cebe7cd3fef60383c3f2d37c2af8273bb4cbff0626963178da3791",
       "dossier_doc_slots": [
         [
@@ -556,6 +556,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "e8546ce9b10bb034483d480734fd574bd2867be9cabd5f3414b89ee2b05360d7",
+        "6a01394372a45beafcc6724c336be0500df01ec9dad12a8fd72978246ac5cf15"
       ]
     },
     {
@@ -687,9 +691,9 @@
     },
     {
       "path": "OuroborosTwoWindow/ChartCoding.lean",
-      "source_sha256": "92dff74cc672d6c0057b43c63e9363cef037eccd29692e987d133c8747951d70",
+      "source_sha256": "cbbe3413ca43b9fa5adb3a122d18fb8fc1971e70bb7c051d2adc69c199222b93",
       "source_lines": 693,
-      "reader_sha256": "92dff74cc672d6c0057b43c63e9363cef037eccd29692e987d133c8747951d70",
+      "reader_sha256": "cbbe3413ca43b9fa5adb3a122d18fb8fc1971e70bb7c051d2adc69c199222b93",
       "reader_lines": 693,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "e6fa69c4b6a842dec6f675fdd1c550511ba94c136a08bf24dc526762af174ccc",
@@ -1041,9 +1045,9 @@
     },
     {
       "path": "OuroborosTwoWindow/PerronAndScales.lean",
-      "source_sha256": "de6486ee4378a6088cda00c1aef287e754fcc73e5b797722e50bc8c0720c4758",
+      "source_sha256": "60fe6d26b8634c9bf052fef8dff77051abe32bc224c2b43cfe1c1965137885c9",
       "source_lines": 2230,
-      "reader_sha256": "de6486ee4378a6088cda00c1aef287e754fcc73e5b797722e50bc8c0720c4758",
+      "reader_sha256": "60fe6d26b8634c9bf052fef8dff77051abe32bc224c2b43cfe1c1965137885c9",
       "reader_lines": 2230,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "2d529dcef4f96a43ec8ed2f0a53e2e760c6887f422a0866eed1a2ecb59920387",
@@ -1254,12 +1258,12 @@
     },
     {
       "path": "OuroborosTwoWindow/TwoWindowMain.lean",
-      "source_sha256": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
+      "source_sha256": "ab53e38602d2a7afbadf4fe67f9fd546712b390bbab84e976a827724eeb3fb96",
       "source_lines": 3954,
-      "reader_sha256": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
+      "reader_sha256": "ab53e38602d2a7afbadf4fe67f9fd546712b390bbab84e976a827724eeb3fb96",
       "reader_lines": 3954,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261",
+      "dossier_sha256": "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
       "dossier_code_sha256": "f65976b564cb1625d9284e25243ec564817e3bac5f61e5efdddcd2d617868058",
       "dossier_doc_slots": [
         [
@@ -1372,6 +1376,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "bf87f4d2a2e6ac477c7345792f70371ad82beca7e1b62d90c782cf4202a82bd1",
+        "d493d50e23ddb965508e5da88972f0c7e25a2206428f53ea8551bd9188640261"
       ]
     },
     {
@@ -1403,15 +1411,15 @@
       "path": "OuroborosTwoWindow/fidelity.json",
       "source_sha256": "2dde5d849c8f36280da8c45b38c0fdccad65541b16dc38636c408c5bbf57a55d",
       "source_lines": 1023,
-      "reader_sha256": "b56b155a87a0695af9dafd81386812ba836327e54d83875825adf6704ea42634",
+      "reader_sha256": "53c5d50ab7c13a25258b57d5e09e572671e50de0cfd6885bb917ad830bf9b68a",
       "reader_lines": 919,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "OuroborosTwoWindow/receipt.json",
-      "source_sha256": "d6c098c36fd380642b3657a8896d9ecfd2859f5b55ef5369ed4941aab3fcb58c",
-      "source_lines": 5955,
-      "reader_sha256": "0228cfb31c790e999ec411bd30d18faa7ef1af1f9544b964cb7936382ed18192",
+      "source_sha256": "3860b9a6913a5a38d8dfe814ebf038c84f5823b935fe03a973596eaef34c187b",
+      "source_lines": 5958,
+      "reader_sha256": "5192e0ce7ce5fbad388892c7a454970e90ad42047c4cbb0c72583a2cbc365a52",
       "reader_lines": 5260,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -1425,10 +1433,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "295cb2f6ba062b6e10f7451d2852b57314841e81b7bb12a866817b7e8c9aa4fd",
-      "source_lines": 403,
-      "reader_sha256": "a94c19b01896aa6cd9feb76f938d27f951dc5c5ce28b2ce0dfdee1e183381e54",
-      "reader_lines": 401,
+      "source_sha256": "e4582cb4e68799ed322bcc959c2fbb319545910c1511b21e6ee7a1077c051557",
+      "source_lines": 410,
+      "reader_sha256": "4ffbbd0c821ce19a45c6194de6757a19110af7b1701a709e44759a76f9f2b8e8",
+      "reader_lines": 408,
       "summary": "standalone reader metadata export"
     },
     {

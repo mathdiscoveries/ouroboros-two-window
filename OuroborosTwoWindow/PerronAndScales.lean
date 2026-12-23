@@ -2038,8 +2038,8 @@ theorem Tc_coding_bijective {c : ℕ} (hc : c % 10 = 1) (k : ℕ) :
     exact Fin.ext hmod
   · simp [Fintype.card_fin, Fintype.card_prod, Fintype.card_pi, Fintype.card_bool]
 
-/-- **Exact `T_c` never-dropping multiplier floor (`c ≡ 1 (mod 10)`):**
-if `(Tc c)^[r] n ≥ n` for `0 ≤ r ≤ j` and `n ≥ c / (2^ε - 1)`, then `decMultC c r n ≥ 2^{(1 - ε) r}`. -/
+/-- **Exact `T_c` never-dropping multiplier floor (`c ≡ 1 (mod 10)`):** for `ε > 0` and `n ≥ 1`, if
+`(Tc c)^[r] n ≥ n` for `0 ≤ r ≤ j` and `n ≥ c / (2^ε - 1)`, then `decMultC c r n ≥ 2^{(1 - ε) r}` for `0 ≤ r ≤ j`. -/
 theorem Tc_mult_floor_of_never_drops {c n j : ℕ} {ε : ℝ}
     (hc : c % 10 = 1) (hn : 1 ≤ n) (hε : 0 < ε)
     (hbig : (c : ℝ) / ((2 : ℝ) ^ ε - 1) ≤ (n : ℝ))

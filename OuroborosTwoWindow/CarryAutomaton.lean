@@ -32,8 +32,8 @@ Lemma 18, and Theorem 9):
    - `swap_carry_state_invariant`: swapping `(x, y)` leaves both tracked residues `(s, f)`
      identically unchanged.
 2. **Suffix-tilt (`u = 3/25`) probability brackets (`digitPow3_25_bounds`, `suffixProb_le_hi15`):**
-   - Pure-`Nat` `25`-th power checks (`decide +kernel`) enclosing `a_c^{3/25}` and all 10
-     Perron edge probabilities at scale `10^{15}`.
+   - Pure-`Nat` `25`-th power checks (`decide +kernel`) enclosing `a_c^{3/25}` and bounding all
+     10 Perron edge probabilities from above at scale `10^{15}`.
 3. **Pure-kernel 120-row carry-coupling certificate (`carry_all_rows_ok`, `carry_bellman_real_row`):**
    - Exact verification of all 5 identity rows (`i = j, s = 1, o = 0`) and all 115 strict
      Bellman rows at `z = 1.002064` with ZERO `native_decide`.

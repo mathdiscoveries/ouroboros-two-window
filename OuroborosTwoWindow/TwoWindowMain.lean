@@ -22,9 +22,9 @@ solely by `SchlickeweiFivePlaceSubspace` (Schlickewei 1992, Compositio Math. 82,
 eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized; full scope in `BARRIERS.md`):
 
 1. **Five-place `{∞, 2, 3, 5, 7}` linear-form product & Lemma 16 (`five_place_wrap_separation`):**
-   - `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`,
-     primitive reduction (`primitive_fivePlaceProduct_le`), and uniform modulo-`2^r` shift
-     injectivity across all `{3, 5, 7}`-smooth multipliers `D` with `k⁻¹ log_2 D - 1 ≤ η`.
+   - `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`, primitive reduction
+     (`primitive_fivePlaceProduct_le`), and, for large `k` and `r` (thresholds and windows: theorem
+     docstring), modulo-`2^r` shift injectivity uniform in `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`.
 2. **Exact 60-state carry-tree pairing for every odd-offset map `T_c` (`c ≡ 1 (mod 10)`):**
    - Generalized `2`-adic affine carry transition tracking `o = (c · E · D) mod 4` (valid for all
      odd `c`, including `c ≡ 3 (mod 4)` such as `T_31`).

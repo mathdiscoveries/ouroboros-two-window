@@ -670,8 +670,8 @@ theorem carry_paired_tree_uniform_const {L : ℕ} (i j : Fin 5) (s f : Bool) (tr
   sorry
 
 /-- **Inductive independent mismatch MGF bound (Lemma 19, `lem:mismatch-mgf`):**
-If every chart has `p_0 + p_1 = 1` and `|2 p_1 - 1| ≤ b`, then for every `w ∈ [0, 1]`,
-`pairedMismatchMGF P w L c₁ c₂ ≤ (1 - μ + μ w)^L` where `μ = (1 - b^2) / 2`. -/
+If every chart has `p_0, p_1 ≥ 0`, `p_0 + p_1 = 1` and `|2 p_1 - 1| ≤ b`, then for every
+`w ∈ [0, 1]`, `pairedMismatchMGF P w L c₁ c₂ ≤ (1 - μ + μ w)^L` where `μ = (1 - b^2) / 2`. -/
 theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
     (hpos : ∀ c a, 0 ≤ P c a)
     (hsum : ∀ c, P c false + P c true = 1)

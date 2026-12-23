@@ -349,17 +349,24 @@ alignment:
         and ouroboros_Tc_two_window_bound).
     - name: "independent_mismatch_mgf_bound"
       informal: >-
-        Lemma 19: inductive independent mismatch MGF bound <= (1 - mu + mu w)^L
-        with mu = (1 - b^2) / 2.
+        Lemma 19: for nonnegative branch laws with p_0 + p_1 = 1 and
+        |2 p_1 - 1| <= b on every chart (b >= 0) and every w in [0, 1], the
+        independent mismatch MGF of length L is at most (1 - mu + mu w)^L with
+        mu = (1 - b^2) / 2.
     - name: "paired_product_0052334_uniform_saving"
       informal: >-
         Theorem 10: uniform two-window saving > 0.0052334 + 10^-8 across all
         slices (delta, d_r) with delta >= -10^-9 and d_r >= -10^-9.
     - name: "five_place_wrap_separation"
       informal: >-
-        Lemma 16: conditional solely on SchlickeweiFivePlaceSubspace, uniform
-        modulo-2^r shift injectivity across all {3, 5, 7}-smooth multipliers D
-        with k^(-1) log_2 D - 1 <= eta.
+        Lemma 16: conditional solely on SchlickeweiFivePlaceSubspace, for
+        0 < tau < 1, eps, eta, sigma > 0 with tau + eta + eps + sigma < 1 and
+        C >= 1, there is k_0 such that for all k >= k_0, every
+        {3, 5, 7}-smooth multiplier D with omega := k^(-1) log_2 D - 1 <= eta
+        and every r >= (tau + max(0, omega) + eps + sigma) k, reduction modulo
+        2^r is injective on the integers d with |d - t 2^(k + m) / D| <= R for
+        some integer t with |t| <= C D 2^(-m), where m = floor((1 - tau) k)
+        and 0 <= R <= k^C 2^(eps k).
     - name: "ouroboros_two_window_main"
       informal: >-
         Theorem 1: conditional solely on SchlickeweiFivePlaceSubspace,
