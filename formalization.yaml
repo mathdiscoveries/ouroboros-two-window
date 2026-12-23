@@ -6,7 +6,7 @@ project:
   description: >-
     Lean 4 and Mathlib formalization of the two-window stopping-time bound for
     decimal Ouroboros T(n) = n/2 (even), ((n mod 10)n + 1)/2 (odd), and odd-offset
-    maps T_c (c = 1 mod 10, where multiplication by c conjugates T_1 onto the
+    maps T_c (positive integer c = 1 mod 10, where multiplication by c conjugates T_1 onto the
     invariant subset cN via T_c(n) = c * T_1(n/c)). Unconditionally proves the 5-chart coding bijection,
     affine/intercept formulas, Perron-Frobenius symmetry, three-point bracket
     0.0051726329501765 < sigma_10 < 0.00517263295019, chart-only Bellman
@@ -18,9 +18,9 @@ project:
     uniform paired-product saving > 0.0052334 + 10^-8, scale arithmetic, and
     cycles of T_1, T_21, T_31.
     Parameterized by Schlickewei's five-place Subspace Theorem at {infinity, 2,
-    3, 5, 7} (never axiomatized), proves wrap separation and, for each c = 1
-    (mod 10), shell threshold k_0(c) and constant C_c > 0 with N_{T_c}(X) <= C_c
-    X^0.9947666. Archive: https://mathdiscoveries.org/results/ouroboros-two-window
+    3, 5, 7} (never axiomatized), proves wrap separation and, for each such c,
+    shell threshold k_0(c) and constant C_c > 0 with N_{T_c}(X) <= C_c
+    X^0.9947666 for natural X >= 1. Archive: https://mathdiscoveries.org/results/ouroboros-two-window
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -271,9 +271,11 @@ alignment:
         5-chart Markov chain is constant across all five charts.
     - name: "perron_symmetry_p0_p1_eq_one"
       informal: >-
-        Proposition 4: exact Perron symmetry 1 - p_0(t) = p_1(t) =
-        (2^(1 + t) rho)^(-1), p_0(t) + p_1(t) = 1, and unit Hellinger affinity
-        on {0, 1} mismatches for every real t.
+        Proposition 4: for every real t and every positive right eigenvector v
+        of M_t with eigenvalue rho > 0, the edge probabilities built from v
+        satisfy 1 - p_0(t) = p_1(t) = (2^(1 + t) rho)^(-1) and
+        p_0(t) + p_1(t) = 1, and the Hellinger affinity on a mismatch between
+        charts 0 and 1 equals 1.
     - name: "perronRadius_le_of_vec"
       informal: >-
         Section 2: Collatz-Wielandt upper bound on perronRadius t from any
@@ -300,8 +302,11 @@ alignment:
       informal: >-
         Proposition 5: lower pressure witnesses at t = 1/10 and 3/25,
         chart-only slice gains evaluated on the zero-prefix-excess slice
-        delta = 0.00025 and d_r = 0 (Proposition 5(b): direct < 3.001e-5,
-        far-pair < 2.932e-5, close-pair < 0), and soft-lift saving > 0.00519874.
+        delta = 0.00025 and d_r = 0 at tau_lo = 0.47, tau_hi = 0.495,
+        cut = 0.45 and z = 1.00088819 (Proposition 5(b): direct < 3.001e-5,
+        far-pair < 2.932e-5, close-pair < 0), and soft-lift saving > 0.00519874
+        at the same z with beta = 1/2, m = 0.4572 and eta = 0.00024167, for
+        slice values delta in {-10^-9, 0, eta}.
     - name: "bellman_base_odds_bounds"
       informal: >-
         Section 3.3: exact 10^-12 probability enclosures on all 5 charts for
@@ -370,8 +375,9 @@ alignment:
     - name: "ouroboros_two_window_main"
       informal: >-
         Theorem 1: conditional solely on SchlickeweiFivePlaceSubspace,
-        |S_k| <= 2^((1 - 0.0052334 - 10^-8) k) for large k and
-        N_T(X) <= C * X^0.9947666 for all X >= 1.
+        |S_k| <= 2^((1 - 0.0052334 - 10^-8) k) for all sufficiently
+        large k, and there exists a real C > 0 with N_T(X) <= C * X^0.9947666
+        for all natural numbers X >= 1.
     - name: "subspace_scale_benchmarks"
       informal: >-
         Proposition 11: numerical arithmetic scale benchmarks — ball-silence
@@ -386,15 +392,15 @@ alignment:
       informal: >-
         Proposition 12 affine: exact k-step affine formula
         2^k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n for all
-        c = 1 (mod 10).
+        positive integers c = 1 (mod 10) and natural numbers k, n.
     - name: "Tc_coding_bijective"
       informal: >-
         Proposition 12 coding: exact 5-chart coding bijection modulo 5 * 2^k
-        for every c = 1 (mod 10).
+        for every positive integer c = 1 (mod 10).
     - name: "Tc_affine_step_carry_transition"
       informal: >-
         Proposition 12 carry: exact 2-adic carry-transition invariance for
-        every odd c.
+        every odd integer c.
     - name: "Tc_explicit_cycles"
       informal: >-
         Proposition 12 cycles: explicit verification of fixed points and
@@ -402,7 +408,7 @@ alignment:
     - name: "ouroboros_Tc_two_window_bound"
       informal: >-
         Proposition 12 asymptotic: conditional solely on
-        SchlickeweiFivePlaceSubspace, for each fixed c = 1 (mod 10) there exist
+        SchlickeweiFivePlaceSubspace, for each fixed positive integer c = 1 (mod 10) there exist
         a c-dependent shell threshold k_0(c) and constant C_c > 0 such that
         |S_{c,k}| <= 2^((1 - 0.0052334 - 10^-8) k) for all k >= k_0(c) and
-        N_{T_c}(X) <= C_c * X^0.9947666 for all X >= 1.
+        N_{T_c}(X) <= C_c * X^0.9947666 for all natural numbers X >= 1.

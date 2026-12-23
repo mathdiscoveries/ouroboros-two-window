@@ -37,15 +37,15 @@ standard axioms only):
      `0.0051726329501765 < sigma10 < 0.00517263295019` using 23-digit unimodular 5-term `atanh`
      prime logs and a 15-term MVT Taylor `exp` enclosure.
 4. **Proposition 5 (`chart_only_slice_ceiling`):**
-   - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, chart-only slice gain caps on the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0`
-     (Proposition 5(b): `direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874`.
+   - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, slice gain caps at `δ = 0.00025`, `d_r = 0`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, `z = 1.00088819`
+     (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874` at the same `z`, `β = 1/2`, `m = 0.4572`, `η = 0.00024167`, `δ ∈ {-10⁻⁹, 0, η}`.
 5. **Propositions 11 & 12 unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
    - Ball-silence floor `k > 8 × 10^9` (for `δ_S > 0`, `N > 0`, `δ_S log_2 N < 10^{-9} k` and
      `log_2 N ≥ 8 / δ_S`), counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
      `δ = 0` persistence at `k = 3.8 × 10^{10}`, and numerical arithmetic inequalities at
      `k = 5.5 × 10^{10}` and `k = 1.5 × 10^{11}` (not an explicit onset threshold of the
      asymptotic wrap-separation theorem, whose `H₀` in `SchlickeweiFivePlaceSubspace` is existential).
-   - Odd-offset maps `Tc c` (`c ≡ 1 (mod 10)`): identical 5-chart transitions, `k`-step affine formula
+   - Odd-offset maps `Tc c` (positive integer `c ≡ 1 (mod 10)`): identical 5-chart transitions, `k`-step affine formula
      `2^k T_c^k(n) = D_k n + c B_k`, exact modulo-`5 · 2^k` coding bijection, never-dropping floor,
      exact carry-step invariance, and verified cycles of `T_1`, `T_21`, and `T_31`.
 -/
@@ -1834,7 +1834,7 @@ theorem subspace_scale_benchmarks :
     · rw [h55_eq]; norm_num at h55_hi ⊢; linarith
     · rw [h150_eq]; norm_num at h150_hi ⊢; linarith
 
-/-! ### 5.1. Odd-Offset Decimal Family `T_c` (`c ≡ 1 (mod 10)`) -/
+/-! ### 5.1. Odd-Offset Decimal Family `T_c` (positive integer `c ≡ 1 (mod 10)`) -/
 
 theorem Tc_one_eq_T10 : Tc 1 = T10 := rfl
 
@@ -1898,7 +1898,7 @@ theorem decMultC_odd (c k n : ℕ) : decMultC c k n % 2 = 1 := by
 theorem decMultC_pos (c k n : ℕ) : 0 < decMultC c k n := by
   have := decMultC_odd c k n; omega
 
-/-- **Odd-offset `T_c` `k`-step affine formula (`c ≡ 1 (mod 10)`):**
+/-- **Odd-offset `T_c` `k`-step affine formula (positive integer `c ≡ 1 (mod 10)`):**
 `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 theorem two_pow_mul_iterate_Tc {c : ℕ} (hc : c % 10 = 1) (k n : ℕ) :
     2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n := by
@@ -2027,7 +2027,7 @@ theorem Tc_mod_five_two_pow_eq {c : ℕ} (hc : c % 10 = 1) {k n₁ n₂ : ℕ}
   have hcop : Nat.Coprime 5 (2 ^ k) := Nat.Coprime.pow_right k (by decide)
   exact (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨hmod5, hmod2 k le_rfl⟩
 
-/-- **Exact `T_c` 5-chart coding bijection modulo `5 · 2^k` for every `c ≡ 1 (mod 10)`.** -/
+/-- **Exact `T_c` 5-chart coding bijection modulo `5 · 2^k` for every positive integer `c ≡ 1 (mod 10)`.** -/
 theorem Tc_coding_bijective {c : ℕ} (hc : c % 10 = 1) (k : ℕ) :
     Function.Bijective (fun x : Fin (5 * 2 ^ k) => (chartOf x.val, decParityWordC c k x.val)) := by
   rw [Fintype.bijective_iff_injective_and_card]
@@ -2038,7 +2038,7 @@ theorem Tc_coding_bijective {c : ℕ} (hc : c % 10 = 1) (k : ℕ) :
     exact Fin.ext hmod
   · simp [Fintype.card_fin, Fintype.card_prod, Fintype.card_pi, Fintype.card_bool]
 
-/-- **Exact `T_c` never-dropping multiplier floor (`c ≡ 1 (mod 10)`):** for `ε > 0` and `n ≥ 1`, if
+/-- **Exact `T_c` never-dropping multiplier floor (positive integer `c ≡ 1 (mod 10)`):** for `ε > 0` and `n ≥ 1`, if
 `(Tc c)^[r] n ≥ n` for `0 ≤ r ≤ j` and `n ≥ c / (2^ε - 1)`, then `decMultC c r n ≥ 2^{(1 - ε) r}` for `0 ≤ r ≤ j`. -/
 theorem Tc_mult_floor_of_never_drops {c n j : ℕ} {ε : ℝ}
     (hc : c % 10 = 1) (hn : 1 ≤ n) (hε : 0 < ε)
@@ -2129,7 +2129,7 @@ theorem Tc_mult_floor_of_never_drops {c n j : ℕ} {ε : ℝ}
     congr 1; ring
   rwa [hexp] at hdiv
 
-/-- **Exact `T_c` carry-transition invariance (`c` odd):**
+/-- **Exact `T_c` carry-transition invariance (`c` an odd integer):**
 Dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
 flip bit `f = (E D) mod 2` obeying the EXACT same transition law as `c = 1`. -/
 theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}

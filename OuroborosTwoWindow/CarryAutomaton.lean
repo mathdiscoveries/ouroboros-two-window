@@ -26,9 +26,9 @@ Lemma 18, and Theorem 9):
    - `affine_step_carry_transition`: given `D · y = M · x + E` with odd `D, M`, odd branch
      multipliers `A, B`, and `2 x' = A x + a`, `2 y' = B y + b` (`b ≡ a + E (mod 2)`), the
      child relation `D' · y' = M' · x' + E'` has odd `D', M'`, exact integer offset `E'`,
-     tracked slope `(M' D') mod 4 = (s B A) mod 4`, and tracked offset parity
-     `(E' D') mod 2 = ((B o + b - s' a) / 2) mod 2` determined solely by parent lift
-     `o = (E D) mod 4 ∈ {f, f + 2}`.
+     tracked slope `s' = (M' D') mod 4 = (s B A) mod 4`, and tracked offset parity
+     `(E' D') mod 2 = ((B o + b - s' a) / 2) mod 2`, where `o = (E D) mod 4 ∈ {f, f + 2}` is the
+     parent lift; the parity depends on `s`, `o` and the branch data `A, B, a, b`.
    - `swap_carry_state_invariant`: swapping `(x, y)` leaves both tracked residues `(s, f)`
      identically unchanged.
 2. **Suffix-tilt (`u = 3/25`) probability brackets (`digitPow3_25_bounds`, `suffixProb_le_hi15`):**
@@ -77,7 +77,7 @@ theorem swap_carry_state_invariant (D M E x y : ℤ) (hrel : D * y = M * x + E) 
 If `D · y = M · x + E` (`D, M` odd), `2 x' = A x + a`, `2 y' = B y + b` (`A, B` odd,
 `b ≡ a + E (mod 2)`), then `D' = D A`, `M' = M B`, `E' = (A B E + D A b - M B a) / 2`
 satisfies exact integrality, `D' · y' = M' · x' + E'`, and the exact mod-4 / mod-2
-automaton transition laws using only `s = (M D) mod 4` and parent lift `o = (E D) mod 4`. -/
+automaton transition laws in terms of `s = (M D) mod 4`, parent lift `o = (E D) mod 4` and `A, B, a, b`. -/
 theorem affine_step_carry_transition {D M E x y x' y' A B a b : ℤ}
     (hD : D % 2 = 1) (hM : M % 2 = 1) (hA : A % 2 = 1) (hB : B % 2 = 1)
     (hrel : D * y = M * x + E)
@@ -389,8 +389,8 @@ def checkCarryRow (i j : Fin 5) (sIsThree flip oHigh : Bool) : Bool :=
     decide (carryMarkNum flip * (gm0 * c0 + gm1 * c1) < parent * 1000000 * 10 ^ 15)
 
 /-- **Pure-Kernel Verification of All 120 Carry-Coupling Rows (`5` identities + `115` strict rows):**
-Checked over all ordered `(i, j) : Fin 5 × Fin 5` (200 rows covering all 120 unordered states and
-both swap orientations!) by pure-`Nat` `decide +kernel` with ZERO `native_decide`. -/
+Checked over all ordered `(i, j) : Fin 5 × Fin 5` (200 ordered rows; the 60 states with `i ≤ j`, two parent
+lifts each, give the 120 unordered rows) by pure-`Nat` `decide +kernel` with ZERO `native_decide`. -/
 theorem carry_all_rows_ok :
     ∀ (i j : Fin 5) (sIsThree flip oHigh : Bool),
       checkCarryRow i j sIsThree flip oHigh = true := by

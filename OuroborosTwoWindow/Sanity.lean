@@ -14,10 +14,10 @@ import Mathlib.Tactic
 # Definition Sanity & Hypothesis-Satisfiability Witnesses (`OuroborosTwoWindow.Sanity`)
 
 Provides:
-1. Canonical hypothesis-satisfiability witness theorems (`∃ b₁, …, ∃ bₙ, True`) for every binder-bearing
-   compared theorem in `Challenge.lean` (with the sole external literature citation
-   `SchlickeweiFivePlaceSubspace` tracked under `external_hypotheses` in `fidelity.json`;
-   for the infeasibility theorem `bellman_dual_infeasible_100088820`, the witness also omits
+1. Canonical hypothesis-satisfiability witness theorems (`∃ b₁, …, ∃ bₙ, True`) for the 29 compared theorems in
+   `Challenge.lean` that have binders other than the external hypothesis `SchlickeweiFivePlaceSubspace`, which is
+   tracked under `external_hypotheses` in `fidelity.json` and is the only binder of `ouroboros_two_window_main`
+   (for the infeasibility theorem `bellman_dual_infeasible_100088820`, the witness also omits
    `hfeas`, exhibiting an admissible `z ≥ 100088820 / 10 ^ 8` and positive candidate potential
    `V > 0` before the feasibility constraint whose impossibility is the theorem's conclusion).
 2. Affirmative AND negative (`¬`, `≠`, or `→ False`) named theorems for every testable public

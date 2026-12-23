@@ -25,7 +25,7 @@ eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized; full scope 
    - `padicAbs`, `fivePlaceProduct`, `SchlickeweiFivePlaceSubspace`, `IsSmooth357`, primitive reduction
      (`primitive_fivePlaceProduct_le`), and, for large `k` and `r` (thresholds and windows: theorem
      docstring), modulo-`2^r` shift injectivity uniform in `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`.
-2. **Exact 60-state carry-tree pairing for every odd-offset map `T_c` (`c ≡ 1 (mod 10)`):**
+2. **Exact 60-state carry-tree pairing for every odd-offset map `T_c` (positive integer `c ≡ 1 (mod 10)`):**
    - Generalized `2`-adic affine carry transition tracking `o = (c · E · D) mod 4` (valid for all
      odd `c`, including `c ≡ 3 (mod 4)` such as `T_31`).
    - Exact identity equating the depth-`L` mismatch-weighted geometric-mean sum over all `2^L`
@@ -36,10 +36,10 @@ eqs. (1.3)–(1.5) at `S = {∞, 2, 3, 5, 7}` — never axiomatized; full scope 
      split, far-pair carry-tree bound, close-pair paired-product MGF + soft-lift + intercept bound,
      summation over `O(k^6)` slices with an `O(k)` per-slice factor (giving an `O(k^7)` prefactor
      absorbed by the exponential saving) via `paired_product_0052334_uniform_saving`, and dyadic
-     shell summation yielding, for each fixed `c ≡ 1 (mod 10)`, a `c`-dependent shell threshold
+     shell summation yielding, for each fixed positive integer `c ≡ 1 (mod 10)`, a `c`-dependent shell threshold
      `k₀(c)` and constant `C_c > 0` such that:
      - `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`, and
-     - `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1` (with `c = 1` giving Theorem 1).
+     - `N_{T_c}(X) ≤ C_c · X^0.9947666` for all natural numbers `X ≥ 1` (with `c = 1` giving Theorem 1).
 -/
 
 @[expose] public section
@@ -772,9 +772,9 @@ private lemma five_place_wrap_contradiction
 
 /-- **Lemma 16 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
 for any `0 < τ < 1`, `ε, η, σ > 0` with `τ + η + ε + σ < 1`, and `C ≥ 1`, there exists `k₀`
-such that for all `k ≥ k₀`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, and every
-`r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, reduction modulo `2^r` is injective on the
-candidate shift windows `|d - t · 2^{k+m} / D| ≤ R ≤ k^C · 2^{ε k}` with `|t| ≤ C D 2^{-m}`. -/
+such that for all `k ≥ k₀`, with `m := ⌊(1 - τ) k⌋`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, every
+`r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, and every real `0 ≤ R ≤ k^C · 2^{ε k}`, reduction modulo `2^r` is
+injective on the integers `d` with `|d - t · 2^{k+m} / D| ≤ R` for some integer `t`, `|t| ≤ C D 2^{-m}`. -/
 theorem five_place_wrap_separation
     (hsub : SchlickeweiFivePlaceSubspace)
     {τ ε η σ C : ℝ}
@@ -1653,7 +1653,7 @@ private lemma sum_range_two_mul {α : Type*} [AddCommMonoid α] (N : ℕ) (f : �
         ih, Finset.sum_range_succ, Finset.sum_range_succ]
       abel
 
-/-- **Exact 60-State Carry-Tree Pairing for `Tc c` (`c ≡ 1 (mod 10)`):**
+/-- **Exact 60-State Carry-Tree Pairing for `Tc c` (positive integer `c ≡ 1 (mod 10)`):**
 For any depth `L`, odd `D, M`, and starting pair `(x₀, y₀)` satisfying `D · y₀ = M · x₀ + E`,
 the mismatch-weighted geometric-mean sum over all `2^L` shifted suffix lifts
 `(x₀ + 5 D u, y₀ + 5 M u)` equals `carryTreeSum` for an explicit `CarryTree L`. -/
@@ -3436,7 +3436,7 @@ private lemma shell_dyadic_sum_bound {c k₀ : ℕ} (hc : c % 10 = 1)
 Conditional solely on `SchlickeweiFivePlaceSubspace`, for each fixed positive integer
 `c ≡ 1 (mod 10)`:
 1. There exists `k₀(c)` such that `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`.
-2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1`. -/
+2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all natural numbers `X ≥ 1`. -/
 theorem ouroboros_Tc_two_window_bound
     (hsub : SchlickeweiFivePlaceSubspace) (c : ℕ) (hc : c % 10 = 1) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -3941,7 +3941,7 @@ theorem ouroboros_Tc_two_window_bound
 /-- **Theorem 1 (`thm:main`, Ineffective Two-Window Stopping-Time Bound for Decimal Ouroboros):**
 Conditional solely on `SchlickeweiFivePlaceSubspace`:
 1. For all sufficiently large `k`, `|S_k| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
-2. There exists `C > 0` such that `N_T(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/
+2. There exists `C > 0` such that `N_T(X) ≤ C · X^0.9947666` for all natural numbers `X ≥ 1`. -/
 theorem ouroboros_two_window_main
     (hsub : SchlickeweiFivePlaceSubspace) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →

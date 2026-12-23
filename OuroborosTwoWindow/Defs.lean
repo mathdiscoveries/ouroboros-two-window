@@ -231,7 +231,7 @@ def baseVecR (c : Fin 5) : ℝ := (baseVec c : ℝ)
 noncomputable def baseProb (c : Fin 5) (b : Bool) : ℝ :=
   perronProb baseVecR (122 / 1129 : ℝ) c b
 
-/-- Exact refined one-window Perron row ratio upper bound `R_*` from `decimal-rate/README.md`. -/
+/-- Numerator of the refined one-window Perron row ratio upper bound `R_* = refinedRowRatioNum / refinedRowRatioDen`. -/
 def refinedRowRatioNum : ℕ := 471195504462776601760919106403375529
 
 def refinedRowRatioDen : ℕ := 472887959161064230500000000000000000
@@ -305,7 +305,7 @@ def decMultC (c : ℕ) : ℕ → ℕ → ℕ
   | k + 1, n =>
       decMultC c k n * branchMult (chartOf ((Tc c)^[k] n)) (decStepParity ((Tc c)^[k] n))
 
-/-- Unscaled affine offset `B_k(n)` in `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
+/-- Unscaled affine offset `B_k(n)`; if `c ≡ 1 (mod 10)`, then `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 def decOffsetC (c : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
   | k + 1, n =>

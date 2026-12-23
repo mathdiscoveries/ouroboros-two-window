@@ -239,7 +239,7 @@ def baseVecR (c : Fin 5) : ℝ := (baseVec c : ℝ)
 noncomputable def baseProb (c : Fin 5) (b : Bool) : ℝ :=
   perronProb baseVecR (122 / 1129 : ℝ) c b
 
-/-- Exact refined one-window Perron row ratio upper bound `R_*` from `decimal-rate/README.md`. -/
+/-- Numerator of the refined one-window Perron row ratio upper bound `R_* = refinedRowRatioNum / refinedRowRatioDen`. -/
 def refinedRowRatioNum : ℕ := 471195504462776601760919106403375529
 
 def refinedRowRatioDen : ℕ := 472887959161064230500000000000000000
@@ -313,7 +313,7 @@ def decMultC (c : ℕ) : ℕ → ℕ → ℕ
   | k + 1, n =>
       decMultC c k n * branchMult (chartOf ((Tc c)^[k] n)) (decStepParity ((Tc c)^[k] n))
 
-/-- Unscaled affine offset `B_k(n)` in `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
+/-- Unscaled affine offset `B_k(n)`; if `c ≡ 1 (mod 10)`, then `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 def decOffsetC (c : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
   | k + 1, n =>
@@ -620,7 +620,7 @@ theorem swap_carry_state_invariant (D M E x y : ℤ) (hrel : D * y = M * x + E) 
 If `D · y = M · x + E` (`D, M` odd), `2 x' = A x + a`, `2 y' = B y + b` (`A, B` odd,
 `b ≡ a + E (mod 2)`), then `D' = D A`, `M' = M B`, `E' = (A B E + D A b - M B a) / 2`
 satisfies exact integrality, `D' · y' = M' · x' + E'`, and the exact mod-4 / mod-2
-automaton transition laws using only `s = (M D) mod 4` and parent lift `o = (E D) mod 4`. -/
+automaton transition laws in terms of `s = (M D) mod 4`, parent lift `o = (E D) mod 4` and `A, B, a, b`. -/
 theorem affine_step_carry_transition {D M E x y x' y' A B a b : ℤ}
     (hD : D % 2 = 1) (hM : M % 2 = 1) (hA : A % 2 = 1) (hB : B % 2 = 1)
     (hrel : D * y = M * x + E)
@@ -690,8 +690,8 @@ For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
   function of `(δ, d_r)` in the proof) simultaneously achieving the far-pair saving `F / 2 ≥ g`
   and either `b_* = 0` (all pairs distant, saving `≥ g`) or the close-pair saving `N(δ, d_r) / 2 > g`;
   the saving `g` is uniform across all `(δ, d_r)` with `δ, d_r ≥ -10^{-9}`, while the cutoff `b_*`
-  depends on both `δ` and `d_r` (using the exact real logarithms `log_2(1.002064)`,
-  `-log_2(0.973)`, `-log_2(1 - μ(1 - 0.973))`).
+  depends on both `δ` and `d_r`. Both savings use the exact `log_2(1.002064)`, `-log_2(0.973)` and
+  `-log_2(1 - μ(1 - 0.973))`; the proof builds `b_*` from the rational lower bound `0.00297465 < log_2(1.002064)`.
 - Adding `θ = 0.00517263295017` yields total saving `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`! -/
 theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
     (hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :
@@ -723,9 +723,9 @@ theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
 
 /-- **Lemma 16 (`lem:separation`):** Conditional solely on `SchlickeweiFivePlaceSubspace`,
 for any `0 < τ < 1`, `ε, η, σ > 0` with `τ + η + ε + σ < 1`, and `C ≥ 1`, there exists `k₀`
-such that for all `k ≥ k₀`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, and every
-`r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, reduction modulo `2^r` is injective on the
-candidate shift windows `|d - t · 2^{k+m} / D| ≤ R ≤ k^C · 2^{ε k}` with `|t| ≤ C D 2^{-m}`. -/
+such that for all `k ≥ k₀`, with `m := ⌊(1 - τ) k⌋`, every `{3, 5, 7}`-smooth `D` with `k⁻¹ log_2 D - 1 ≤ η`, every
+`r ≥ r₀ := ⌈(τ + max 0 (k⁻¹ log_2 D - 1) + ε + σ) k⌉`, and every real `0 ≤ R ≤ k^C · 2^{ε k}`, reduction modulo `2^r` is
+injective on the integers `d` with `|d - t · 2^{k+m} / D| ≤ R` for some integer `t`, `|t| ≤ C D 2^{-m}`. -/
 theorem five_place_wrap_separation
     (hsub : SchlickeweiFivePlaceSubspace)
     {τ ε η σ C : ℝ}
@@ -751,7 +751,7 @@ theorem five_place_wrap_separation
 /-- **Theorem 1 (`thm:main`, Ineffective Two-Window Stopping-Time Bound for Decimal Ouroboros):**
 Conditional solely on `SchlickeweiFivePlaceSubspace`:
 1. For all sufficiently large `k`, `|S_k| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)`.
-2. There exists `C > 0` such that `N_T(X) ≤ C · X^0.9947666` for all `X ≥ 1`. -/
+2. There exists `C > 0` such that `N_T(X) ≤ C · X^0.9947666` for all natural numbers `X ≥ 1`. -/
 theorem ouroboros_two_window_main
     (hsub : SchlickeweiFivePlaceSubspace) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
@@ -801,18 +801,18 @@ theorem subspace_scale_benchmarks :
      8 / ds₁₅₀ < (1 - ε) * k₁₅₀) := by
   sorry
 
-/-- **Odd-offset `T_c` `k`-step affine formula (`c ≡ 1 (mod 10)`):**
+/-- **Odd-offset `T_c` `k`-step affine formula (positive integer `c ≡ 1 (mod 10)`):**
 `2^k · (Tc c)^[k] n = decMultC c k n · n + c · decOffsetC c k n`. -/
 theorem two_pow_mul_iterate_Tc {c : ℕ} (hc : c % 10 = 1) (k n : ℕ) :
     2 ^ k * (Tc c)^[k] n = decMultC c k n * n + c * decOffsetC c k n := by
   sorry
 
-/-- **Exact `T_c` 5-chart coding bijection modulo `5 · 2^k` for every `c ≡ 1 (mod 10)`.** -/
+/-- **Exact `T_c` 5-chart coding bijection modulo `5 · 2^k` for every positive integer `c ≡ 1 (mod 10)`.** -/
 theorem Tc_coding_bijective {c : ℕ} (hc : c % 10 = 1) (k : ℕ) :
     Function.Bijective (fun x : Fin (5 * 2 ^ k) => (chartOf x.val, decParityWordC c k x.val)) := by
   sorry
 
-/-- **Exact `T_c` carry-transition invariance (`c` odd):**
+/-- **Exact `T_c` carry-transition invariance (`c` an odd integer):**
 Dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
 flip bit `f = (E D) mod 2` obeying the EXACT same transition law as `c = 1`. -/
 theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}
@@ -853,7 +853,7 @@ theorem Tc_explicit_cycles :
 Conditional solely on `SchlickeweiFivePlaceSubspace`, for each fixed positive integer
 `c ≡ 1 (mod 10)`:
 1. There exists `k₀(c)` such that `|S_{c,k}| ≤ 2^((1 - 0.0052334 - 10⁻⁸) k)` for all `k ≥ k₀(c)`.
-2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all `X ≥ 1`. -/
+2. There exists `C_c > 0` such that `N_{T_c}(X) ≤ C_c · X^0.9947666` for all natural numbers `X ≥ 1`. -/
 theorem ouroboros_Tc_two_window_bound
     (hsub : SchlickeweiFivePlaceSubspace) (c : ℕ) (hc : c % 10 = 1) :
     (∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
