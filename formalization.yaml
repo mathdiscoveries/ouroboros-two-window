@@ -7,15 +7,16 @@ project:
     Lean 4 and Mathlib formalization of the two-window stopping-time bound for
     decimal Ouroboros T(n) = n/2 (even), ((n mod 10)n + 1)/2 (odd), and odd-offset
     maps T_c (positive integer c = 1 mod 10, where multiplication by c conjugates T_1 onto the
-    invariant subset cN via T_c(n) = c * T_1(n/c)). Unconditionally proves the 5-chart coding bijection,
+    invariant subset cN). Unconditionally proves the 5-chart coding bijection,
     affine/intercept formulas, Perron-Frobenius symmetry, three-point bracket
     0.0051726329501765 < sigma_10 < 0.00517263295019, chart-only Bellman
     primal-dual bounds (1.00088819 feasible, z >= 1.00088820 infeasible) for
-    baseProb (the baseVecR test-vector law), chart-only slice ceiling, 60-state
+    baseProb (the baseVecR test-vector law), Proposition 5's pressure
+    and numerical gain certificates at fixed parameters, 60-state
     carry-automaton coupling at z = 1.002064 under the fixed suffix test-vector
     law suffixProb := perronProb suffixVecR (3/25) across shared-carry lift trees
     (one shared high lift bit per parent node), independent mismatch MGF bound,
-    uniform paired-product saving > 0.0052334 + 10^-8, scale arithmetic, and
+    uniform paired-product saving inequality > 0.0052334 + 10^-8, scale arithmetic, and
     cycles of T_1, T_21, T_31.
     Parameterized by Schlickewei's five-place Subspace Theorem at {infinity, 2,
     3, 5, 7} (never axiomatized), proves wrap separation and, for each such c,
@@ -47,7 +48,11 @@ sources:
       parameterized explicitly by SchlickeweiFivePlaceSubspace, never
       axiomatized). Fifteen mathematical results and one arithmetic check are
       unconditional. Theorem 2 contains two scalar inequalities, both proved
-      in one_window_pressure_00517263295017. Proposition 11 concerns scale
+      in one_window_pressure_00517263295017. Proposition 5 is compared as
+      pressure and numerical gain certificates at the stated parameters; the
+      step from them to chart-only slice counts is not formalized. Theorem 10
+      is compared as scalar inequalities; TwoWindowMain.lean proves the step to
+      survivor counts under SchlickeweiFivePlaceSubspace. Proposition 11 concerns scale
       arithmetic alone. The geometric interpretation is a written deduction.
       Theorem 9's translated-suffix pairing is proved internally in
       TwoWindowMain.lean alongside the compared shared-lift tree bound
@@ -156,16 +161,19 @@ status:
     three-point sigma_10 bracket, scalar 4-/6-copy numerical lower bounds,
     chart-only Bellman primal-dual bounds (z = 1.00088819 feasible, z >=
     1.00088820 infeasible, giving z_*(baseProb) in [1.00088819, 1.00088820]) for
-    the explicit baseVecR branch law, chart-only slice ceiling, exact 60-state
+    the explicit baseVecR branch law, Proposition 5 as pressure and numerical
+    gain certificates at the stated parameters, exact 60-state
     carry automaton at z = 1.002064 under the fixed suffix test-vector law
     suffixProb := perronProb suffixVecR (3/25) on shared-carry lift trees (one
     shared high lift bit per parent node; translated-suffix pairing is proved
-    internally in TwoWindowMain.lean), paired-product saving 0.0052334 + 10^-8,
+    internally in TwoWindowMain.lean), scalar paired-product saving
+    inequality > 0.0052334 + 10^-8,
     scale arithmetic, and explicit cycles of T_1, T_21 and T_31; plus 3 asymptotic theorems
     (five-place wrap separation, Theorem 1, and unified T_c stopping-time bound
     on all of N) parameterized explicitly by SchlickeweiFivePlaceSubspace. Does
     not formalize Schlickewei's five-place Subspace Theorem itself, a separate
-    multi-copy residue atom-dimension bridge, or descriptive finite-shell
+    multi-copy residue atom-dimension bridge, the step from the Proposition 5
+    certificates to chart-only slice counts, or descriptive finite-shell
     tables.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -186,7 +194,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: >-
-    Two compared-surface scope qualifications apply relative to prose summaries
+    Four compared-surface scope qualifications apply relative to prose summaries
     of the companion preprint: (1) in Theorem 2
     (one_window_pressure_00517263295017), Challenge.lean certifies the two
     scalar numerical inequalities 1 - log_2(1 + (19/100)^4) > 0.9981 and
@@ -197,7 +205,15 @@ fidelity:
     CarryTree L, while the pairing argument linking actual translated suffixes
     to shared-lift trees is proved internally in TwoWindowMain.lean and consumed
     by ouroboros_two_window_main and ouroboros_Tc_two_window_bound rather than
-    compared as a standalone Challenge.lean theorem. In addition, 3 asymptotic
+    compared as a standalone Challenge.lean theorem; (3) in Proposition 5
+    (chart_only_slice_ceiling), Challenge.lean certifies two pressure lower
+    bounds and scalar gain and soft-lift inequalities at the stated parameters,
+    with no orbit-slice or pair-count object, and the step to chart-only slice
+    counts and to a soft-lift bound on counts is not formalized; (4) in Theorem
+    10 (paired_product_0052334_uniform_saving), Challenge.lean certifies scalar
+    inequalities in the real slice parameters, while the step to survivor counts
+    is proved internally in TwoWindowMain.lean under
+    SchlickeweiFivePlaceSubspace. In addition, 3 asymptotic
     theorems (five_place_wrap_separation, ouroboros_two_window_main,
     ouroboros_Tc_two_window_bound) are parameterized explicitly by
     SchlickeweiFivePlaceSubspace (Schlickewei 1992, eqs. (1.3)-(1.5), never
@@ -255,7 +271,7 @@ alignment:
     - name: "perron_prob_sum_one"
       informal: >-
         Section 2 eq. (4): exact normalization p_0 + p_1 = 1 of the tilted
-        Perron transition law on every chart.
+        Perron transition law on every chart, for every positive vector v.
     - name: "perron_word_weight_lower"
       informal: >-
         Section 2 eq. (5): for 0 < vmin <= v_c <= vmax and
@@ -267,8 +283,9 @@ alignment:
         Section 2: every chart reaches every other chart in at most 3 steps.
     - name: "diagonal_potential_const_of_bellman"
       informal: >-
-        Section 3.3: every superharmonic potential on the strongly connected
-        5-chart Markov chain is constant across all five charts.
+        Section 3.3: for strictly positive branch probabilities summing to 1 on
+        each chart, every superharmonic potential on the 5-chart Markov chain is
+        constant across all five charts.
     - name: "perron_symmetry_p0_p1_eq_one"
       informal: >-
         Proposition 4: for every real t and every positive right eigenvector v
@@ -289,8 +306,9 @@ alignment:
         Proposition 3 foundation: convexity of perronRadius on R.
     - name: "one_window_pressure_00517263295017"
       informal: >-
-        Theorem 2: one-window pressure certificate -log_2 R_* >
-        0.00517263295017 at t = 122/1129 plus numerical lower-bound
+        Theorem 2: one-window pressure certificate at t = 122/1129: all five
+        normalized row ratios are at most R_*, and -log_2 R_* >
+        0.00517263295017; plus numerical lower-bound
         certificates 1 - log_2(1 + (19/100)^r) > 0.9981 at r = 4 and > 0.99993
         at r = 6 (scalar expressions directly, without formalizing a separate
         multi-copy atom dimension bridge in Lean).
@@ -300,13 +318,15 @@ alignment:
         0.0051726329501765 < sigma_10 < 0.00517263295019.
     - name: "chart_only_slice_ceiling"
       informal: >-
-        Proposition 5: lower pressure witnesses at t = 1/10 and 3/25,
-        chart-only slice gains evaluated on the zero-prefix-excess slice
+        Proposition 5, as pressure and numerical gain certificates at the stated
+        parameters: pressure lower bounds at t = 1/10 and 3/25, three scalar
+        gain expressions at
         delta = 0.00025 and d_r = 0 at tau_lo = 0.47, tau_hi = 0.495,
         cut = 0.45 and z = 1.00088819 (Proposition 5(b): direct < 3.001e-5,
-        far-pair < 2.932e-5, close-pair < 0), and soft-lift saving > 0.00519874
+        far-pair < 2.932e-5, close-pair < 0), and scalar soft-lift expressions > 0.00519874
         at the same z with beta = 1/2, m = 0.4572 and eta = 0.00024167, for
-        slice values delta in {-10^-9, 0, eta}.
+        delta in {-10^-9, 0, eta}. No orbit-slice or pair-count object appears,
+        and the step to chart-only slice counts is not formalized.
     - name: "bellman_base_odds_bounds"
       informal: >-
         Section 3.3: exact 10^-12 probability enclosures on all 5 charts for
@@ -329,7 +349,8 @@ alignment:
         s = (M D) mod 4 and offset parity f = E mod 2 invariant.
     - name: "affine_step_carry_transition"
       informal: >-
-        Theorem 8: exact 2-adic affine-step carry transition law in Z.
+        Theorem 8: exact 2-adic affine-step carry transition law in Z, for odd
+        D, M, A, B and b = a + E (mod 2).
     - name: "suffix_tilt_pressure_cert"
       informal: >-
         Lemma 17: uniform suffix-tilt pressure bound
@@ -360,8 +381,10 @@ alignment:
         mu = (1 - b^2) / 2.
     - name: "paired_product_0052334_uniform_saving"
       informal: >-
-        Theorem 10: uniform two-window saving > 0.0052334 + 10^-8 across all
-        slices (delta, d_r) with delta >= -10^-9 and d_r >= -10^-9.
+        Theorem 10: scalar saving inequalities, uniform over all real slice
+        parameters delta >= -10^-9 and d_r >= -10^-9, with total
+        theta + g > 0.0052334 + 10^-8. The step to survivor counts is proved in
+        TwoWindowMain.lean under SchlickeweiFivePlaceSubspace.
     - name: "five_place_wrap_separation"
       informal: >-
         Lemma 16: conditional solely on SchlickeweiFivePlaceSubspace, for
@@ -400,7 +423,7 @@ alignment:
     - name: "Tc_affine_step_carry_transition"
       informal: >-
         Proposition 12 carry: exact 2-adic carry-transition invariance for
-        every odd integer c.
+        every odd integer c and odd D, M, A, B.
     - name: "Tc_explicit_cycles"
       informal: >-
         Proposition 12 cycles: explicit verification of fixed points and

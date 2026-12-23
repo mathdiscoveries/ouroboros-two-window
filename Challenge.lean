@@ -526,16 +526,16 @@ theorem sigma10_three_point_bracket :
     sigma10 < (517263295019 : ℝ) / 10 ^ 14 := by
   sorry
 
-/-- **Proposition 5 (`prop:chart-ceiling`):**
-1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
+/-- **Proposition 5 (`prop:chart-ceiling`): pressure and numerical gain certificates at the stated parameters.**
+1. Pressure lower bounds at `t = 1/10` and `t = 3/25`:
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
-2. On the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), with `τ_lo = 0.47`,
-   `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`, and `σ₁₀ < 0.00517263295019`, the chart-only gains satisfy:
-   - direct gain `< 0.00003001`,
-   - far-pair gain `< 0.00002932`,
-   - close-pair gain `< 0`.
-3. Soft intermediate lifts at `β = 1/2`, `z = 1.00088819`, `m = 0.4572`, `η = 0.00024167`
-   certify saving `> 0.00519874` across the endpoints `δ ∈ {-10⁻⁹, 0, η}`. -/
+2. Three scalar gain expressions at `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), `τ_lo = 0.47`, `τ_hi = 0.495`,
+   `cut = 0.45`, marker `z = 1.00088819` and `H_min = 1 - 0.00517263295019`:
+   direct `< 0.00003001`, far-pair `< 0.00002932`, close-pair `< 0`.
+3. Scalar soft-lift expressions `> 0.00519874` at `β = 1/2`, `z = 1.00088819`, `m = 0.4572`,
+   `η = 0.00024167` and `δ ∈ {-10⁻⁹, 0, η}`.
+The statement has no orbit-slice or pair-count object: the step from these inequalities to chart-only slice
+counts and to a soft-lift bound on counts is not formalized. -/
 theorem chart_only_slice_ceiling :
     let θ : ℝ := 517263295017 / 10 ^ 14
     let H_base : ℝ := 1 - θ
@@ -682,8 +682,8 @@ theorem independent_mismatch_mgf_bound {P : Fin 5 → Bool → ℝ} {b w : ℝ}
     pairedMismatchMGF P w L c₁ c₂ ≤ (1 - ((1 - b ^ 2) / 2) + ((1 - b ^ 2) / 2) * w) ^ L := by
   sorry
 
-/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (Theorem 10, `thm:paired-slice`):**
-For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
+/-- **Uniform `0.0052334` Paired-Product Saving Inequalities (Theorem 10, `thm:paired-slice`):**
+Scalar inequalities for all real slice parameters `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`
   (chosen after both slice parameters `δ` and `d_r` are fixed; explicitly constructed as a
@@ -692,7 +692,7 @@ For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
   the saving `g` is uniform across all `(δ, d_r)` with `δ, d_r ≥ -10^{-9}`, while the cutoff `b_*`
   depends on both `δ` and `d_r`. Both savings use the exact `log_2(1.002064)`, `-log_2(0.973)` and
   `-log_2(1 - μ(1 - 0.973))`; the proof builds `b_*` from the rational lower bound `0.00297465 < log_2(1.002064)`.
-- Adding `θ = 0.00517263295017` yields total saving `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`! -/
+- Adding `θ = 0.00517263295017` gives `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`. The step to survivor counts, conditional on `SchlickeweiFivePlaceSubspace`, is in `TwoWindowMain.lean`. -/
 theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
     (hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :
     let θ : ℝ := 517263295017 / 10 ^ 14
@@ -813,7 +813,7 @@ theorem Tc_coding_bijective {c : ℕ} (hc : c % 10 = 1) (k : ℕ) :
   sorry
 
 /-- **Exact `T_c` carry-transition invariance (`c` an odd integer):**
-Dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
+For odd `D`, `M`, `A`, `B`, dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
 flip bit `f = (E D) mod 2` obeying the EXACT same transition law as `c = 1`. -/
 theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}
     (hc : c % 2 = 1) (hD : D % 2 = 1) (hM : M % 2 = 1) (hA : A % 2 = 1) (hB : B % 2 = 1)

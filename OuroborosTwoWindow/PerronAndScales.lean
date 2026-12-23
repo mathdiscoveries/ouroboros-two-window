@@ -12,10 +12,10 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-!
-# Perron Symmetry, Three-Point `σ₁₀` Bracket, Intercept Floor, Chart-Only Wall, & Odd-Offset `T_c`
+# Perron Symmetry, Three-Point `σ₁₀` Bracket, Intercept Floor, Proposition 5 Certificates, & Odd-Offset `T_c`
 
-Upgrades every unconditional proposition and lemma of Paper 2 (*Two-Window Passage and Correlated
-2-Adic Carry Coupling for Decimal Ouroboros*) into pure-kernel Lean 4 (`0 sorry`, `0 native_decide`,
+Proves the unconditional results of Paper 2 listed below (Proposition 5 only as numerical certificates; *Two-Window Passage and Correlated
+2-Adic Carry Coupling for Decimal Ouroboros*) in pure-kernel Lean 4 (`0 sorry`, `0 native_decide`,
 standard axioms only):
 
 1. **Lemma 13(b) & Lemma 15 (`decOffset_div_decMult_eq_sum`, `intercept_bound_of_mult_floor`,
@@ -36,9 +36,9 @@ standard axioms only):
      convexity of `t ↦ perronRadius t`, and the three-point convexity enclosure
      `0.0051726329501765 < sigma10 < 0.00517263295019` using 23-digit unimodular 5-term `atanh`
      prime logs and a 15-term MVT Taylor `exp` enclosure.
-4. **Proposition 5 (`chart_only_slice_ceiling`):**
-   - Lower pressure witnesses at `t ∈ {1/10, 3/25}`, slice gain caps at `δ = 0.00025`, `d_r = 0`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, `z = 1.00088819`
-     (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and soft-lift saving `> 0.00519874` at the same `z`, `β = 1/2`, `m = 0.4572`, `η = 0.00024167`, `δ ∈ {-10⁻⁹, 0, η}`.
+4. **Proposition 5 (`chart_only_slice_ceiling`), numerical certificates only (no step to slice counts):**
+   - Pressure lower bounds at `t ∈ {1/10, 3/25}`, scalar gain inequalities at `δ = 0.00025`, `d_r = 0`, `τ_lo = 0.47`, `τ_hi = 0.495`, `cut = 0.45`, `z = 1.00088819`
+     (`direct < 0.00003001`, `far < 0.00002932`, `close < 0`), and scalar soft-lift expressions `> 0.00519874` at the same `z`, `β = 1/2`, `m = 0.4572`, `η = 0.00024167`, `δ ∈ {-10⁻⁹, 0, η}`.
 5. **Propositions 11 & 12 unconditional (`subspace_scale_benchmarks`, `Tc` invariance & cycles):**
    - Ball-silence floor `k > 8 × 10^9` (for `δ_S > 0`, `N > 0`, `δ_S log_2 N < 10^{-9} k` and
      `log_2 N ≥ 8 / δ_S`), counting witness at `k = 3.6 × 10^{10}` (`+0.149558...`),
@@ -1457,7 +1457,7 @@ theorem sigma10_three_point_bracket :
     Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) (by norm_num) hinf_ge
   exact ⟨by linarith, by linarith⟩
 
-/-! ## 4. Proposition 5: Chart-Only Slice Ceiling (`< 3.001 × 10⁻⁵`) & Soft-Lift `0.00519874` -/
+/-! ## 4. Proposition 5: Numerical Gain (`< 3.001 × 10⁻⁵`) & Soft-Lift (`> 0.00519874`) Certificates -/
 
 private def wallVec10 (c : Fin 5) : ℕ :=
   match c.val with
@@ -1491,16 +1491,16 @@ private def wallFl12 (c : Fin 5) : ℕ :=
   | 3 => 1140918311614
   | _ => 1301694593777
 
-/-- **Proposition 5 (`prop:chart-ceiling`):**
-1. Lower pressure witnesses at `t = 1/10` and `t = 3/25` certifying
+/-- **Proposition 5 (`prop:chart-ceiling`): pressure and numerical gain certificates at the stated parameters.**
+1. Pressure lower bounds at `t = 1/10` and `t = 3/25`:
    `1 + log_2(perronRadius t) > H_base + 0.0005 · |t - 122/1129|`.
-2. On the zero-prefix-excess slice `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), with `τ_lo = 0.47`,
-   `τ_hi = 0.495`, `cut = 0.45`, marker `z = 1.00088819`, and `σ₁₀ < 0.00517263295019`, the chart-only gains satisfy:
-   - direct gain `< 0.00003001`,
-   - far-pair gain `< 0.00002932`,
-   - close-pair gain `< 0`.
-3. Soft intermediate lifts at `β = 1/2`, `z = 1.00088819`, `m = 0.4572`, `η = 0.00024167`
-   certify saving `> 0.00519874` across the endpoints `δ ∈ {-10⁻⁹, 0, η}`. -/
+2. Three scalar gain expressions at `δ = 0.00025`, `d_r = 0` (Proposition 5(b)), `τ_lo = 0.47`, `τ_hi = 0.495`,
+   `cut = 0.45`, marker `z = 1.00088819` and `H_min = 1 - 0.00517263295019`:
+   direct `< 0.00003001`, far-pair `< 0.00002932`, close-pair `< 0`.
+3. Scalar soft-lift expressions `> 0.00519874` at `β = 1/2`, `z = 1.00088819`, `m = 0.4572`,
+   `η = 0.00024167` and `δ ∈ {-10⁻⁹, 0, η}`.
+The statement has no orbit-slice or pair-count object: the step from these inequalities to chart-only slice
+counts and to a soft-lift bound on counts is not formalized. -/
 theorem chart_only_slice_ceiling :
     let θ : ℝ := 517263295017 / 10 ^ 14
     let H_base : ℝ := 1 - θ
@@ -2130,7 +2130,7 @@ theorem Tc_mult_floor_of_never_drops {c n j : ℕ} {ε : ℝ}
   rwa [hexp] at hdiv
 
 /-- **Exact `T_c` carry-transition invariance (`c` an odd integer):**
-Dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
+For odd `D`, `M`, `A`, `B`, dividing `D y = M x + c E` by odd `c` leaves the tracked 2-adic slope `s = (M D) mod 4` and
 flip bit `f = (E D) mod 2` obeying the EXACT same transition law as `c = 1`. -/
 theorem Tc_affine_step_carry_transition {c D M E x y x' y' A B a b : ℤ}
     (hc : c % 2 = 1) (hD : D % 2 = 1) (hM : M % 2 = 1) (hA : A % 2 = 1) (hB : B % 2 = 1)

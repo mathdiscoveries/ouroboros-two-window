@@ -50,12 +50,12 @@ scale benchmarks, `T_c` transfer, and asymptotic counting bounds live in `Perron
    - `bellman_dual_infeasible_100088820`: unconditional proof via symmetrization,
      `diagonal_potential_const_of_bellman`, and the 11-row positive dual obstruction that NO
      positive potential `V : Fin 5 → Fin 5 → ℝ` is feasible at any `z ≥ 1.00088820`.
-4. **Uniform `0.0052334` paired-product two-window saving theorem (`paired_product_0052334_uniform_saving`):**
+4. **Uniform `0.0052334` paired-product saving inequalities, scalar (`paired_product_0052334_uniform_saving`):**
    - Certifies all three real-logarithm bounds (`log_2(1.002064) > 0.00297465`,
      `0.03948828 < -log_2(0.973) < 0.03948830`, `-log_2(1 - μ(1 - 0.973)) > 0.01889650`),
      the positive `d_r`-slope, piecewise affinity/concavity in `δ`, all three vertices
-     `δ ∈ {-10^{-9}, 0, 0.0005627}`, and total uniform saving `> 0.0052334 + 10^{-8}`
-     for every `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`.
+     `δ ∈ {-10^{-9}, 0, 0.0005627}`, and `θ + g > 0.0052334 + 10^{-8}`
+     for all real `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`.
 -/
 
 @[expose] public section
@@ -1045,8 +1045,8 @@ theorem paired_product_log_bounds :
   · rw [hneg2]; norm_num at h3 ⊢; exact h3
   · rw [hneg4]; norm_num at h4 ⊢; exact h4
 
-/-- **Uniform `0.0052334` Paired-Product Two-Window Saving Theorem (Theorem 10, `thm:paired-slice`):**
-For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
+/-- **Uniform `0.0052334` Paired-Product Saving Inequalities (Theorem 10, `thm:paired-slice`):**
+Scalar inequalities for all real slice parameters `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
 - Either `δ ≥ 0.0005627` (direct first-window saving `t · δ > g = 0.0000608`), OR
 - `-10^{-9} ≤ δ < 0.0005627`, in which case there exists a balanced cutoff `b_* ≥ 0`
   (chosen after both slice parameters `δ` and `d_r` are fixed; explicitly constructed as a
@@ -1055,7 +1055,7 @@ For EVERY slice `(δ, d_r)` with `δ ≥ -10^{-9}` and `d_r ≥ -10^{-9}`:
   the saving `g` is uniform across all `(δ, d_r)` with `δ, d_r ≥ -10^{-9}`, while the cutoff `b_*`
   depends on both `δ` and `d_r`. Both savings use the exact `log_2(1.002064)`, `-log_2(0.973)` and
   `-log_2(1 - μ(1 - 0.973))`; the proof builds `b_*` from the rational lower bound `0.00297465 < log_2(1.002064)`.
-- Adding `θ = 0.00517263295017` yields total saving `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`! -/
+- Adding `θ = 0.00517263295017` gives `θ + g = 0.00523343295017 > 0.0052334 + 10^{-8}`. The step to survivor counts, conditional on `SchlickeweiFivePlaceSubspace`, is in `TwoWindowMain.lean`. -/
 theorem paired_product_0052334_uniform_saving (δ d_r : ℝ)
     (hδ : -(1 / 10 ^ 9 : ℝ) ≤ δ) (hd_r : -(1 / 10 ^ 9 : ℝ) ≤ d_r) :
     let θ : ℝ := 517263295017 / 10 ^ 14
