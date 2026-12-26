@@ -1,0 +1,5 @@
+Figure: scales_and_finite_shells.png
+Panel (a): Decimal scale anatomy k >= 1 (finite k=6..14, 8e9 ball, 3.6e10 witness, 3.8e10 delta=0 persistence, 5.5e10 & 1.5e11 scalar budget benchmarks)
+Panel (b): Exhaustive shells k=6..14 (32,704 starts; E_14=1772, S_14=1288; log2(S_14)/14=0.737923)
+DPI: 300
+Status: PASS

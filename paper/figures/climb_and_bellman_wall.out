@@ -1,0 +1,5 @@
+Figure: climb_and_bellman_wall.png
+Panel (a): Marker-only 8-stage decimal climb beyond sigma_10=0.00517263295018, chart-only slice wall 3.001e-5, headline +6.0767e-5 (1215x certified Stage 1)
+Panel (b): Zero-anchored 5-chart odd probabilities p_i(t) vs p_i(u) with exact p_0+p_1=1 symmetry
+DPI: 300
+Status: PASS

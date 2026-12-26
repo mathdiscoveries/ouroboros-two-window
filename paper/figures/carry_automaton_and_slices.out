@@ -1,0 +1,5 @@
+Figure: carry_automaton_and_slices.png
+Panel (a): 60-state carry potential V/10^12 (min=0.982341, max=1.006668, ratio=1.024764)
+Panel (b): Paired-product slice gains for delta in [0, 5.627e-4] (close(0)=371.28e-5, min close(eta)=6.5698e-5, far=6.0800e-5, direct(eta)=6.0805e-5)
+DPI: 300
+Status: PASS
